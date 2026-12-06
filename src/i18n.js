@@ -94,37 +94,6 @@ export const translations = {
         }
       ]
     },
-    certificates: {
-      tag: 'الاعتمادات والشهادات',
-      title: 'شهادات معتمدة عالمياً من كبرى شركات التكنولوجيا',
-      subtitle: 'دراسة احترافية متعمقة واعتماد رسمي موثق من شركة Meta العالمية وDeepLearning.AI:',
-      items: [
-        {
-          id: 'meta',
-          tag: 'Meta • 9 كورسات احترافية',
-          title: 'Meta Front-End Developer',
-          issuer: 'شركة Meta العالمية عبر Coursera',
-          date: 'يناير 2025',
-          desc: 'شهادة مهنية متكاملة من شركة Meta تتضمن 9 كورسات عملية مكثفة: إتقان React وAdvanced React، جافاسكريبت المتقدمة، مبادئ تصميم واجهات وتجربة المستخدم UI/UX، وأنظمة التحكم في الإصدارات Git لبناء مواقع وتطبيقات ويب حية وعالية السرعة.',
-          skills: ['React', 'Advanced React', 'JavaScript (ES6+)', 'UI/UX Design', 'Git & GitHub', 'HTML5 & CSS3'],
-          badge: 'شهادة مهنية معتمدة',
-          btnText: 'معاينة الشهادة ↗'
-        },
-        {
-          id: 'ai',
-          tag: 'DeepLearning.AI • Andrew Ng',
-          title: 'AI For Everyone',
-          issuer: 'DeepLearning.AI عبر Coursera',
-          date: 'يناير 2026',
-          desc: 'شهادة معتمدة بإشراف رائد الذكاء الاصطناعي أندرو نج (Andrew Ng) من DeepLearning.AI؛ تغطي المفاهيم الأساسية لتعلم الآلة (ML) والشبكات العصبية، استراتيجيات بناء وتوظيف منتجات الذكاء الاصطناعي، ودمج تقنيات الـ AI الحديثة في تجارب الويب.',
-          skills: ['Machine Learning', 'AI Strategy', 'Generative AI', 'Data Science', 'AI in Web Dev'],
-          badge: 'اعتماد رسمي موثق',
-          btnText: 'معاينة الشهادة ↗'
-        }
-      ],
-      modalTitle: 'معاينة الشهادة الرسمية',
-      modalClose: 'إغلاق'
-    },
     work: {
       tag: 'أعمال 7P',
       title: 'مشاريع حقيقية خرجت للنور من الاستوديو مع بشمهندس مصطفى جاد',
@@ -282,37 +251,6 @@ export const translations = {
           tags: ['Creative Concept', 'Mobile Perfect', 'Modern Polish']
         }
       ]
-    },
-    certificates: {
-      tag: 'Accreditation & Credentials',
-      title: 'Certified by Industry Leaders',
-      subtitle: 'Verified technical expertise and professional accreditation from Meta and DeepLearning.AI:',
-      items: [
-        {
-          id: 'meta',
-          tag: 'Meta • 9-Course Professional Program',
-          title: 'Meta Front-End Developer',
-          issuer: 'Authorized by Meta via Coursera',
-          date: 'January 2026',
-          desc: 'Comprehensive 9-course professional specialization certified by Meta, mastering React, Advanced React, modern JavaScript (ES6+), UI/UX design principles, version control with Git, and building high-performance interactive web applications.',
-          skills: ['React', 'Advanced React', 'JavaScript (ES6+)', 'UI/UX Design', 'Git & GitHub', 'HTML5 & CSS3'],
-          badge: 'Verified Professional Certificate',
-          btnText: 'View Certificate ↗'
-        },
-        {
-          id: 'ai',
-          tag: 'DeepLearning.AI • Andrew Ng',
-          title: 'AI For Everyone',
-          issuer: 'DeepLearning.AI via Coursera',
-          date: 'January 2026',
-          desc: 'Authorized certification from DeepLearning.AI instructed by AI pioneer Andrew Ng. Covers foundational machine learning concepts, AI product strategy, data science workflows, and integrating modern AI into web solutions.',
-          skills: ['Machine Learning', 'AI Strategy', 'Generative AI', 'Data Science', 'AI in Web Dev'],
-          badge: 'Verified Course Certificate',
-          btnText: 'View Certificate ↗'
-        }
-      ],
-      modalTitle: 'Verified Credential Preview',
-      modalClose: 'Close'
     },
     work: {
       tag: '7P Studio Work',
