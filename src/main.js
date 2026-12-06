@@ -85,13 +85,10 @@ class App {
     // 8. Initialize Floating Liquid Glass Bottom Dock
     this.initFloatingDock();
 
-    // 9. Initialize Certificates Lightbox Modal
-    this.initCertificatesModal();
-
-    // 10. Navigation & Language Events
+    // 9. Navigation & Language Events
     this.bindGlobalEvents();
 
-    // 11. Test / URL parameters (?t=2.5, ?skip=1)
+    // 10. Test / URL parameters (?t=2.5, ?skip=1)
     this.checkUrlParams();
 
     // Check visibility change to pause loops
@@ -401,56 +398,6 @@ class App {
         }
       }
     });
-
-    // Certificates & Accreditations (Meta & DeepLearning.AI)
-    if (t.certificates) {
-      const certKicker = document.getElementById('cert-kicker');
-      const certTitle = document.getElementById('cert-title');
-      const certSubtitle = document.getElementById('cert-subtitle');
-      if (certKicker) certKicker.textContent = t.certificates.tag;
-      if (certTitle) certTitle.textContent = t.certificates.title;
-      if (certSubtitle) certSubtitle.textContent = t.certificates.subtitle;
-
-      // Meta
-      const metaItem = t.certificates.items[0];
-      const certTagMeta = document.getElementById('cert-tag-meta');
-      const certBadgeMeta = document.getElementById('cert-badge-meta');
-      const certTitleMeta = document.getElementById('cert-title-meta');
-      const certIssuerMeta = document.getElementById('cert-issuer-meta');
-      const certDateMeta = document.getElementById('cert-date-meta');
-      const certDescMeta = document.getElementById('cert-desc-meta');
-      const certBtnMeta = document.getElementById('cert-btn-meta');
-      const certZoomMeta = document.getElementById('cert-zoom-meta');
-
-      if (certTagMeta) certTagMeta.textContent = metaItem.tag;
-      if (certBadgeMeta) certBadgeMeta.textContent = metaItem.badge;
-      if (certTitleMeta) certTitleMeta.textContent = metaItem.title;
-      if (certIssuerMeta) certIssuerMeta.textContent = metaItem.issuer;
-      if (certDateMeta) certDateMeta.textContent = metaItem.date;
-      if (certDescMeta) certDescMeta.textContent = metaItem.desc;
-      if (certBtnMeta) certBtnMeta.textContent = metaItem.btnText;
-      if (certZoomMeta) certZoomMeta.textContent = metaItem.btnText;
-
-      // DeepLearning.AI
-      const aiItem = t.certificates.items[1];
-      const certTagAi = document.getElementById('cert-tag-ai');
-      const certBadgeAi = document.getElementById('cert-badge-ai');
-      const certTitleAi = document.getElementById('cert-title-ai');
-      const certIssuerAi = document.getElementById('cert-issuer-ai');
-      const certDateAi = document.getElementById('cert-date-ai');
-      const certDescAi = document.getElementById('cert-desc-ai');
-      const certBtnAi = document.getElementById('cert-btn-ai');
-      const certZoomAi = document.getElementById('cert-zoom-ai');
-
-      if (certTagAi) certTagAi.textContent = aiItem.tag;
-      if (certBadgeAi) certBadgeAi.textContent = aiItem.badge;
-      if (certTitleAi) certTitleAi.textContent = aiItem.title;
-      if (certIssuerAi) certIssuerAi.textContent = aiItem.issuer;
-      if (certDateAi) certDateAi.textContent = aiItem.date;
-      if (certDescAi) certDescAi.textContent = aiItem.desc;
-      if (certBtnAi) certBtnAi.textContent = aiItem.btnText;
-      if (certZoomAi) certZoomAi.textContent = aiItem.btnText;
-    }
 
     // Work / 7P Studio
     const workKicker = document.getElementById('work-kicker');
@@ -804,78 +751,6 @@ class App {
     }
   }
 
-  initCertificatesModal() {
-    const modal = document.getElementById('cert-modal');
-    if (!modal) return;
-
-    const modalImg = document.getElementById('cert-modal-img');
-    const modalHeading = document.getElementById('cert-modal-heading');
-    const modalSub = document.getElementById('cert-modal-sub');
-    const closeBtn = document.getElementById('cert-modal-close');
-    const backdrop = document.getElementById('cert-modal-backdrop');
-
-    const certData = {
-      meta: {
-        src: '/assets/certificates/cert-meta-frontend.webp',
-        titleEn: 'Meta Front-End Developer — Professional Certificate',
-        titleAr: 'مطور واجهات أمامية معتمد من Meta — شهادة مهنية احترافية (9 دورات)',
-        issuerEn: 'Issued by Meta via Coursera • Verified Credential (Jan 4, 2025)',
-        issuerAr: 'معتمدة وموثقة من شركة Meta العالمية عبر كورسيرا (4 يناير 2025)'
-      },
-      ai: {
-        src: '/assets/certificates/cert-ai-for-everyone.webp',
-        titleEn: 'AI For Everyone — DeepLearning.AI',
-        titleAr: 'الذكاء الاصطناعي للجميع — DeepLearning.AI (أندرو نج)',
-        issuerEn: 'Authorized by DeepLearning.AI & Andrew Ng via Coursera (Jan 28, 2026)',
-        issuerAr: 'معتمدة من DeepLearning.AI بإشراف أندرو نج عبر كورسيرا (28 يناير 2026)'
-      }
-    };
-
-    const openModal = (certKey) => {
-      const data = certData[certKey];
-      if (!data) return;
-
-      const isEn = this.currentLang === 'en';
-      if (modalImg) modalImg.src = data.src;
-      if (modalHeading) modalHeading.textContent = isEn ? data.titleEn : data.titleAr;
-      if (modalSub) modalSub.textContent = isEn ? data.issuerEn : data.issuerAr;
-
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    };
-
-    const closeModal = () => {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
-
-    const triggers = document.querySelectorAll('[data-cert-view]');
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const certKey = btn.getAttribute('data-cert-view');
-        openModal(certKey);
-      });
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const certKey = btn.getAttribute('data-cert-view');
-          openModal(certKey);
-        }
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (backdrop) backdrop.addEventListener('click', closeModal);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModal();
-      }
-    });
-  }
 }
 
 // Instantiate on DOM ready
