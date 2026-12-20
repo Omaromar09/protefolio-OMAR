@@ -113,10 +113,17 @@ class EditorialPortfolioApp {
     this.save('omar_portfolio_theme_v2', theme);
     document.documentElement.setAttribute('data-theme', theme);
 
-    const nextLabel = theme === 'dark' ? 'LIGHT' : 'DARK';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.content = theme === 'dark' ? '#09090B' : '#EFECE6';
 
+    this.updateThemeLabels();
+  }
+
+  updateThemeLabels() {
+    const isEn = this.currentLang === 'en';
+    const nextLabel = this.currentTheme === 'dark'
+      ? (isEn ? 'Light' : 'فاتح')
+      : (isEn ? 'Dark' : 'داكن');
     const btnLabel = document.getElementById('theme-toggle-label');
     const mobileBtn = document.getElementById('mobile-theme-btn');
     if (btnLabel) btnLabel.textContent = nextLabel;
@@ -181,30 +188,45 @@ class EditorialPortfolioApp {
       const category = project.category[lang] || project.category.en;
       const desc = project.description[lang] || project.description.en;
       const tags = project.highlights?.[lang] || project.highlights?.en || [];
-      const cta = project.ctaLabel?.[lang] || (isEn ? 'View Project' : 'شوف المشروع');
+      const cta = project.ctaLabel?.[lang] || null;
+      const hasLink = Boolean(project.link);
+      const badge = project.badge ? `<span class="proj-demo-badge" dir="ltr">${project.badge}</span>` : '';
+      const mediaBadge = project.badge ? `<span class="proj-media-badge" dir="ltr">${project.badge}</span>` : '';
       const isReversed = idx % 2 === 1;
+
+      const mediaBlock = hasLink
+        ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-media" aria-label="${title}">
+             ${mediaBadge}
+             <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
+           </a>`
+        : `<div class="proj-media">
+             ${mediaBadge}
+             <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
+           </div>`;
+
+      const actionsBlock = hasLink && cta
+        ? `<div class="proj-actions">
+             <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic>${cta} ↗</a>
+           </div>`
+        : '';
 
       return `
         <div class="proj-deck-item" style="--deck-i: ${idx};">
           <article class="proj-card" style="--proj-glow: ${project.glowColor || 'rgba(234, 170, 0, 0.16)'};">
             <div class="proj-card-spotlight" aria-hidden="true"></div>
             <div class="proj-spread ${isReversed ? 'is-reversed' : ''}">
-              <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-media" aria-label="${title}">
-                <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
-              </a>
+              ${mediaBlock}
               <div class="proj-info">
                 <div class="proj-meta">
                   <span class="proj-num">${project.number} / ${String(projects.length).padStart(2, '0')}</span>
                   <span>—</span>
                   <span>${category}</span>
+                  ${badge}
                 </div>
                 <h3 class="proj-title">${title}</h3>
                 <p class="proj-desc">${desc}</p>
                 ${tags.length ? `<div class="proj-tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>` : ''}
-                <div class="proj-actions">
-                  <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic>${cta} ↗</a>
-                  <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-outline">${project.previewUrlLabel}</a>
-                </div>
+                ${actionsBlock}
               </div>
             </div>
           </article>
@@ -256,13 +278,33 @@ class EditorialPortfolioApp {
     const dockItems = Array.from(document.querySelectorAll('.dock-item'));
     const dock = document.getElementById('floating-dock');
 
+    let lastScrollY = window.scrollY || 0;
+    let scrollingDownHidden = false;
+    const footerEl = document.querySelector('.ed-footer');
+    const contactEl = document.getElementById('contact');
+
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop;
+      const delta = y - lastScrollY;
+      lastScrollY = y;
+
+      if (delta > 7) scrollingDownHidden = true;
+      else if (delta < -7) scrollingDownHidden = false;
+
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
       if (header) header.classList.toggle('is-scrolled', y > 40);
-      const atFooter = y + window.innerHeight >= document.documentElement.scrollHeight - 140;
-      if (dock) dock.classList.toggle('is-hidden', y < window.innerHeight * 0.65 || atFooter);
+
+      const inHero = y < window.innerHeight * 0.65;
+      const nearFooter = footerEl
+        ? footerEl.getBoundingClientRect().top <= window.innerHeight + 30
+        : (y + window.innerHeight >= document.documentElement.scrollHeight - 180);
+      const deepInContact = contactEl
+        ? contactEl.getBoundingClientRect().top <= 120
+        : false;
+      if (dock) {
+        dock.classList.toggle('is-hidden', inHero || nearFooter || deepInContact || scrollingDownHidden);
+      }
 
       const probe = window.innerHeight * 0.45;
       let activeSec = 'hero';
@@ -412,45 +454,46 @@ class EditorialPortfolioApp {
 
     setText('nav-brand-text', t.nav.brand);
     setText('nav-role-text', isEn ? 'Web Developer' : 'مطور مواقع ويب');
-    setText('header-status-text', isEn ? 'AVAILABLE FOR WORK' : 'متاح للتعاون');
+    setText('header-status-text', isEn ? 'Available for Work' : 'متاح للتعاون');
     setText('lang-toggle-btn', t.nav.langToggle);
     setText('mobile-lang-btn', t.nav.langToggle);
+    this.updateThemeLabels();
+    const avatarEl = document.querySelector('.ed-avatar');
+    if (avatarEl) avatarEl.alt = isEn ? 'Omar Mohamed' : 'عمر محمد';
 
     setText('drw-about', isEn ? 'My Story' : 'حكايتي');
     setText('drw-services', isEn ? 'My Craft' : 'صنعتي');
-    setText('drw-work', isEn ? 'Selected Work' : 'المشاريع');
-    setText('drw-contact', isEn ? 'Connect' : 'تواصل معايا');
+    setText('drw-work', isEn ? 'Projects' : 'مشاريعي');
+    setText('drw-contact', isEn ? 'Contact' : 'تواصل معايا');
 
     setText('hero-l1', isEn ? 'OMAR' : 'عمر');
     setText('hero-l2', isEn ? 'MOHAMED' : 'محمد');
     setText('hero-calm-lead', isEn
-      ? 'Designing and building fast, clean, and intuitive web experiences with calm motion and refined detail.'
-      : 'بصمم وببرمج مواقع ويب سريعة ونظيفة ومريحة في الاستخدام، بحركة ناعمة وتفاصيل واضحة.');
+      ? 'Designing and building clean, intuitive websites with fast performance, smooth motion, and refined detail.'
+      : 'بصمم وببرمج مواقع ويب نظيفة ومريحة في الاستخدام، بأداء سريع وحركة ناعمة وتفاصيل واضحة.');
     setText('hero-cta-work-text', isEn ? 'Explore Projects ↗' : 'شوف المشاريع ↗');
     setText('hero-cta-contact-text', isEn ? 'Contact Me' : 'تواصل معايا');
-    setText('hero-meta-work', isEn ? 'Selected Works' : 'أعمال مختارة');
+    setText('hero-meta-work', isEn ? 'Work Studio' : 'استوديو العمل');
     setText('hero-meta-studio-link', isEn
-      ? 'See all full projects on 7P Studio ↗'
-      : 'شوف كل المشاريع كاملة على 7P Studio ↗');
-    setText('hero-meta-role1', isEn ? 'Web Developer' : 'مطور مواقع ويب');
-    setText('hero-meta-role2', isEn ? 'engomar.tech' : 'Web Developer');
+      ? 'Explore studio work on 7P Studio ↗'
+      : 'شوف أعمال الاستوديو على 7P Studio ↗');
 
     setText('about-kicker', isEn ? 'MY STORY' : 'حكايتي');
     setText('about-statement', isEn
-      ? 'I’m Omar Mohamed — a web designer and front-end developer based in Egypt who builds fast, clean, and intuitive digital experiences designed to feel effortless on every screen.'
-      : 'أنا عمر محمد — مصمم ومطور واجهات ويب في مصر، ببني تجارب رقمية سريعة ونظيفة ومريحة في الاستخدام بحيث تحسها سهلة وسلسة على أي شاشة.');
+      ? 'I’m Omar Mohamed — a web designer and front-end developer in Egypt building clean, intuitive digital experiences with fast performance and smooth motion across screens.'
+      : 'أنا عمر محمد — مصمم ومطور واجهات ويب في مصر، ببني تجارب رقمية نظيفة ومريحة في الاستخدام بأداء سريع وحركة ناعمة على مختلف الشاشات.');
     setText('story-l1', isEn ? 'WHAT I DO' : 'بعمل إيه');
     setText('story-p1', isEn
-      ? 'I bridge UI/UX design in Figma with clean, modern front-end code — combining clear visual hierarchy, responsive layouts, organic 60fps motion, and lightweight 3D details.'
-      : 'بربط بين تصميم واجهات المستخدم على Figma وبين كود Front-End نظيف وسريع — تسلسل بصري واضح، تصميم متجاوب، حركة ناعمة 60fps، ولمسات 3D خفيفة.');
+      ? 'I connect interface design in Figma with clean, fast front-end code — clear visual hierarchy, responsive layouts, and smooth motion.'
+      : 'بربط بين تصميم الواجهات وتجربة المستخدم وبين كود نظيف بأداء سريع — تسلسل بصري واضح، تصميم متجاوب، وحركة ناعمة.');
     setText('story-l2', isEn ? 'WHAT I WORK ON' : 'بشتغل على إيه');
     setHtml('story-p2', isEn
-      ? 'Alongside personal web experiments, I ship live commercial websites, e-commerce stores, and interactive 3D storefronts with Eng. Mostafa Gad at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
-      : 'بجانب تجاربي الشخصية، بشتغل على مواقع تجارية حقيقية ومتاجر إلكترونية وتجارب 3D تفاعلية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
+      ? 'Alongside personal apps and web experiments, I build business websites and online stores with Eng. Mostafa Gad at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
+      : 'بجانب مشاريعي وتجاربي الشخصية، بشتغل على مواقع شركات ومتاجر إلكترونية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
     setText('story-l3', isEn ? 'WHAT TO EXPECT' : 'تتوقع إيه من شغلي');
     setText('story-p3', isEn
-      ? 'Thoughtful interfaces free of clutter, fast loading performance, smooth scroll-driven storytelling, and responsive execution built with real attention to detail.'
-      : 'واجهات مدروسة بدون زحمة، أداء وسرعة عالية، حركة وتجربة تمرير سلسة، وتنفيذ متجاوب فيه اهتمام حقيقي بالتفاصيل.');
+      ? 'Thoughtful interfaces free of clutter, fast performance, smooth scrolling, and responsive layouts built with real attention to detail.'
+      : 'واجهات مدروسة بدون زحمة، أداء سريع، حركة وتجربة تمرير ناعمة، وتنفيذ متجاوب فيه اهتمام بالتفاصيل.');
 
     setText('services-kicker', isEn ? 'MY CRAFT' : 'صنعتي');
     setHtml('services-title', isEn
@@ -465,14 +508,10 @@ class EditorialPortfolioApp {
       if (tags && item.tags) tags.innerHTML = item.tags.map((tag) => `<span>${tag}</span>`).join('');
     });
 
-    setText('work-kicker', isEn ? 'SELECTED WORK' : 'أعمال مختارة');
+    setText('work-kicker', isEn ? 'PROJECTS' : 'مشاريعي');
     setHtml('work-title', isEn
-      ? 'Built with <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link"><em>7P Studio</em></a>.'
-      : 'مشاريع خرجت من <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link"><em>7P Studio</em></a>.');
-    setHtml('work-studio-note', isEn
-      ? 'All commercial work & studio portfolio live on <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link" style="margin-inline-start:6px;">7P Studio ↗</a>'
-      : 'باقي المشاريع وشغل الاستوديو الكامل موجود على <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link" style="margin-inline-start:6px;">7P Studio ↗</a>');
-    setText('work-studio-btn', isEn ? 'Visit 7pstudio.tech ↗' : 'زيارة 7pstudio.tech ↗');
+      ? 'Selected projects & <em>work.</em>'
+      : 'مشاريع وأعمال <em>مختارة.</em>');
     this.renderEditorialProjects();
 
     setText('contact-kicker', t.contact.tag);
@@ -482,14 +521,11 @@ class EditorialPortfolioApp {
     setText('contact-wa-label', t.contact.whatsappLabel);
     setText('contact-email-label', t.contact.emailLabel);
     setText('contact-insta-label', t.contact.instaLabel);
+    setText('contact-linkedin-label', t.contact.linkedinLabel);
     setText('contact-wa-btn', `${t.contact.chatBtn} ↗`);
     setText('contact-mail-btn', `${t.contact.mailBtn} ↗`);
     setText('contact-insta-btn', `${t.contact.profileBtn} ↗`);
-    setText('studio-card-title', t.contact.studioTitle);
-    setHtml('studio-card-desc', isEn
-      ? 'For client projects, company platforms, and online stores, reach out directly through our team at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
-      : 'لتنفيذ المواقع والمتاجر الكبيرة، تقدر تطلب وتتابع مشروعك مباشرة مع فريقنا في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
-    setText('studio-card-btn-text', t.contact.studioBtn);
+    setText('contact-linkedin-btn', `${t.contact.linkedinBtn} ↗`);
 
     setText('dock-lbl-story', t.dock.story);
     setText('dock-lbl-craft', t.dock.craft);
@@ -523,58 +559,15 @@ class EditorialPortfolioApp {
     }
   }
 
-  initCertificatesModal() {
-    const modal = document.getElementById('cert-modal');
-    if (!modal) return;
-    const certData = {
-      meta: {
-        src: '/assets/certificates/cert-meta-frontend.webp',
-        titleEn: 'Meta Front-End Developer — Professional Certificate',
-        titleAr: 'مطور واجهات أمامية معتمد من Meta — شهادة مهنية احترافية (9 دورات)',
-        issuerEn: 'Issued by Meta via Coursera • Verified Credential (Jan 4, 2026)',
-        issuerAr: 'معتمدة وموثقة من شركة Meta العالمية عبر كورسيرا (4 يناير 2026)'
-      },
-      ai: {
-        src: '/assets/certificates/cert-ai-for-everyone.webp',
-        titleEn: 'AI For Everyone — DeepLearning.AI',
-        titleAr: 'الذكاء الاصطناعي للجميع — DeepLearning.AI (أندرو نج)',
-        issuerEn: 'Authorized by DeepLearning.AI & Andrew Ng via Coursera (Jan 28, 2026)',
-        issuerAr: 'معتمدة من DeepLearning.AI بإشراف أندرو نج عبر كورسيرا (28 يناير 2026)'
-      }
-    };
-    const open = (key) => {
-      const d = certData[key];
-      if (!d) return;
-      const isEn = this.currentLang === 'en';
-      document.getElementById('cert-modal-img').src = d.src;
-      document.getElementById('cert-modal-heading').textContent = isEn ? d.titleEn : d.titleAr;
-      document.getElementById('cert-modal-sub').textContent = isEn ? d.issuerEn : d.issuerAr;
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    };
-    const close = () => {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
-    document.querySelectorAll('[data-cert-view]').forEach((el) => {
-      el.addEventListener('click', () => open(el.getAttribute('data-cert-view')));
-    });
-    document.getElementById('cert-modal-close')?.addEventListener('click', close);
-    document.getElementById('cert-modal-backdrop')?.addEventListener('click', close);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
-    });
-  }
-
   initCopyButtons() {
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    document.querySelectorAll('[data-copy-target], [data-copy-value]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const el = document.getElementById(btn.getAttribute('data-copy-target'));
-        if (!el) return;
+        const directVal = btn.getAttribute('data-copy-value');
+        const targetId = btn.getAttribute('data-copy-target');
+        const textToCopy = directVal || document.getElementById(targetId)?.textContent?.trim();
+        if (!textToCopy) return;
         try {
-          await navigator.clipboard.writeText(el.textContent.trim());
+          await navigator.clipboard.writeText(textToCopy);
           const isEn = this.currentLang === 'en';
           btn.classList.add('copied');
           btn.textContent = isEn ? 'Copied!' : 'تم النسخ!';
@@ -611,20 +604,6 @@ class EditorialPortfolioApp {
       const url = `https://wa.me/201221576360?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
-  }
-
-  initCairoClock() {
-    const tick = () => {
-      const el = document.getElementById('hero-live-time');
-      if (!el) return;
-      try {
-        el.textContent = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: true
-        }).format(new Date());
-      } catch {}
-    };
-    tick();
-    setInterval(tick, 15000);
   }
 
   bindEvents() {

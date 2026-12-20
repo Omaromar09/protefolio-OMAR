@@ -680,6 +680,10 @@ html[lang="ar"] .hero-name {
   stroke-width: 2.2;
 }
 
+html[dir="rtl"] .hero-sw-btn svg {
+  transform: scaleX(-1);
+}
+
 .hero-sw-dots {
   display: inline-flex;
   align-items: center;
@@ -1084,6 +1088,7 @@ html[data-theme="light"] .proj-card {
 .proj-meta {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -1091,7 +1096,49 @@ html[data-theme="light"] .proj-card {
   margin-bottom: 14px;
 }
 
-.proj-num { color: var(--accent); }
+.proj-num {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.proj-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: rgba(234, 170, 0, 0.14);
+  border: 1px solid rgba(234, 170, 0, 0.42);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.proj-media-badge {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FAF8F4;
+  background: rgba(14, 14, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(234, 170, 0, 0.55);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 
 .proj-title {
   font-family: var(--font-display-en);
@@ -1315,7 +1362,7 @@ html[data-theme="light"] .footer-wordmark-text {
 /* Floating Apple Liquid Glass Bottom Dock */
 .floating-liquid-dock {
   position: fixed;
-  bottom: 20px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 350;
@@ -1324,10 +1371,18 @@ html[data-theme="light"] .footer-wordmark-text {
   align-items: center;
   gap: 8px;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
-.floating-liquid-dock.is-hidden { opacity: 0; transform: translate(-50%, 18px); }
+.floating-liquid-dock.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 22px);
+  pointer-events: none;
+}
+
+.floating-liquid-dock.is-hidden .dock-main-row {
+  pointer-events: none;
+}
 
 .dock-main-row { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
 
