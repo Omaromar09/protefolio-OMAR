@@ -9,18 +9,115 @@ export class ScrollSectionsController {
     this.lenis = lenisInstance;
     this.galleryCurrentIndex = 0;
     this.galleryCards = [];
+    this.galleryEventsBound = false;
     this.init();
   }
 
   init() {
     this.initAboutFan();
+    this.initAboutStoryReveal();
     this.initGalleryStack();
     this.initServiceCards();
+    this.initServiceCardGlow();
+    this.initCertificatesReveal();
     this.initWorkCards();
-    this.initProcessCards();
-    this.initFaqCards();
+    this.initContactReveal();
     this.initContactCopy();
     this.initBackToTop();
+  }
+
+  initAboutStoryReveal() {
+    const centerCard = document.querySelector('.about-center-card');
+    if (!centerCard) return;
+
+    const elements = centerCard.querySelectorAll('.about-bio-text, .about-vibe-widget');
+    gsap.fromTo(centerCard,
+      { y: 42, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: centerCard,
+          start: 'top 84%',
+          once: true
+        }
+      }
+    );
+
+    if (elements.length > 0) {
+      gsap.fromTo(elements,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: centerCard,
+            start: 'top 80%',
+            once: true
+          }
+        }
+      );
+    }
+  }
+
+  initServiceCardGlow() {
+    const cards = document.querySelectorAll('.service-card');
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${x}%`);
+        card.style.setProperty('--my', `${y}%`);
+      }, { passive: true });
+    });
+  }
+
+  initCertificatesReveal() {
+    const cards = document.querySelectorAll('.cert-card');
+    if (cards.length === 0) return;
+
+    gsap.fromTo(cards,
+      { y: 44, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.certificates-grid',
+          start: 'top 85%',
+          once: true
+        }
+      }
+    );
+  }
+
+  initContactReveal() {
+    const cards = document.querySelectorAll('.contact-card, .studio-project-card');
+    if (cards.length === 0) return;
+
+    gsap.fromTo(cards,
+      { y: 38, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top 82%',
+          once: true
+        }
+      }
+    );
   }
 
   initAboutFan() {
@@ -109,6 +206,9 @@ export class ScrollSectionsController {
     });
 
     this.updateGalleryStackLayout(false);
+
+    if (this.galleryEventsBound) return;
+    this.galleryEventsBound = true;
 
     if (prevBtn) {
       prevBtn.addEventListener('click', (e) => {
@@ -227,20 +327,20 @@ export class ScrollSectionsController {
   }
 
   initWorkCards() {
-    const cards = document.querySelectorAll('.work-project-card, .work-studio-banner');
-    if (cards.length === 0) return;
+    const banner = document.querySelector('.work-studio-banner');
+    if (!banner) return;
 
-    gsap.fromTo(cards,
-      { y: 40, opacity: 0 },
+    gsap.fromTo(banner,
+      { y: 24, opacity: 0 },
       {
         y: 0,
         opacity: 1,
         duration: 0.65,
-        stagger: 0.12,
         ease: 'power3.out',
         scrollTrigger: {
-          trigger: '.work-projects-grid',
-          start: 'top 85%'
+          trigger: banner,
+          start: 'top 92%',
+          once: true
         }
       }
     );

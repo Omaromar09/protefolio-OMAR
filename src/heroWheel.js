@@ -248,10 +248,10 @@ export class HeroWheelController {
         }, 0.18);
       }
 
-      // Quick flip out with vertical motion blur
+      // Quick flip out with subtle blur
       tl.to(this.cardImg, {
         y: direction > 0 ? -40 : 40,
-        filter: 'blur(0px 8px)',
+        filter: 'blur(6px)',
         opacity: 0.6,
         duration: 0.18,
         ease: 'power2.in',
@@ -267,7 +267,7 @@ export class HeroWheelController {
       // Flip in and settle with exponential ease
       tl.to(this.cardImg, {
         y: 0,
-        filter: 'blur(0px 0px)',
+        filter: 'blur(0px)',
         opacity: 1,
         duration: 0.38,
         ease: 'power3.out'

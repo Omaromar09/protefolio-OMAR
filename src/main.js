@@ -1,826 +1,538 @@
-import './styles/main.css';
+import './styles/editorial.css';
 import './styles/intro.css';
-import './styles/hero.css';
-import './styles/sections.css';
-import './styles/game.css';
-import './styles/dock.css';
 
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { translations, getCairoVibe } from './i18n.js';
+import { translations } from './i18n.js';
+import { photos, LANDING_PHOTO_INDEX } from './photosData.js';
+import { projects } from './projectsData.js';
 import { IntroController } from './intro.js';
-import { HeroWheelController } from './heroWheel.js';
-import { ScrollSectionsController } from './scrollSections.js';
-import { SnakeGame } from './snakeGame.js';
 import { initMagneticButtons } from './magnetic.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-class App {
+class EditorialPortfolioApp {
   constructor() {
-    this.currentLang = this.getSavedLanguage();
+    this.currentLang = this.getSaved('omar_portfolio_lang_pref', 'ar', ['en', 'ar']);
+    this.currentTheme = this.getSaved('omar_portfolio_theme_v2', 'dark', ['dark', 'light']);
+    this.photoIndex = LANDING_PHOTO_INDEX;
     this.lenis = null;
     this.intro = null;
-    this.heroWheel = null;
-    this.scrollSections = null;
-    this.snakeGame = null;
+    this.mm = null;
 
     this.init();
   }
 
-  getSavedLanguage() {
+  getSaved(key, fallback, allowed) {
     try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlLang = urlParams.get('lang');
-      if (urlLang === 'en' || urlLang === 'ar') return urlLang;
-
-      const pref = localStorage.getItem('omar_portfolio_lang_pref');
-      if (pref === 'en' || pref === 'ar') return pref;
-    } catch (e) {}
-    return 'en'; // English is the primary / default language
+      const urlVal = key.includes('lang') ? new URLSearchParams(window.location.search).get('lang') : null;
+      if (urlVal && allowed.includes(urlVal)) return urlVal;
+      const val = localStorage.getItem(key);
+      if (val && allowed.includes(val)) return val;
+    } catch {}
+    return fallback;
   }
 
-  saveLanguage(lang) {
-    try {
-      localStorage.setItem('omar_portfolio_lang_pref', lang);
-      localStorage.setItem('omar_portfolio_lang', lang);
-    } catch (e) {}
+  save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
   }
 
   init() {
-    // 1. Initialize Lenis Smooth Scroll
+    this.applyTheme(this.currentTheme);
     this.initLenis();
-
-    // 2. Apply initial language & dir
+    this.initHeroPortraitSwitcher();
+    this.renderEditorialProjects();
     this.applyLanguage(this.currentLang, false);
 
-    // 3. Initialize Intro Controller
     this.intro = new IntroController({
       lang: this.currentLang,
-      onHandOff: (immediate = false) => {
-        this.runHeroHandOff(immediate);
-      },
-      onComplete: () => {
-        if (this.lenis) this.lenis.start();
-      }
+      onHandOff: (immediate = false) => this.runHeroEntrance(immediate),
+      onComplete: () => { if (this.lenis) this.lenis.start(); }
     });
+    if (this.lenis && !this.intro.isComplete) {
+      this.lenis.stop();
+    }
 
-    // 4. Initialize Hero Wheel (Centerpiece)
-    this.heroWheel = new HeroWheelController();
-
-    // 5. Initialize Scroll Sections (About fan, Gallery stack, Services, Work, Contact, Footer)
-    this.scrollSections = new ScrollSectionsController(this.lenis);
-
-    // 6. Initialize Mini Snake Game ("لعبة التعبان")
-    this.snakeGame = new SnakeGame();
-
-    // 7. Initialize Magnetic Hover Buttons
     initMagneticButtons();
+    this.initCopyButtons();
+    this.initWhatsAppComposer();
+    this.initScrollSystems();
+    this.bindEvents();
 
-    // 7. Live Cairo Clock Ticker & Vibe
-    this.initCairoClock();
+    try {
+      if (new URLSearchParams(window.location.search).get('skip') === '1' && this.intro) {
+        this.intro.skipToHero(false);
+      }
+    } catch {}
 
-    // 8. Initialize Floating Liquid Glass Bottom Dock
-    this.initFloatingDock();
-
-    // 9. Initialize Certificates Lightbox Modal
-    this.initCertificatesModal();
-
-    // 10. Navigation & Language Events
-    this.bindGlobalEvents();
-
-    // 11. Test / URL parameters (?t=2.5, ?skip=1)
-    this.checkUrlParams();
-
-    // Check visibility change to pause loops
+    window.addEventListener('load', () => ScrollTrigger.refresh());
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (this.lenis) this.lenis.stop();
-      } else {
-        if (this.lenis && this.intro && this.intro.isComplete) this.lenis.start();
+      if (this.lenis) {
+        document.hidden ? this.lenis.stop() : (this.intro?.isComplete && this.lenis.start());
       }
     });
-  }
-
-  checkUrlParams() {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const testTime = urlParams.get('t');
-      const testSkip = urlParams.get('skip');
-
-      if (testSkip === '1') {
-        this.intro.skipToHero(false);
-      } else if (testTime !== null) {
-        const timeVal = parseFloat(testTime);
-        if (!isNaN(timeVal)) {
-          setTimeout(() => {
-            if (this.intro && this.intro.timeline) {
-              this.intro.timeline.pause(timeVal);
-              if (timeVal >= 8.75) {
-                const landingCard = document.getElementById('intro-landing-card');
-                if (landingCard) landingCard.classList.add('has-orange-border');
-              }
-              if (timeVal >= 10.0) {
-                this.runHeroHandOff(true);
-              }
-            }
-          }, 50);
-        }
-      }
-
-      const testScroll = urlParams.get('scroll');
-      if (testScroll) {
-        setTimeout(() => {
-          const target = document.getElementById(testScroll);
-          if (target) {
-            target.scrollIntoView({ behavior: 'instant', block: 'start' });
-          }
-        }, 400);
-      }
-    } catch (e) {}
   }
 
   initLenis() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     this.lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5
+      wheelMultiplier: 0.9
     });
 
     this.lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      this.lenis.raf(time * 1000);
-    });
-
+    gsap.ticker.add((time) => this.lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
 
-  runHeroHandOff(immediate = false) {
-    const nav = document.getElementById('site-nav');
-    const heroTitle = document.getElementById('hero-title');
-    const heroBadge = document.getElementById('hero-badge');
-    const heroSubtitle = document.getElementById('hero-subtitle');
-    const heroActions = document.querySelector('.hero-actions');
-
-    if (immediate) {
-      if (nav) gsap.set(nav, { y: 0, opacity: 1, pointerEvents: 'auto' });
-      if (heroTitle) gsap.set(heroTitle, { y: 0, opacity: 1, clipPath: 'inset(0% 0 0% 0)' });
-      if (heroBadge) gsap.set(heroBadge, { y: 0, opacity: 1 });
-      if (heroSubtitle) gsap.set(heroSubtitle, { y: 0, opacity: 1 });
-      if (heroActions) gsap.set(heroActions, { scale: 1, opacity: 1 });
+  runHeroEntrance(immediate = false) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (immediate || prefersReduced) {
+      gsap.set('#site-nav, #hero .hero-name > span, .hero-photo-switcher, .hero-footer-strip, .hero-portrait-img', {
+        opacity: 1, y: 0, clearProps: 'transform'
+      });
       return;
     }
 
-    const handOffTl = gsap.timeline({
-      defaults: { ease: 'power3.out' }
-    });
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.fromTo('#site-nav', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, 0)
+      .fromTo('.hero-portrait-img', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.0 }, 0.05)
+      .fromTo('#hero .hero-name > span', { y: 64, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 0.85 }, 0.15)
+      .fromTo('.hero-photo-switcher', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, 0.45)
+      .fromTo('.hero-footer-strip', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, 0.52);
+  }
 
-    // Nav drops in from top
-    if (nav) {
-      handOffTl.fromTo(nav,
-        { y: -80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, pointerEvents: 'auto' },
-        0
-      );
+  applyTheme(theme) {
+    this.currentTheme = theme;
+    this.save('omar_portfolio_theme_v2', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+
+    const nextLabel = theme === 'dark' ? 'LIGHT' : 'DARK';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.content = theme === 'dark' ? '#09090B' : '#EFECE6';
+
+    const btnLabel = document.getElementById('theme-toggle-label');
+    const mobileBtn = document.getElementById('mobile-theme-btn');
+    if (btnLabel) btnLabel.textContent = nextLabel;
+    if (mobileBtn) mobileBtn.textContent = nextLabel;
+  }
+
+  initHeroPortraitSwitcher() {
+    const prevBtn = document.getElementById('wheel-btn-prev');
+    const nextBtn = document.getElementById('wheel-btn-next');
+    const dotsWrap = document.getElementById('hero-sw-dots');
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = photos.map((_, i) => `
+        <button type="button" class="hero-sw-dot ${i === this.photoIndex ? 'is-active' : ''}" data-photo-idx="${i}" aria-label="Photo ${i + 1}"></button>
+      `).join('');
+      dotsWrap.querySelectorAll('.hero-sw-dot').forEach((d) => {
+        d.addEventListener('click', () => {
+          const idx = parseInt(d.getAttribute('data-photo-idx'), 10);
+          if (!isNaN(idx)) this.setHeroPhoto(idx);
+        });
+      });
     }
 
-    // Hero Badge fades & slides
-    if (heroBadge) {
-      handOffTl.fromTo(heroBadge,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5 },
-        0.15
-      );
-    }
+    if (prevBtn) prevBtn.addEventListener('click', () => this.setHeroPhoto((this.photoIndex - 1 + photos.length) % photos.length));
+    if (nextBtn) nextBtn.addEventListener('click', () => this.setHeroPhoto((this.photoIndex + 1) % photos.length));
+    this.setHeroPhoto(this.photoIndex, false);
+  }
 
-    // Hero Title unfolds with mask
-    if (heroTitle) {
-      handOffTl.fromTo(heroTitle,
-        { y: 40, opacity: 0, clipPath: 'inset(100% 0 0% 0)' },
-        { y: 0, opacity: 1, clipPath: 'inset(0% 0 0% 0)', duration: 0.7 },
-        0.25
-      );
-    }
+  setHeroPhoto(idx, animate = true) {
+    this.photoIndex = idx;
+    const p = photos[idx];
+    const img = document.getElementById('hero-card-img');
+    const counter = document.getElementById('wheel-counter-text');
+    if (counter) counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
 
-    // Hero Subtitle unfolds
-    if (heroSubtitle) {
-      handOffTl.fromTo(heroSubtitle,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55 },
-        0.35
-      );
-    }
+    document.querySelectorAll('.hero-sw-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
 
-    // Buttons grow
-    if (heroActions) {
-      handOffTl.fromTo(heroActions,
-        { scale: 0.88, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' },
-        0.45
-      );
+    if (img && p) {
+      const swap = () => {
+        img.src = p.src;
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = p.focalPoint;
+        img.alt = this.currentLang === 'en' ? p.altEn : p.altAr;
+      };
+      if (animate) {
+        gsap.to(img, {
+          opacity: 0.25, duration: 0.2,
+          onComplete: () => { swap(); gsap.to(img, { opacity: 1, duration: 0.45, ease: 'power2.out' }); }
+        });
+      } else swap();
     }
   }
 
-  applyLanguage(lang, refreshScroll = true) {
-    this.currentLang = lang;
-    this.saveLanguage(lang);
-
-    const t = translations[lang];
+  renderEditorialProjects() {
+    const root = document.getElementById('projects-editorial-root');
+    if (!root) return;
+    const lang = this.currentLang;
     const isEn = lang === 'en';
 
-    // Update root attributes
+    root.innerHTML = projects.map((project, idx) => {
+      const title = project.title[lang] || project.title.en;
+      const category = project.category[lang] || project.category.en;
+      const desc = project.description[lang] || project.description.en;
+      const tags = project.highlights?.[lang] || project.highlights?.en || [];
+      const cta = project.ctaLabel?.[lang] || (isEn ? 'View Project' : 'شوف المشروع');
+      const isReversed = idx % 2 === 1;
+
+      return `
+        <div class="proj-deck-item" style="--deck-i: ${idx};">
+          <article class="proj-card" style="--proj-glow: ${project.glowColor || 'rgba(234, 170, 0, 0.16)'};">
+            <div class="proj-card-spotlight" aria-hidden="true"></div>
+            <div class="proj-spread ${isReversed ? 'is-reversed' : ''}">
+              <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-media" aria-label="${title}">
+                <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
+              </a>
+              <div class="proj-info">
+                <div class="proj-meta">
+                  <span class="proj-num">${project.number} / ${String(projects.length).padStart(2, '0')}</span>
+                  <span>—</span>
+                  <span>${category}</span>
+                </div>
+                <h3 class="proj-title">${title}</h3>
+                <p class="proj-desc">${desc}</p>
+                ${tags.length ? `<div class="proj-tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>` : ''}
+                <div class="proj-actions">
+                  <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic>${cta} ↗</a>
+                  <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-outline">${project.previewUrlLabel}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }).join('');
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      root.querySelectorAll('.proj-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+          card.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+        });
+      });
+    }
+  }
+
+  wrapDisplayHeadings() {
+    ['services-title', 'contact-title'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const nodes = Array.from(el.childNodes);
+      const wrapWord = (word, isEm) => {
+        if (!word) return '';
+        return `<span class="word-mask"><span class="word-mask-inner">${isEm ? `<em>${word}</em>` : word}</span></span>`;
+      };
+      const rebuilt = nodes.map((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.textContent.trim().split(/\s+/).filter(Boolean).map((w) => wrapWord(w, false)).join(' ');
+        }
+        if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'EM') {
+          return node.textContent.trim().split(/\s+/).filter(Boolean).map((w) => wrapWord(w, true)).join(' ');
+        }
+        return node.outerHTML || '';
+      }).filter(Boolean).join(' ');
+      el.innerHTML = rebuilt;
+    });
+  }
+
+  initScrollSystems() {
+    if (this.mm) this.mm.revert();
+    this.mm = gsap.matchMedia();
+
+    const progressBar = document.getElementById('ed-progress');
+    const header = document.getElementById('site-nav');
+    const bgSlides = Array.from(document.querySelectorAll('.cinema-bg-slide'));
+    const sections = Array.from(document.querySelectorAll('[data-bg-trigger]'));
+    const dockItems = Array.from(document.querySelectorAll('.dock-item'));
+    const dock = document.getElementById('floating-dock');
+
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+      if (header) header.classList.toggle('is-scrolled', y > 40);
+      const atFooter = y + window.innerHeight >= document.documentElement.scrollHeight - 140;
+      if (dock) dock.classList.toggle('is-hidden', y < window.innerHeight * 0.65 || atFooter);
+
+      const probe = window.innerHeight * 0.45;
+      let activeSec = 'hero';
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= probe) {
+          activeSec = sec.getAttribute('data-bg-trigger');
+        }
+      }
+      bgSlides.forEach((slide) => {
+        slide.classList.toggle('is-active', slide.getAttribute('data-bg-section') === activeSec);
+      });
+      dockItems.forEach((item) => {
+        item.classList.toggle('is-active', item.getAttribute('data-nav') === activeSec);
+      });
+    };
+
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    this._onScroll = onScroll;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const storyEl = document.getElementById('about-statement');
+    if (storyEl) {
+      const text = storyEl.textContent.trim().replace(/\s+/g, ' ');
+      storyEl.innerHTML = text.split(' ').map((w) => `<span class="story-word">${w}</span>`).join(' ');
+      const words = Array.from(storyEl.querySelectorAll('.story-word'));
+
+      this.mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Animate non-#work sections without breaking sticky positioning inside #work
+        gsap.utils.toArray('.ed-section:not(#work)').forEach((section) => {
+          const container = section.querySelector('.ed-container');
+          if (!container) return;
+
+          gsap.fromTo(section,
+            { clipPath: 'inset(5% 0% 0% 0%)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out',
+              scrollTrigger: { trigger: section, start: 'top 98%', end: 'top 25%', scrub: 0.55 }
+            }
+          );
+
+          gsap.fromTo(container,
+            { y: 52, opacity: 0.2 },
+            {
+              y: 0, opacity: 1, ease: 'power2.out',
+              scrollTrigger: { trigger: section, start: 'top 94%', end: 'top 28%', scrub: 0.55 }
+            }
+          );
+        });
+
+        // Masked Stagger Word Reveal for Display Headings
+        ['#services-title', '#contact-title'].forEach((sel) => {
+          const heading = document.querySelector(sel);
+          const inners = heading?.querySelectorAll('.word-mask-inner');
+          if (heading && inners?.length) {
+            gsap.fromTo(inners,
+              { yPercent: 118, opacity: 0 },
+              {
+                yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.06, ease: 'power3.out',
+                scrollTrigger: { trigger: heading, start: 'top 86%', once: true }
+              }
+            );
+          }
+        });
+
+        ScrollTrigger.create({
+          trigger: '#about',
+          start: 'top 72%',
+          end: 'center 42%',
+          scrub: 0.4,
+          onUpdate: (self) => {
+            const p = self.progress;
+            words.forEach((w, idx) => {
+              const s = (idx / words.length) * 0.85;
+              const local = Math.max(0, Math.min(1, (p - s) / 0.16));
+              w.style.opacity = String(0.2 + local * 0.8);
+            });
+          }
+        });
+
+        gsap.utils.toArray('.pillar-row').forEach((row, i) => {
+          gsap.from(row, {
+            y: 34, opacity: 0, duration: 0.7, delay: i * 0.08, ease: 'power3.out',
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 84%',
+              once: true,
+              onEnter: () => row.classList.add('is-revealed')
+            }
+          });
+        });
+      });
+
+      // Sticky Stacked Project Deck GSAP Scale-Down Depth (Desktop only)
+      this.mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+        const deckItems = gsap.utils.toArray('.proj-deck-item');
+        deckItems.forEach((item, idx) => {
+          if (idx >= deckItems.length - 1) return;
+          const card = item.querySelector('.proj-card');
+          const nextItem = deckItems[idx + 1];
+          if (!card || !nextItem) return;
+
+          gsap.fromTo(card,
+            { scale: 1, opacity: 1 },
+            {
+              scale: 0.935,
+              opacity: 0.82,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextItem,
+                start: 'top 90%',
+                end: 'top 22%',
+                scrub: 0.35
+              }
+            }
+          );
+        });
+      });
+
+      this.mm.add('(prefers-reduced-motion: reduce)', () => {
+        words.forEach((w) => { w.style.opacity = '1'; });
+        document.querySelectorAll('.pillar-row').forEach((r) => r.classList.add('is-revealed'));
+      });
+    }
+  }
+
+  applyLanguage(lang, refresh = true) {
+    this.currentLang = lang;
+    this.save('omar_portfolio_lang_pref', lang);
+    const isEn = lang === 'en';
+    const t = translations[lang];
+
     document.documentElement.lang = lang;
     document.documentElement.dir = isEn ? 'ltr' : 'rtl';
     document.title = t.meta.title;
 
-    // Meta tags
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = t.meta.description;
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = t.meta.title;
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.content = t.meta.description;
-    const twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.content = t.meta.title;
-    const twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.content = t.meta.description;
+    const setText = (id, text) => { const el = document.getElementById(id); if (el && text !== undefined) el.textContent = text; };
+    const setHtml = (id, html) => { const el = document.getElementById(id); if (el && html !== undefined) el.innerHTML = html; };
 
-    // Skip Button
-    const skipBtn = document.getElementById('intro-skip-btn');
-    if (skipBtn) skipBtn.setAttribute('aria-label', isEn ? 'Skip intro' : 'تخطي المقدمة');
-    const skipLabel = document.getElementById('skip-btn-label');
-    if (skipLabel) skipLabel.textContent = t.nav.skipIntro;
+    setText('intro-line1-prefix', t.intro.headlineLine1Prefix);
+    setText('intro-line1-suffix', t.intro.headlineLine1Suffix);
+    setText('intro-line2-suffix', t.intro.headlineLine2Suffix);
+    const rollerItems = document.querySelectorAll('#intro-roller-track .intro-roller-item');
+    t.intro.rotatingWords.forEach((w, i) => { if (rollerItems[i]) rollerItems[i].textContent = w; });
+    setText('intro-meet-l1', t.intro.meetOmarLine1);
+    setHtml('intro-meet-l2', `${t.intro.meetOmarLine2.replace(/\.$/, '')}<span class="highlight-dot">.</span>`);
 
-    // Intro Texts
-    const introL1Pre = document.getElementById('intro-line1-prefix');
-    const introL1Suf = document.getElementById('intro-line1-suffix');
-    const introL2Suf = document.getElementById('intro-line2-suffix');
-    if (introL1Pre) introL1Pre.textContent = t.intro.headlineLine1Prefix;
-    if (introL1Suf) introL1Suf.textContent = t.intro.headlineLine1Suffix;
-    if (introL2Suf) introL2Suf.textContent = t.intro.headlineLine2Suffix;
+    setText('nav-brand-text', t.nav.brand);
+    setText('nav-role-text', isEn ? 'Web Developer' : 'مطور مواقع ويب');
+    setText('header-status-text', isEn ? 'AVAILABLE FOR WORK' : 'متاح للتعاون');
+    setText('lang-toggle-btn', t.nav.langToggle);
+    setText('mobile-lang-btn', t.nav.langToggle);
 
-    const rollerTrack = document.getElementById('intro-roller-track');
-    if (rollerTrack) {
-      const items = rollerTrack.querySelectorAll('.intro-roller-item');
-      t.intro.rotatingWords.forEach((word, idx) => {
-        if (items[idx]) items[idx].textContent = word;
-      });
-    }
+    setText('drw-about', isEn ? 'My Story' : 'حكايتي');
+    setText('drw-services', isEn ? 'My Craft' : 'صنعتي');
+    setText('drw-work', isEn ? 'Selected Work' : 'المشاريع');
+    setText('drw-contact', isEn ? 'Connect' : 'تواصل معايا');
 
-    const meetL1 = document.getElementById('intro-meet-l1');
-    const meetL2 = document.getElementById('intro-meet-l2');
-    if (meetL1) meetL1.textContent = t.intro.meetOmarLine1;
-    if (meetL2) meetL2.innerHTML = `${t.intro.meetOmarLine2}<span class="highlight-dot">.</span>`;
+    setText('hero-l1', isEn ? 'OMAR' : 'عمر');
+    setText('hero-l2', isEn ? 'MOHAMED' : 'محمد');
+    setText('hero-calm-lead', isEn
+      ? 'Designing and building fast, clean, and intuitive web experiences with calm motion and refined detail.'
+      : 'بصمم وببرمج مواقع ويب سريعة ونظيفة ومريحة في الاستخدام، بحركة ناعمة وتفاصيل واضحة.');
+    setText('hero-cta-work-text', isEn ? 'Explore Projects ↗' : 'شوف المشاريع ↗');
+    setText('hero-cta-contact-text', isEn ? 'Contact Me' : 'تواصل معايا');
+    setText('hero-meta-work', isEn ? 'Selected Works' : 'أعمال مختارة');
+    setText('hero-meta-studio-link', isEn
+      ? 'See all full projects on 7P Studio ↗'
+      : 'شوف كل المشاريع كاملة على 7P Studio ↗');
+    setText('hero-meta-role1', isEn ? 'Web Developer' : 'مطور مواقع ويب');
+    setText('hero-meta-role2', isEn ? 'engomar.tech' : 'Web Developer');
 
-    // Nav
-    const navBrand = document.getElementById('nav-brand-text');
-    if (navBrand) navBrand.textContent = t.nav.brand;
-    const linkAbout = document.getElementById('nav-link-about');
-    const linkPhotos = document.getElementById('nav-link-photos');
-    const linkServices = document.getElementById('nav-link-services');
-    const linkWork = document.getElementById('nav-link-work');
-    const linkContact = document.getElementById('nav-link-contact');
-    if (linkAbout) linkAbout.textContent = t.nav.about;
-    if (linkPhotos) linkPhotos.textContent = t.nav.photos;
-    if (linkServices) linkServices.textContent = t.nav.services;
-    if (linkWork) linkWork.textContent = t.nav.work;
-    if (linkContact) linkContact.textContent = t.nav.contact;
+    setText('about-kicker', isEn ? 'MY STORY' : 'حكايتي');
+    setText('about-statement', isEn
+      ? 'I’m Omar Mohamed — a web designer and front-end developer based in Egypt who builds fast, clean, and intuitive digital experiences designed to feel effortless on every screen.'
+      : 'أنا عمر محمد — مصمم ومطور واجهات ويب في مصر، ببني تجارب رقمية سريعة ونظيفة ومريحة في الاستخدام بحيث تحسها سهلة وسلسة على أي شاشة.');
+    setText('story-l1', isEn ? 'WHAT I DO' : 'بعمل إيه');
+    setText('story-p1', isEn
+      ? 'I bridge UI/UX design in Figma with clean, modern front-end code — combining clear visual hierarchy, responsive layouts, organic 60fps motion, and lightweight 3D details.'
+      : 'بربط بين تصميم واجهات المستخدم على Figma وبين كود Front-End نظيف وسريع — تسلسل بصري واضح، تصميم متجاوب، حركة ناعمة 60fps، ولمسات 3D خفيفة.');
+    setText('story-l2', isEn ? 'WHAT I WORK ON' : 'بشتغل على إيه');
+    setHtml('story-p2', isEn
+      ? 'Alongside personal web experiments, I ship live commercial websites, e-commerce stores, and interactive 3D storefronts with Eng. Mostafa Gad at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
+      : 'بجانب تجاربي الشخصية، بشتغل على مواقع تجارية حقيقية ومتاجر إلكترونية وتجارب 3D تفاعلية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
+    setText('story-l3', isEn ? 'WHAT TO EXPECT' : 'تتوقع إيه من شغلي');
+    setText('story-p3', isEn
+      ? 'Thoughtful interfaces free of clutter, fast loading performance, smooth scroll-driven storytelling, and responsive execution built with real attention to detail.'
+      : 'واجهات مدروسة بدون زحمة، أداء وسرعة عالية، حركة وتجربة تمرير سلسة، وتنفيذ متجاوب فيه اهتمام حقيقي بالتفاصيل.');
 
-    const drawerLinks = document.querySelectorAll('.mobile-drawer-link');
-    drawerLinks.forEach((link) => {
-      const key = link.getAttribute('data-nav');
-      if (key && t.nav[key]) {
-        link.textContent = t.nav[key];
-      }
+    setText('services-kicker', isEn ? 'MY CRAFT' : 'صنعتي');
+    setHtml('services-title', isEn
+      ? 'Three things I pour <em>all my energy into.</em>'
+      : 'ثلاث حاجات بحط <em>فيهم كل تركيزي.</em>');
+    [0, 1, 2].forEach((i) => {
+      const item = t.services.items[i];
+      if (!item) return;
+      setText(`service-${i + 1}-title`, item.title);
+      setText(`service-${i + 1}-desc`, item.desc);
+      const tags = document.getElementById(`service-${i + 1}-tags`);
+      if (tags && item.tags) tags.innerHTML = item.tags.map((tag) => `<span>${tag}</span>`).join('');
     });
 
-    const langToggleBtn = document.getElementById('lang-toggle-btn');
-    const mobileLangBtn = document.getElementById('mobile-lang-btn');
-    if (langToggleBtn) {
-      langToggleBtn.textContent = t.nav.langToggle;
-      langToggleBtn.setAttribute('aria-label', isEn ? 'Switch to Arabic' : 'تبديل إلى الإنجليزية');
-    }
-    if (mobileLangBtn) {
-      mobileLangBtn.textContent = t.nav.langToggle;
-    }
+    setText('work-kicker', isEn ? 'SELECTED WORK' : 'أعمال مختارة');
+    setHtml('work-title', isEn
+      ? 'Built with <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link"><em>7P Studio</em></a>.'
+      : 'مشاريع خرجت من <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link"><em>7P Studio</em></a>.');
+    setHtml('work-studio-note', isEn
+      ? 'All commercial work & studio portfolio live on <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link" style="margin-inline-start:6px;">7P Studio ↗</a>'
+      : 'باقي المشاريع وشغل الاستوديو الكامل موجود على <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link" style="margin-inline-start:6px;">7P Studio ↗</a>');
+    setText('work-studio-btn', isEn ? 'Visit 7pstudio.tech ↗' : 'زيارة 7pstudio.tech ↗');
+    this.renderEditorialProjects();
 
-    // Hero
-    const heroBadge = document.getElementById('hero-badge-text');
-    const heroTitle = document.getElementById('hero-title');
-    const heroSubtitlePre = document.getElementById('hero-subtitle-prefix');
-    const heroSubtitleAcc = document.getElementById('hero-subtitle-accent');
-    const heroSubtitleSuf = document.getElementById('hero-subtitle-suffix');
-    const heroCtaWorkText = document.getElementById('hero-cta-work-text');
-    const heroCtaContactText = document.getElementById('hero-cta-contact-text');
-    const wheelHintText = document.getElementById('wheel-hint-text');
+    setText('contact-kicker', t.contact.tag);
+    setHtml('contact-title', isEn ? "Let’s <em>talk.</em>" : 'خلّينا <em>نتكلم.</em>');
+    this.wrapDisplayHeadings();
+    setText('contact-subtitle', t.contact.subtitle);
+    setText('contact-wa-label', t.contact.whatsappLabel);
+    setText('contact-email-label', t.contact.emailLabel);
+    setText('contact-insta-label', t.contact.instaLabel);
+    setText('contact-wa-btn', `${t.contact.chatBtn} ↗`);
+    setText('contact-mail-btn', `${t.contact.mailBtn} ↗`);
+    setText('contact-insta-btn', `${t.contact.profileBtn} ↗`);
+    setText('studio-card-title', t.contact.studioTitle);
+    setHtml('studio-card-desc', isEn
+      ? 'For client projects, company platforms, and online stores, reach out directly through our team at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
+      : 'لتنفيذ المواقع والمتاجر الكبيرة، تقدر تطلب وتتابع مشروعك مباشرة مع فريقنا في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
+    setText('studio-card-btn-text', t.contact.studioBtn);
 
-    if (heroBadge) heroBadge.textContent = t.hero.badge;
-    if (heroTitle) heroTitle.textContent = t.hero.greeting;
-    if (heroSubtitlePre) heroSubtitlePre.textContent = t.hero.oneLinerPrefix;
-    if (heroSubtitleAcc) heroSubtitleAcc.textContent = t.hero.oneLinerAccent;
-    if (heroSubtitleSuf) heroSubtitleSuf.textContent = t.hero.oneLinerSuffix;
-    if (heroCtaWorkText) heroCtaWorkText.textContent = t.hero.ctaWork;
-    if (heroCtaContactText) heroCtaContactText.textContent = t.hero.ctaContact;
-    if (wheelHintText) wheelHintText.textContent = isEn ? 'Navigate with mouse wheel, drag, or arrow keys' : 'تقدر تقلب بالماوس أو بالسحب أو بالأسهم';
+    setText('dock-lbl-story', t.dock.story);
+    setText('dock-lbl-craft', t.dock.craft);
+    setText('dock-lbl-projects', t.dock.projects);
+    setText('dock-lbl-contact', t.dock.contact);
+    setText('wa-form-kicker', isEn ? 'INSTANT WHATSAPP MESSAGE' : 'رسالة فورية للواتساب');
+    setText('wa-form-note', isEn
+      ? 'Opens directly in WhatsApp — no form data is stored here.'
+      : 'تُفتح الرسالة مباشرة في واتساب — لا يتم تخزين أي بيانات هنا.');
+    setText('wa-lbl-name', isEn ? 'Your Name' : 'الاسم');
+    setText('wa-lbl-type', isEn ? 'Project Type' : 'نوع المشروع');
+    setText('wa-lbl-msg', isEn ? 'Project Details' : 'تفاصيل الفكرة');
+    setText('wa-submit-text', isEn ? 'Send via WhatsApp ↗' : 'ابعت الرسالة ع الواتساب ↗');
+    const inName = document.getElementById('wa-input-name');
+    const inType = document.getElementById('wa-input-type');
+    const inMsg = document.getElementById('wa-input-msg');
+    if (inName) inName.placeholder = isEn ? 'Enter your name' : 'اسمك الكريم';
+    if (inType) inType.placeholder = isEn ? 'E-commerce store, landing page, app...' : 'متجر إلكتروني، موقع شركة، تطبيق...';
+    if (inMsg) inMsg.placeholder = isEn ? 'Share a quick note about your idea...' : 'احكيلي باختصار عن فكرتك...';
+    setText('footer-rights', t.footer.copy);
+    setText('footer-back-to-top-text', t.footer.backToTop);
+    setText('footer-wordmark-text', isEn ? 'OMAR MOHAMED' : 'عمر محمد');
 
-    const wheelPrev = document.getElementById('wheel-btn-prev');
-    const wheelNext = document.getElementById('wheel-btn-next');
-    if (wheelPrev) wheelPrev.setAttribute('aria-label', isEn ? 'Previous photo' : 'الصورة السابقة');
-    if (wheelNext) wheelNext.setAttribute('aria-label', isEn ? 'Next photo' : 'الصورة التالية');
-
-    // Marquee Ribbon
-    const marqueeTrack = document.querySelector('.marquee-track');
-    if (marqueeTrack && t.marquee) {
-      const marqueeList = [...t.marquee, ...t.marquee];
-      marqueeTrack.innerHTML = marqueeList.map(item => `<span>✦ ${item}</span>`).join('');
-    }
-
-    // About
-    const aboutKicker = document.getElementById('about-kicker');
-    const aboutTitle = document.getElementById('about-title');
-    const aboutBio1 = document.getElementById('about-bio-1');
-    const aboutBio2 = document.getElementById('about-bio-2');
-    const aboutVibeStatus = document.getElementById('about-vibe-status');
-    if (aboutKicker) aboutKicker.textContent = t.about.tag;
-    if (aboutTitle) aboutTitle.textContent = t.about.title;
-    if (aboutBio1) aboutBio1.textContent = t.about.bio1;
-    if (aboutBio2) aboutBio2.textContent = t.about.bio2;
-    if (aboutVibeStatus) aboutVibeStatus.textContent = `${t.about.vibeStatus} • ${t.about.vibeCity}`;
-
-    // Update Cairo clock & vibe text for current language
-    this.updateCairoClock();
-
-    // Gallery / Behind the Scenes
-    const galleryKicker = document.getElementById('gallery-kicker');
-    const galleryTitle = document.getElementById('gallery-title');
-    const gallerySubtitle = document.getElementById('gallery-subtitle');
-    if (galleryKicker) galleryKicker.textContent = t.gallery.tag;
-    if (galleryTitle) galleryTitle.textContent = t.gallery.title;
-    if (gallerySubtitle) gallerySubtitle.textContent = t.gallery.subtitle;
-
-    const galPrev = document.getElementById('gallery-prev-btn');
-    const galNext = document.getElementById('gallery-next-btn');
-    if (galPrev) galPrev.setAttribute('aria-label', isEn ? 'Previous' : 'السابق');
-    if (galNext) galNext.setAttribute('aria-label', isEn ? 'Next' : 'التالي');
-
-    // Services / Craft
-    const servicesKicker = document.getElementById('services-kicker');
-    const servicesTitle = document.getElementById('services-title');
-    const servicesSubtitle = document.getElementById('services-subtitle');
-    if (servicesKicker) servicesKicker.textContent = t.services.tag;
-    if (servicesTitle) servicesTitle.textContent = t.services.title;
-    if (servicesSubtitle) servicesSubtitle.textContent = t.services.subtitle;
-
-    const s1Title = document.getElementById('service-1-title');
-    const s1Desc = document.getElementById('service-1-desc');
-    const s2Title = document.getElementById('service-2-title');
-    const s2Desc = document.getElementById('service-2-desc');
-    const s3Title = document.getElementById('service-3-title');
-    const s3Desc = document.getElementById('service-3-desc');
-    if (s1Title) s1Title.textContent = t.services.items[0].title;
-    if (s1Desc) s1Desc.innerHTML = t.services.items[0].desc.replace(/\n/g, '<br />');
-    if (s2Title) s2Title.textContent = t.services.items[1].title;
-    if (s2Desc) s2Desc.innerHTML = t.services.items[1].desc.replace(/\n/g, '<br />');
-    if (s3Title) s3Title.textContent = t.services.items[2].title;
-    if (s3Desc) s3Desc.innerHTML = t.services.items[2].desc.replace(/\n/g, '<br />');
-
-    const serviceCards = document.querySelectorAll('.service-card');
-    serviceCards.forEach((card, idx) => {
-      const item = t.services.items[idx];
-      if (item && item.tags) {
-        const tagsWrap = card.querySelector('.service-tags');
-        if (tagsWrap) {
-          tagsWrap.innerHTML = item.tags.map(tag => `<span>${tag}</span>`).join('');
-        }
-      }
+    document.querySelectorAll('.btn-copy').forEach((btn) => {
+      if (!btn.classList.contains('copied')) btn.textContent = t.contact.copyBtn;
     });
 
-    // Certificates & Accreditations (Meta & DeepLearning.AI)
-    if (t.certificates) {
-      const certKicker = document.getElementById('cert-kicker');
-      const certTitle = document.getElementById('cert-title');
-      const certSubtitle = document.getElementById('cert-subtitle');
-      if (certKicker) certKicker.textContent = t.certificates.tag;
-      if (certTitle) certTitle.textContent = t.certificates.title;
-      if (certSubtitle) certSubtitle.textContent = t.certificates.subtitle;
-
-      // Meta
-      const metaItem = t.certificates.items[0];
-      const certTagMeta = document.getElementById('cert-tag-meta');
-      const certBadgeMeta = document.getElementById('cert-badge-meta');
-      const certTitleMeta = document.getElementById('cert-title-meta');
-      const certIssuerMeta = document.getElementById('cert-issuer-meta');
-      const certDateMeta = document.getElementById('cert-date-meta');
-      const certDescMeta = document.getElementById('cert-desc-meta');
-      const certBtnMeta = document.getElementById('cert-btn-meta');
-      const certZoomMeta = document.getElementById('cert-zoom-meta');
-
-      if (certTagMeta) certTagMeta.textContent = metaItem.tag;
-      if (certBadgeMeta) certBadgeMeta.textContent = metaItem.badge;
-      if (certTitleMeta) certTitleMeta.textContent = metaItem.title;
-      if (certIssuerMeta) certIssuerMeta.textContent = metaItem.issuer;
-      if (certDateMeta) certDateMeta.textContent = metaItem.date;
-      if (certDescMeta) certDescMeta.textContent = metaItem.desc;
-      if (certBtnMeta) certBtnMeta.textContent = metaItem.btnText;
-      if (certZoomMeta) certZoomMeta.textContent = metaItem.btnText;
-
-      // DeepLearning.AI
-      const aiItem = t.certificates.items[1];
-      const certTagAi = document.getElementById('cert-tag-ai');
-      const certBadgeAi = document.getElementById('cert-badge-ai');
-      const certTitleAi = document.getElementById('cert-title-ai');
-      const certIssuerAi = document.getElementById('cert-issuer-ai');
-      const certDateAi = document.getElementById('cert-date-ai');
-      const certDescAi = document.getElementById('cert-desc-ai');
-      const certBtnAi = document.getElementById('cert-btn-ai');
-      const certZoomAi = document.getElementById('cert-zoom-ai');
-
-      if (certTagAi) certTagAi.textContent = aiItem.tag;
-      if (certBadgeAi) certBadgeAi.textContent = aiItem.badge;
-      if (certTitleAi) certTitleAi.textContent = aiItem.title;
-      if (certIssuerAi) certIssuerAi.textContent = aiItem.issuer;
-      if (certDateAi) certDateAi.textContent = aiItem.date;
-      if (certDescAi) certDescAi.textContent = aiItem.desc;
-      if (certBtnAi) certBtnAi.textContent = aiItem.btnText;
-      if (certZoomAi) certZoomAi.textContent = aiItem.btnText;
-    }
-
-    // Work / 7P Studio
-    const workKicker = document.getElementById('work-kicker');
-    const workTitle = document.getElementById('work-title');
-    const workSubtitle = document.getElementById('work-subtitle');
-    const workStudioNote = document.getElementById('work-studio-note');
-    if (workKicker) workKicker.textContent = t.work.tag;
-    if (workTitle) workTitle.textContent = t.work.title;
-    if (workSubtitle) workSubtitle.textContent = t.work.subtitle;
-    if (workStudioNote) workStudioNote.textContent = t.work.studioNote;
-
-    const p1Tag = document.getElementById('p1-tag');
-    const p1Title = document.getElementById('p1-title');
-    const p1Desc = document.getElementById('p1-desc');
-    const p1Btn = document.getElementById('p1-btn-text');
-    const p1Link = document.getElementById('p1-btn');
-    if (p1Tag) p1Tag.textContent = t.work.projects[0].tag;
-    if (p1Title) p1Title.textContent = t.work.projects[0].title;
-    if (p1Desc) p1Desc.textContent = t.work.projects[0].desc;
-    if (p1Btn) p1Btn.textContent = t.work.projects[0].btnText;
-    if (p1Link) p1Link.href = t.work.projects[0].link;
-
-    const p2Tag = document.getElementById('p2-tag');
-    const p2Title = document.getElementById('p2-title');
-    const p2Desc = document.getElementById('p2-desc');
-    const p2Btn = document.getElementById('p2-btn-text');
-    const p2Link = document.getElementById('p2-btn');
-    if (p2Tag) p2Tag.textContent = t.work.projects[1].tag;
-    if (p2Title) p2Title.textContent = t.work.projects[1].title;
-    if (p2Desc) p2Desc.textContent = t.work.projects[1].desc;
-    if (p2Btn) p2Btn.textContent = t.work.projects[1].btnText;
-    if (p2Link) p2Link.href = t.work.projects[1].link;
-
-    const p3Tag = document.getElementById('p3-tag');
-    const p3Title = document.getElementById('p3-title');
-    const p3Desc = document.getElementById('p3-desc');
-    const p3Btn = document.getElementById('p3-btn-text');
-    const p3Link = document.getElementById('p3-btn');
-    if (p3Tag) p3Tag.textContent = t.work.projects[2].tag;
-    if (p3Title) p3Title.textContent = t.work.projects[2].title;
-    if (p3Desc) p3Desc.textContent = t.work.projects[2].desc;
-    if (p3Btn) p3Btn.textContent = t.work.projects[2].btnText;
-    if (p3Link) p3Link.href = t.work.projects[2].link;
-
-    // Mini-game ("لعبة التعبان")
-    const gameKicker = document.getElementById('game-kicker');
-    const gameTitle = document.getElementById('game-title');
-    const gameSubtitle = document.getElementById('game-subtitle');
-    const gameScoreLabel = document.getElementById('game-score-label');
-    const gameBestLabel = document.getElementById('game-best-label');
-    const gameHint = document.getElementById('game-controls-hint');
-
-    if (gameKicker) gameKicker.textContent = t.game.tag;
-    if (gameTitle) gameTitle.textContent = t.game.title;
-    if (gameSubtitle) gameSubtitle.textContent = t.game.subtitle;
-    if (gameScoreLabel) gameScoreLabel.textContent = t.game.scoreLabel;
-    if (gameBestLabel) gameBestLabel.textContent = t.game.bestLabel;
-    if (gameHint) gameHint.textContent = t.game.hint;
-
-    if (this.snakeGame) {
-      this.snakeGame.updateControlsUI();
-    }
-
-    // Contact ("يلا نتكلم")
-    const contactKicker = document.getElementById('contact-kicker');
-    const contactTitle = document.getElementById('contact-title');
-    const contactSubtitle = document.getElementById('contact-subtitle');
-    if (contactKicker) contactKicker.textContent = t.contact.tag;
-    if (contactTitle) contactTitle.textContent = t.contact.title;
-    if (contactSubtitle) contactSubtitle.textContent = t.contact.subtitle;
-
-    const waLabel = document.getElementById('contact-wa-label');
-    const emailLabel = document.getElementById('contact-email-label');
-    const instaLabel = document.getElementById('contact-insta-label');
-    if (waLabel) waLabel.textContent = t.contact.whatsappLabel;
-    if (emailLabel) emailLabel.textContent = t.contact.emailLabel;
-    if (instaLabel) instaLabel.textContent = t.contact.instaLabel;
-
-    const contactCards = document.querySelectorAll('.contact-card');
-    if (contactCards[0]) {
-      const btn = contactCards[0].querySelector('.contact-action-link span');
-      if (btn) btn.textContent = t.contact.chatBtn;
-    }
-    if (contactCards[1]) {
-      const btn = contactCards[1].querySelector('.contact-action-link span');
-      if (btn) btn.textContent = t.contact.mailBtn;
-    }
-    if (contactCards[2]) {
-      const btn = contactCards[2].querySelector('.contact-action-link span');
-      if (btn) btn.textContent = t.contact.profileBtn;
-    }
-
-    const copyBtns = document.querySelectorAll('.btn-copy');
-    copyBtns.forEach(btn => {
-      if (!btn.classList.contains('copied')) {
-        btn.textContent = t.contact.copyBtn;
-      }
-    });
-
-    // 7P Studio Commercial Card
-    const studioBadge = document.getElementById('studio-card-badge');
-    const studioTitle = document.getElementById('studio-card-title');
-    const studioDesc = document.getElementById('studio-card-desc');
-    const studioBtn = document.getElementById('studio-card-btn-text');
-    if (studioBadge && t.contact.studioBadge) studioBadge.textContent = t.contact.studioBadge;
-    if (studioTitle && t.contact.studioTitle) studioTitle.textContent = t.contact.studioTitle;
-    if (studioDesc && t.contact.studioDesc) studioDesc.textContent = t.contact.studioDesc;
-    if (studioBtn && t.contact.studioBtn) studioBtn.textContent = t.contact.studioBtn;
-
-    // Footer
-    const footerRights = document.getElementById('footer-rights');
-    const footerBack = document.getElementById('footer-back-to-top-text');
-    if (footerRights) footerRights.textContent = t.footer.copy;
-    if (footerBack) footerBack.textContent = t.footer.backToTop;
-
-    // Floating Liquid Glass Bottom Dock
-    if (t.dock) {
-      const dockStatus = document.getElementById('dock-status-text');
-      const dockLblStory = document.getElementById('dock-lbl-story');
-      const dockLblProjects = document.getElementById('dock-lbl-projects');
-      const dockLblCraft = document.getElementById('dock-lbl-craft');
-      const dockLblContact = document.getElementById('dock-lbl-contact');
-      const dockAction = document.getElementById('dock-action-btn');
-
-      if (dockStatus) dockStatus.textContent = t.dock.status;
-      if (dockLblStory) dockLblStory.textContent = t.dock.story;
-      if (dockLblProjects) dockLblProjects.textContent = t.dock.projects;
-      if (dockLblCraft) dockLblCraft.textContent = t.dock.craft;
-      if (dockLblContact) dockLblContact.textContent = t.dock.contact;
-      if (dockAction) {
-        dockAction.setAttribute('data-tooltip', t.dock.chat);
-        dockAction.setAttribute('aria-label', `${t.dock.chat} on WhatsApp`);
-      }
-      this.updateDockTime();
-    }
-
-    // Re-render gallery if initialized
-    if (this.scrollSections) {
-      this.scrollSections.initGalleryStack();
-    }
-
-    if (refreshScroll) {
+    if (refresh) {
+      this.initScrollSystems();
       ScrollTrigger.refresh();
-    }
-  }
-
-  toggleLanguage() {
-    const nextLang = this.currentLang === 'ar' ? 'en' : 'ar';
-    this.saveLanguage(nextLang);
-    this.applyLanguage(nextLang, true);
-  }
-
-  bindGlobalEvents() {
-    // Language toggle in nav
-    const langBtn = document.getElementById('lang-toggle-btn');
-    if (langBtn) {
-      langBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleLanguage();
-      });
-    }
-
-    const mobileLangBtn = document.getElementById('mobile-lang-btn');
-    if (mobileLangBtn) {
-      mobileLangBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleLanguage();
-        this.closeMobileDrawer();
-      });
-    }
-
-    // Mobile Navigation Drawer Toggle & Close
-    const mobileToggle = document.getElementById('mobile-toggle-btn');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    const mobileCloseBtn = document.getElementById('mobile-close-btn');
-
-    if (mobileToggle && mobileDrawer) {
-      mobileToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        mobileDrawer.classList.toggle('is-open');
-        const isOpen = mobileDrawer.classList.contains('is-open');
-        mobileDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-        document.body.classList.toggle('drawer-open', isOpen);
-      });
-
-      if (mobileCloseBtn) {
-        mobileCloseBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          this.closeMobileDrawer();
-        });
-      }
-
-      // Close when clicking directly on the backdrop
-      mobileDrawer.addEventListener('click', (e) => {
-        if (e.target === mobileDrawer) {
-          this.closeMobileDrawer();
-        }
-      });
-
-      // Close on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-          this.closeMobileDrawer();
-        }
-      });
-
-      const drawerLinks = mobileDrawer.querySelectorAll('.mobile-drawer-link');
-      drawerLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          this.closeMobileDrawer();
-        });
-      });
-    }
-  }
-
-  closeMobileDrawer() {
-    const drawer = document.getElementById('mobile-drawer');
-    if (drawer) {
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('drawer-open');
-    }
-  }
-
-  initCairoClock() {
-    this.updateCairoClock();
-    setInterval(() => {
-      this.updateCairoClock();
-    }, 15000);
-  }
-
-  updateCairoClock() {
-    const clockEl = document.getElementById('cairo-clock');
-    const vibeEl = document.getElementById('cairo-vibe-phrase');
-    if (!clockEl && !vibeEl) return;
-
-    try {
-      const locale = this.currentLang === 'en' ? 'en-US' : 'ar-EG';
-      const now = new Intl.DateTimeFormat(locale, {
-        timeZone: 'Africa/Cairo',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      }).format(new Date());
-      if (clockEl) clockEl.textContent = now;
-    } catch (e) {
-      const d = new Date();
-      if (clockEl) clockEl.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-
-    if (vibeEl) {
-      vibeEl.textContent = getCairoVibe(this.currentLang);
-    }
-  }
-
-  initFloatingDock() {
-    const dock = document.getElementById('floating-dock');
-    if (!dock) return;
-
-    // Smooth scroll on dock link click
-    const dockLinks = dock.querySelectorAll('.dock-item');
-    dockLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          e.preventDefault();
-          const target = document.querySelector(href);
-          if (target) {
-            if (this.lenis) {
-              this.lenis.scrollTo(target, { offset: -30 });
-            } else {
-              target.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
-        }
-      });
-    });
-
-    // Scroll Spy for Dock items
-    const sections = [
-      { id: 'about', el: document.getElementById('about'), dock: document.getElementById('dock-item-about') },
-      { id: 'work', el: document.getElementById('work'), dock: document.getElementById('dock-item-work') },
-      { id: 'services', el: document.getElementById('services'), dock: document.getElementById('dock-item-services') },
-      { id: 'contact', el: document.getElementById('contact'), dock: document.getElementById('dock-item-contact') }
-    ];
-
-    const updateActiveDock = () => {
-      const scrollPos = window.scrollY + window.innerHeight * 0.4;
-      let activeSec = null;
-      for (const s of sections) {
-        if (s.el) {
-          const top = s.el.offsetTop;
-          const height = s.el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            activeSec = s;
-          }
-        }
-      }
-
-      sections.forEach((s) => {
-        if (s.dock) {
-          s.dock.classList.toggle('is-active', activeSec && activeSec.id === s.id);
-        }
-      });
-    };
-
-    // On mobile screens, hide dock when viewing hero top so wheel controls are unobstructed
-    const handleDockVisibility = () => {
-      const isMobile = window.innerWidth <= 680;
-      if (isMobile && window.scrollY < 120) {
-        dock.classList.add('is-hidden');
-      } else {
-        dock.classList.remove('is-hidden');
-      }
-    };
-
-    window.addEventListener('scroll', () => {
-      updateActiveDock();
-      handleDockVisibility();
-    }, { passive: true });
-    window.addEventListener('resize', handleDockVisibility, { passive: true });
-    updateActiveDock();
-    handleDockVisibility();
-
-    // Live clock in top status pill
-    this.updateDockTime();
-    setInterval(() => {
-      this.updateDockTime();
-    }, 15000);
-  }
-
-  updateDockTime() {
-    const timeEl = document.getElementById('dock-time-text');
-    if (!timeEl) return;
-
-    try {
-      const isEn = this.currentLang === 'en';
-      const locale = isEn ? 'en-US' : 'ar-EG';
-      const cairoLabel = isEn ? 'Cairo' : 'القاهرة';
-      const timeStr = new Intl.DateTimeFormat(locale, {
-        timeZone: 'Africa/Cairo',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      }).format(new Date());
-
-      timeEl.textContent = `${cairoLabel} ${timeStr}`;
-    } catch (e) {
-      const d = new Date();
-      timeEl.textContent = `Cairo ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
   }
 
   initCertificatesModal() {
     const modal = document.getElementById('cert-modal');
     if (!modal) return;
-
-    const modalImg = document.getElementById('cert-modal-img');
-    const modalHeading = document.getElementById('cert-modal-heading');
-    const modalSub = document.getElementById('cert-modal-sub');
-    const closeBtn = document.getElementById('cert-modal-close');
-    const backdrop = document.getElementById('cert-modal-backdrop');
-
     const certData = {
       meta: {
         src: '/assets/certificates/cert-meta-frontend.webp',
         titleEn: 'Meta Front-End Developer — Professional Certificate',
         titleAr: 'مطور واجهات أمامية معتمد من Meta — شهادة مهنية احترافية (9 دورات)',
-        issuerEn: 'Issued by Meta via Coursera • Verified Credential (Jan 4, 2025)',
-        issuerAr: 'معتمدة وموثقة من شركة Meta العالمية عبر كورسيرا (4 يناير 2025)'
+        issuerEn: 'Issued by Meta via Coursera • Verified Credential (Jan 4, 2026)',
+        issuerAr: 'معتمدة وموثقة من شركة Meta العالمية عبر كورسيرا (4 يناير 2026)'
       },
       ai: {
         src: '/assets/certificates/cert-ai-for-everyone.webp',
@@ -830,55 +542,132 @@ class App {
         issuerAr: 'معتمدة من DeepLearning.AI بإشراف أندرو نج عبر كورسيرا (28 يناير 2026)'
       }
     };
-
-    const openModal = (certKey) => {
-      const data = certData[certKey];
-      if (!data) return;
-
+    const open = (key) => {
+      const d = certData[key];
+      if (!d) return;
       const isEn = this.currentLang === 'en';
-      if (modalImg) modalImg.src = data.src;
-      if (modalHeading) modalHeading.textContent = isEn ? data.titleEn : data.titleAr;
-      if (modalSub) modalSub.textContent = isEn ? data.issuerEn : data.issuerAr;
-
+      document.getElementById('cert-modal-img').src = d.src;
+      document.getElementById('cert-modal-heading').textContent = isEn ? d.titleEn : d.titleAr;
+      document.getElementById('cert-modal-sub').textContent = isEn ? d.issuerEn : d.issuerAr;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     };
-
-    const closeModal = () => {
+    const close = () => {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     };
+    document.querySelectorAll('[data-cert-view]').forEach((el) => {
+      el.addEventListener('click', () => open(el.getAttribute('data-cert-view')));
+    });
+    document.getElementById('cert-modal-close')?.addEventListener('click', close);
+    document.getElementById('cert-modal-backdrop')?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+  }
 
-    const triggers = document.querySelectorAll('[data-cert-view]');
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const certKey = btn.getAttribute('data-cert-view');
-        openModal(certKey);
+  initCopyButtons() {
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const isEn = this.currentLang === 'en';
+          btn.classList.add('copied');
+          btn.textContent = isEn ? 'Copied!' : 'تم النسخ!';
+          setTimeout(() => { btn.classList.remove('copied'); btn.textContent = isEn ? 'Copy' : 'نسخ'; }, 1800);
+        } catch {}
       });
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+    });
+  }
+
+  initWhatsAppComposer() {
+    const form = document.getElementById('wa-composer-form');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const isEn = this.currentLang === 'en';
+      const name = (document.getElementById('wa-input-name')?.value || '').trim();
+      const type = (document.getElementById('wa-input-type')?.value || '').trim();
+      const msg = (document.getElementById('wa-input-msg')?.value || '').trim();
+
+      const lines = isEn
+        ? [
+            'Hi Omar! Reaching out from engomar.tech:',
+            name ? `Name: ${name}` : null,
+            type ? `Project Type: ${type}` : null,
+            msg ? `Details: ${msg}` : null
+          ].filter(Boolean)
+        : [
+            'أهلاً يا عمر! بتواصل معاك من موقعك:',
+            name ? `الاسم: ${name}` : null,
+            type ? `نوع المشروع: ${type}` : null,
+            msg ? `التفاصيل: ${msg}` : null
+          ].filter(Boolean);
+
+      const url = `https://wa.me/201221576360?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  initCairoClock() {
+    const tick = () => {
+      const el = document.getElementById('hero-live-time');
+      if (!el) return;
+      try {
+        el.textContent = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: true
+        }).format(new Date());
+      } catch {}
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  bindEvents() {
+    const toggleLang = () => this.applyLanguage(this.currentLang === 'en' ? 'ar' : 'en', true);
+    const toggleTheme = () => this.applyTheme(this.currentTheme === 'dark' ? 'light' : 'dark');
+
+    document.getElementById('lang-toggle-btn')?.addEventListener('click', toggleLang);
+    document.getElementById('mobile-lang-btn')?.addEventListener('click', () => { toggleLang(); this.closeDrawer(); });
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+    document.getElementById('mobile-theme-btn')?.addEventListener('click', () => { toggleTheme(); this.closeDrawer(); });
+
+    const drawer = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-toggle-btn')?.addEventListener('click', () => {
+      drawer?.classList.add('is-open');
+      drawer?.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('mobile-close-btn')?.addEventListener('click', () => this.closeDrawer());
+    drawer?.querySelectorAll('.ed-drawer-link').forEach((l) => l.addEventListener('click', () => this.closeDrawer()));
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href.length < 2) return;
+        const target = document.querySelector(href);
+        if (target) {
           e.preventDefault();
-          const certKey = btn.getAttribute('data-cert-view');
-          openModal(certKey);
+          this.lenis ? this.lenis.scrollTo(target, { offset: 0, duration: 0.95 }) : target.scrollIntoView({ behavior: 'smooth' });
         }
       });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (backdrop) backdrop.addEventListener('click', closeModal);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModal();
-      }
+    document.getElementById('footer-back-to-top')?.addEventListener('click', () => {
+      this.lenis ? this.lenis.scrollTo(0, { duration: 1.0 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  closeDrawer() {
+    const drawer = document.getElementById('mobile-drawer');
+    drawer?.classList.remove('is-open');
+    drawer?.setAttribute('aria-hidden', 'true');
   }
 }
 
-// Instantiate on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
-  window.__omar_app = new App();
+  window.__omar_editorial = new EditorialPortfolioApp();
 });

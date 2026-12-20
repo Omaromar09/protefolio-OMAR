@@ -8,11 +8,14 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 500;
+  z-index: 1500;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-main);
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 45%, rgba(212, 175, 55, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 55% 60%, rgba(124, 58, 237, 0.07) 0%, transparent 70%),
+    #09090B;
   overflow: hidden;
   pointer-events: auto;
   user-select: none;
@@ -38,46 +41,7 @@ html.is-speed-audit .hero-wheel-wrapper {
   transform: none !important;
 }
 
-/* Skip Button */
-.intro-skip-btn {
-  position: absolute;
-  top: 24px;
-  inset-inline-end: 28px;
-  z-index: 600;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--card-border);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 18px;
-  border-radius: var(--pill-radius);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 4px 14px rgba(58, 15, 52, 0.04);
-  transition: all 0.25s ease;
-  min-height: 44px;
-}
-
-.intro-skip-btn:hover {
-  background: #FFFFFF;
-  color: var(--text-main);
-  border-color: rgba(58, 15, 52, 0.18);
-  transform: translateY(-1px);
-}
-
-.intro-skip-btn svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.25s ease;
-}
-
-html[dir="rtl"] .intro-skip-btn svg {
-  transform: scaleX(-1);
-}
+/* Skip button removed per user preference */
 
 /* Center Stage for Pill and Dot */
 .intro-center-stage {
@@ -100,38 +64,38 @@ html[dir="rtl"] .intro-skip-btn svg {
 }
 
 .intro-dot {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 20px rgba(234, 170, 0, 0.45);
+  background: radial-gradient(circle at 35% 35%, #FFFDF8 0%, #D4AF37 100%);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.55), 0 0 64px rgba(124, 58, 237, 0.28);
 }
 
 .intro-pulse-ring {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  border: 2px solid var(--accent);
+  border: 1.5px solid rgba(242, 239, 233, 0.65);
   opacity: 0;
   pointer-events: none;
 }
 
-/* 0.50 to 0.85: White rounded pill */
+/* 0.50 to 0.85: Clean borderless avatar cluster */
 .intro-pill {
   position: absolute;
   height: 64px;
   min-width: 64px;
-  background-color: var(--card-bg);
-  border-radius: var(--pill-radius);
-  box-shadow: 0 12px 40px rgba(58, 15, 52, 0.09), 0 2px 6px rgba(58, 15, 52, 0.04);
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 14px;
+  padding: 0 !important;
   opacity: 0;
   transform: scale(0.2);
-  border: 1px solid rgba(58, 15, 52, 0.06);
+  border: none !important;
   overflow: visible;
 }
 
@@ -143,12 +107,12 @@ html[dir="rtl"] .intro-skip-btn svg {
 }
 
 .intro-avatar {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 2.5px solid #FFFFFF;
+  border: 2.5px solid var(--bg);
   object-fit: cover;
-  box-shadow: 0 3px 10px rgba(58, 15, 52, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   margin-left: -12px;
   opacity: 0;
   transform: scale(0);
@@ -170,15 +134,15 @@ html[dir="rtl"] .intro-skip-btn svg {
   padding-inline: 24px;
   opacity: 0;
   pointer-events: none;
-  filter: blur(12px);
 }
 
 .intro-headline {
-  font-size: clamp(2.2rem, 5.2vw, 4.8rem);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  color: var(--text-main);
+  font-family: var(--font-display-en);
+  font-size: clamp(2rem, 4.8vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #F2EFE9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -186,36 +150,42 @@ html[dir="rtl"] .intro-skip-btn svg {
   max-width: 1100px;
 }
 
+html[lang="ar"] .intro-headline {
+  font-family: var(--font-display-ar);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+
 .intro-headline-line1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: nowrap;
-  gap: 16px;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .intro-inline-avatars {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
-  background: #FFFFFF;
-  padding: 4px 10px;
-  border-radius: var(--pill-radius);
-  box-shadow: 0 6px 20px rgba(58, 15, 52, 0.08);
-  border: 1px solid rgba(58, 15, 52, 0.06);
-  margin-inline: 8px;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  margin-inline: 10px;
   direction: ltr !important;
 }
 
 .intro-inline-avatars img {
-  width: clamp(34px, 4vw, 46px);
-  height: clamp(34px, 4vw, 46px);
+  width: clamp(38px, 4.4vw, 52px);
+  height: clamp(38px, 4.4vw, 52px);
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: 2.5px solid var(--bg);
   object-fit: cover;
-  margin-left: -10px;
-  box-shadow: 0 2px 8px rgba(58, 15, 52, 0.1);
+  margin-left: -12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .intro-inline-avatars img:first-child {
@@ -226,40 +196,43 @@ html[dir="rtl"] .intro-skip-btn svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 4px;
+  gap: 14px;
+  margin-top: 8px;
 }
 
-/* 2.00 to 3.20: Vertical rotating roller */
+/* Vertical rotating roller */
 .intro-roller-box {
   display: inline-block;
-  height: 1.25em;
+  height: 1.32em;
   overflow: hidden;
   position: relative;
   vertical-align: bottom;
   text-align: center;
-  min-width: 3.2ch;
+  padding-inline: 8px;
+  min-width: 5.8ch;
 }
 
 .intro-roller-track {
   display: flex;
   flex-direction: column;
   position: relative;
-  will-change: transform, filter;
+  will-change: transform;
 }
 
 .intro-roller-item {
-  height: 1.25em;
+  height: 1.32em;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  color: rgba(242, 239, 233, 0.56);
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .intro-roller-item.is-final {
-  color: var(--accent);
+  color: #FAF8F4;
+  text-shadow: 0 0 36px rgba(212, 175, 55, 0.36);
 }
 
 /* 3.20 to 5.00: Split Stage (Meet Omar on Start Side, Wheel on End Side) */
@@ -290,11 +263,19 @@ html[dir="rtl"] .intro-meet-text-col {
 }
 
 .intro-meet-heading {
-  font-size: clamp(3.2rem, 7.5vw, 6.8rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--text-main);
+  font-family: var(--font-display-en);
+  font-size: clamp(3.4rem, 8vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #F2EFE9;
+}
+
+html[lang="ar"] .intro-meet-heading {
+  font-family: var(--font-display-ar);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 
 .intro-meet-heading .highlight-dot {
@@ -308,7 +289,9 @@ html[dir="rtl"] .intro-meet-text-col {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
 }
 
 .intro-wheel-viewport {
@@ -337,13 +320,14 @@ html[dir="rtl"] .intro-meet-text-col {
   width: 100%;
   height: clamp(380px, 44vw, 508px);
   aspect-ratio: 3 / 4;
-  border-radius: var(--card-radius);
+  border-radius: 26px;
   overflow: hidden;
-  background-color: var(--surface-2);
-  box-shadow: 0 16px 40px -12px rgba(58, 15, 52, 0.12);
+  background-color: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
   transform-origin: center center;
-  transition: border 0.3s ease;
+  transition: border 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-wheel-card img {
@@ -353,55 +337,60 @@ html[dir="rtl"] .intro-meet-text-col {
   display: block;
 }
 
-/* 5.00: Accent border & check badge */
+/* Accent border & check badge (Liquid Glass finish) */
 .intro-wheel-card.is-landing {
-  border: 3px solid transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
 }
 
 .intro-wheel-card.has-orange-border {
-  border-color: var(--accent);
-  box-shadow: 0 20px 48px -10px rgba(234, 170, 0, 0.35), 0 8px 24px rgba(58, 15, 52, 0.08);
+  border-color: rgba(242, 239, 233, 0.72);
+  box-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.85), 0 0 42px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .card-check-badge {
   position: absolute;
   top: 18px;
   inset-inline-end: 18px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.10) 100%);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #F2EFE9;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(234, 170, 0, 0.4);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transform: scale(0);
   z-index: 10;
 }
 
 .card-check-badge svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--accent-ink);
-  stroke-width: 2.5;
+  width: 18px;
+  height: 18px;
+  stroke: #F2EFE9;
+  stroke-width: 2.2;
   fill: none;
 }
 
-/* Card Counter Badge */
+/* Card Counter Badge (Liquid Glass Pill) */
 .card-counter-badge {
   position: absolute;
   bottom: 18px;
   inset-inline-start: 18px;
-  background: rgba(58, 15, 52, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #F2EFE9;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
   border-radius: var(--pill-radius);
   z-index: 10;
   direction: ltr !important;
@@ -413,10 +402,10 @@ html[dir="rtl"] .intro-meet-text-col {
   position: absolute;
   bottom: 0;
   inset-inline-start: 0;
-  height: 3px;
+  height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), #F3C34D);
-  box-shadow: 0 0 12px rgba(234, 170, 0, 0.5);
+  background: linear-gradient(90deg, rgba(242, 239, 233, 0.35), rgba(212, 175, 55, 0.85), #F2EFE9);
+  box-shadow: 0 0 14px rgba(242, 239, 233, 0.45);
   z-index: 600;
   pointer-events: none;
 }
@@ -428,15 +417,7 @@ html[dir="rtl"] .intro-meet-text-col {
 }
 
 .pill-shimmer {
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-  transform: skewX(-25deg);
-  pointer-events: none;
-  z-index: 5;
+  display: none !important;
 }
 
 /* 5.00s Snap Shockwave Ripple */
@@ -444,11 +425,11 @@ html[dir="rtl"] .intro-meet-text-col {
   position: absolute;
   top: 18px;
   inset-inline-end: 18px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 16px rgba(234, 170, 0, 0.4);
+  border: 1.5px solid rgba(242, 239, 233, 0.75);
+  box-shadow: 0 0 18px rgba(242, 239, 233, 0.35);
   pointer-events: none;
   opacity: 0;
   transform: scale(0.6);
@@ -457,22 +438,14 @@ html[dir="rtl"] .intro-meet-text-col {
 
 /* Responsive adjustments for Intro */
 @media (max-width: 860px) {
-  .intro-skip-btn {
-    top: 16px;
-    inset-inline-end: 16px;
-    padding: 6px 14px;
-    font-size: 0.8rem;
-    min-height: 38px;
-  }
   .intro-headline {
     font-size: clamp(1.5rem, 5.8vw, 2.4rem);
   }
   .intro-headline-line1 {
     gap: 8px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
   .intro-inline-avatars {
-    padding: 3px 8px;
     margin-inline: 4px;
   }
   .intro-inline-avatars img {
@@ -484,15 +457,16 @@ html[dir="rtl"] .intro-meet-text-col {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     gap: 16px;
-    padding-top: 64px;
+    padding-top: 44px;
+    padding-bottom: 24px;
     padding-inline: 20px;
   }
   .intro-meet-text-col {
     align-items: center;
     text-align: center;
   }
-  .intro-meet-title {
-    font-size: clamp(2rem, 7vw, 3.2rem);
+  .intro-meet-heading {
+    font-size: clamp(2.2rem, 7.5vw, 3.4rem);
   }
   .intro-wheel-viewport {
     width: min(260px, 68vw);
@@ -500,7 +474,7 @@ html[dir="rtl"] .intro-meet-text-col {
     aspect-ratio: 3 / 4;
   }
   .intro-wheel-card {
-    height: 100%;
+    height: min(346px, 90vw);
     aspect-ratio: 3 / 4;
   }
 }
@@ -512,23 +486,23 @@ html[dir="rtl"] .intro-meet-text-col {
   .intro-headline-line1 {
     gap: 6px;
   }
-  .intro-inline-avatars {
-    padding: 2px 6px;
-  }
   .intro-inline-avatars img {
     width: 24px;
     height: 24px;
     margin-left: -6px;
   }
   .intro-meet-stage {
-    padding-top: 54px;
+    padding-top: 36px;
     gap: 12px;
   }
-  .intro-meet-title {
-    font-size: clamp(1.8rem, 6.5vw, 2.4rem);
+  .intro-meet-heading {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
   }
   .intro-wheel-viewport {
     width: min(230px, 66vw);
+    height: min(306px, 88vw);
+  }
+  .intro-wheel-card {
     height: min(306px, 88vw);
   }
 }

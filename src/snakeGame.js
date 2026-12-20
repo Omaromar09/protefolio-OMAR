@@ -131,7 +131,7 @@ export class SnakeGame {
         vy: Math.sin(angle) * speed,
         radius: 2 + Math.random() * 2,
         alpha: 1,
-        color: Math.random() > 0.4 ? '#EAAA00' : '#3A0F34'
+        color: Math.random() > 0.35 ? '#EAAA00' : '#F5F4F0'
       });
     }
   }
@@ -341,16 +341,25 @@ export class SnakeGame {
 
   updateControlsUI() {
     const isEn = document.documentElement.lang === 'en';
-    if (!this.btnText) return;
+    if (this.btnText) {
+      if (this.state === 'PLAYING') {
+        this.btnText.textContent = isEn ? 'Pause ⏸' : 'إيقاف مؤقت ⏸';
+      } else if (this.state === 'PAUSED') {
+        this.btnText.textContent = isEn ? 'Resume ▶' : 'استئناف ▶';
+      } else if (this.state === 'GAME_OVER') {
+        this.btnText.textContent = isEn ? 'Play Again 🔄' : 'العب تاني 🔄';
+      } else {
+        this.btnText.textContent = isEn ? 'Start Game ▶' : 'ابدأ اللعب ▶';
+      }
+    }
 
-    if (this.state === 'PLAYING') {
-      this.btnText.textContent = isEn ? 'Pause ⏸' : 'إيقاف مؤقت ⏸';
-    } else if (this.state === 'PAUSED') {
-      this.btnText.textContent = isEn ? 'Resume ▶' : 'استئناف ▶';
+    // Keep overlay copy in sync when language is toggled while overlay is visible
+    if (this.state === 'PAUSED') {
+      this.showOverlay('pause');
     } else if (this.state === 'GAME_OVER') {
-      this.btnText.textContent = isEn ? 'Play Again 🔄' : 'العب تاني 🔄';
-    } else {
-      this.btnText.textContent = isEn ? 'Start Game ▶' : 'ابدأ اللعب ▶';
+      this.showOverlay('gameOver');
+    } else if (this.state === 'IDLE') {
+      this.showOverlay('start');
     }
   }
 
@@ -438,12 +447,12 @@ export class SnakeGame {
     const size = this.displaySize;
     const cs = this.cellSize;
 
-    // Background
-    ctx.fillStyle = '#ECEFF2';
+    // Background (SCAR Minimal Technical Obsidian)
+    ctx.fillStyle = '#08080A';
     ctx.fillRect(0, 0, size, size);
 
     // Draw subtle grid dots
-    ctx.fillStyle = 'rgba(58, 15, 52, 0.07)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
     for (let x = 0; x < this.gridSize; x++) {
       for (let y = 0; y < this.gridSize; y++) {
         ctx.fillRect(x * cs + cs / 2 - 1, y * cs + cs / 2 - 1, 2, 2);
@@ -484,9 +493,9 @@ export class SnakeGame {
       const sSize = cs - sPad * 2;
       const rad = isHead ? sSize * 0.38 : sSize * 0.28;
 
-      // Color: Head is deep aubergine, body softens slightly down the tail
-      const alpha = Math.max(0.75, 1 - (i / this.snake.length) * 0.22);
-      ctx.fillStyle = `rgba(58, 15, 52, ${alpha})`;
+      // Color: Crisp white head, subtle silver body fading down the tail
+      const alpha = Math.max(0.45, 1 - (i / this.snake.length) * 0.5);
+      ctx.fillStyle = isHead ? '#EAAA00' : `rgba(245, 244, 240, ${alpha})`;
       this.roundRect(ctx, sx + sPad, sy + sPad, sSize, sSize, rad);
       ctx.fill();
 

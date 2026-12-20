@@ -1,80 +1,73 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     try {
-      if (/Chrome-Lighthouse|Lighthouse|Google-PageSpeed|PageSpeed|PTST/i.test(navigator.userAgent) || location.search.indexOf('pagespeed') !== -1 || location.search.indexOf('lighthouse') !== -1) {
-        document.documentElement.classList.add('is-speed-audit');
+      const savedTheme = localStorage.getItem('omar_portfolio_theme_v2');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     } catch (e) {}
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <title>Omar Mohamed — Web Designer & Developer</title>
-  <meta name="description" content="Personal portfolio of Omar Mohamed — Designing and building fast, clean, and intuitive web experiences." />
-
-  <meta name="theme-color" content="#F4F1EC" />
-
-  <!-- Canonical & Real Domain Reference -->
+  <title>عمر محمد — مطور مواقع ويب</title>
+  <meta name="description" content="الموقع الشخصي لعمر محمد — بصمم وببرمج مواقع سريعة ومريحة في الاستخدام بدون تعقيد." />
+  <meta name="theme-color" content="#09090B" />
   <link rel="canonical" href="https://www.engomar.tech/" />
 
-  <!-- Critical Image Preload for Instant LCP -->
-  <link rel="preload" as="image" href="/assets/photos/photo-6.webp" type="image/webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="/assets/photos/photo-6-sm.webp" type="image/webp" />
+  <link rel="preload" as="image" href="/assets/photos/photo-7.jpg" fetchpriority="high" />
 
-  <!-- Preconnect to Font Origins for Fast Handshake -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!-- Asynchronously Load Google Fonts (Zero Render Blocking) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/serif-display.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/sans.css" />
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   </noscript>
 
-  <!-- Open Graph & Twitter SEO -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.engomar.tech/" />
   <meta property="og:title" content="Omar Mohamed — Web Designer & Developer" />
   <meta property="og:description" content="Personal portfolio of Omar Mohamed — Designing and building fast, clean, and intuitive web experiences." />
   <meta property="og:image" content="https://www.engomar.tech/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.engomar.tech/" />
   <meta name="twitter:title" content="Omar Mohamed — Web Designer & Developer" />
   <meta name="twitter:description" content="Personal portfolio of Omar Mohamed — Designing and building fast, clean, and intuitive web experiences." />
   <meta name="twitter:image" content="https://www.engomar.tech/og-image.jpg" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
 </head>
 <body>
-  <!-- Atmosphere Background: Architectural Column Grid, Dot Grid & Drifting Artistic Blobs -->
-  <div class="bg-canvas-container" aria-hidden="true">
-    <div class="bg-column-grid"></div>
-    <div class="bg-dot-grid"></div>
-    <div class="bg-blob bg-blob-top"></div>
-    <div class="bg-blob bg-blob-bottom"></div>
+  <div id="ed-progress" class="ed-progress" aria-hidden="true"></div>
+
+  <!-- Section-Aware Atmospheric Photo Backdrop (Full Portrait Framed, Lifted, Zero Seam) -->
+  <div class="cinema-bg-system" aria-hidden="true">
+    <div class="cinema-bg-slide" data-bg-section="about">
+      <img src="/assets/photos/photo-2.jpg" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="cinema-bg-slide" data-bg-section="services">
+      <img src="/assets/photos/photo-9.jpg" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="cinema-bg-slide" data-bg-section="work">
+      <img src="/assets/photos/photo-5.jpg" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="cinema-bg-slide" data-bg-section="contact">
+      <img src="/assets/photos/photo-4.jpg" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="cinema-bg-scrim"></div>
+    <div class="cinema-bg-grain"></div>
   </div>
 
-  <!-- INTRO OVERLAY (Master Timeline GSAP: 5.0s on first load) -->
+  <!-- Restored Cinematic Intro (No Skip Button, Seamless Dark Cinema) -->
   <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Intro">
-    <!-- Sleek Minimalist Progress Indicator (0.00 to 5.00s) -->
     <div id="intro-progress-line" class="intro-progress-line" aria-hidden="true"></div>
-
-    <!-- Skip Button (visible from frame 1) -->
-    <button id="intro-skip-btn" class="intro-skip-btn" aria-label="Skip intro">
-      <span id="skip-btn-label">Skip</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="5 4 15 12 5 20 5 4"></polygon>
-        <line x1="19" y1="5" x2="19" y2="19"></line>
-      </svg>
-    </button>
-
-    <!-- Phase 1 & 2: Center Orange Dot & Expanding White Pill -->
     <div id="intro-center-stage" class="intro-center-stage">
       <div id="intro-dot-wrapper" class="intro-dot-wrapper">
         <div id="intro-dot" class="intro-dot"></div>
@@ -83,785 +76,391 @@
       <div id="intro-pill" class="intro-pill">
         <div class="pill-shimmer" aria-hidden="true"></div>
         <div class="intro-avatars-group">
-          <img class="intro-avatar" src="/assets/photos/photo-1-thumb.webp" alt="Omar" width="36" height="36" decoding="async" />
-          <img class="intro-avatar" src="/assets/photos/photo-2-thumb.webp" alt="Omar" width="36" height="36" decoding="async" />
-          <img class="intro-avatar" src="/assets/photos/photo-3-thumb.webp" alt="Omar" width="36" height="36" decoding="async" />
-          <img class="intro-avatar" src="/assets/photos/photo-4-thumb.webp" alt="Omar" width="36" height="36" decoding="async" />
+          <img class="intro-avatar" src="/assets/photos/photo-7.jpg" alt="Omar" width="52" height="52" decoding="async" />
+          <img class="intro-avatar" src="/assets/photos/photo-1.jpg" alt="Omar" width="52" height="52" decoding="async" />
+          <img class="intro-avatar" src="/assets/photos/photo-9.jpg" alt="Omar" width="52" height="52" decoding="async" />
+          <img class="intro-avatar" src="/assets/photos/photo-10.jpg" alt="Omar" width="52" height="52" decoding="async" />
         </div>
       </div>
     </div>
-
-    <!-- Phase 4 & 5: Headline with inline avatars & rotating roll word -->
     <div id="intro-headline-stage" class="intro-headline-stage">
       <div class="intro-headline">
         <div class="intro-headline-line1">
-          <span id="intro-line1-prefix">Let</span>
+          <span id="intro-line1-prefix">خلّي</span>
           <span class="intro-inline-avatars">
-            <img src="/assets/photos/photo-1-thumb.webp" alt="Omar" width="32" height="32" decoding="async" />
-            <img src="/assets/photos/photo-2-thumb.webp" alt="Omar" width="32" height="32" decoding="async" />
-            <img src="/assets/photos/photo-3-thumb.webp" alt="Omar" width="32" height="32" decoding="async" />
-            <img src="/assets/photos/photo-4-thumb.webp" alt="Omar" width="32" height="32" decoding="async" />
+            <img src="/assets/photos/photo-7.jpg" alt="Omar" width="52" height="52" decoding="async" />
+            <img src="/assets/photos/photo-1.jpg" alt="Omar" width="52" height="52" decoding="async" />
+            <img src="/assets/photos/photo-9.jpg" alt="Omar" width="52" height="52" decoding="async" />
+            <img src="/assets/photos/photo-10.jpg" alt="Omar" width="52" height="52" decoding="async" />
           </span>
-          <span id="intro-line1-suffix">Omar build</span>
+          <span id="intro-line1-suffix">عمر يبني</span>
         </div>
         <div class="intro-headline-line2">
           <span class="intro-roller-box">
             <span id="intro-roller-track" class="intro-roller-track">
-              <span class="intro-roller-item">website</span>
-              <span class="intro-roller-item">store</span>
-              <span class="intro-roller-item">brand</span>
-              <span class="intro-roller-item is-final">idea</span>
+              <span class="intro-roller-item">موقع</span>
+              <span class="intro-roller-item">متجر</span>
+              <span class="intro-roller-item">براند</span>
+              <span class="intro-roller-item is-final">مشروعك</span>
             </span>
           </span>
-          <span id="intro-line2-suffix"></span>
+          <span id="intro-line2-suffix">بتاعك</span>
         </div>
       </div>
     </div>
-
-    <!-- Phase 6 & 7: "Meet Omar." on start side, vertical photo wheel on end side -->
     <div id="intro-meet-stage" class="intro-meet-stage">
       <div class="intro-meet-text-col">
         <h2 id="intro-meet-heading" class="intro-meet-heading">
-          <span id="intro-meet-l1">Meet</span><br />
-          <span id="intro-meet-l2">Omar<span class="highlight-dot">.</span></span>
+          <span id="intro-meet-l1">مين</span><br />
+          <span id="intro-meet-l2">عمر<span class="highlight-dot">.</span></span>
         </h2>
       </div>
-
       <div class="intro-wheel-col">
         <div class="intro-wheel-viewport">
           <div id="intro-wheel-track" class="intro-wheel-track">
-            <!-- Repeated loop of photos for high-speed scrolling -->
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-7-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-2-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-1-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-3-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-4-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <!-- The landing card (photo-6) which the wheel stops on at exactly 8.75s -->
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-9.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-10.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-5.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-4.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
             <div id="intro-landing-card" class="intro-wheel-card is-landing">
-              <img src="/assets/photos/photo-6-sm.webp" srcset="/assets/photos/photo-6-sm.webp 480w, /assets/photos/photo-6.webp 768w" sizes="(max-width: 600px) 340px, 420px" alt="Omar Mohamed" width="360" height="480" decoding="async" />
+              <img src="/assets/photos/photo-7.jpg" alt="عمر محمد" width="360" height="480" decoding="async" />
               <div id="intro-check-badge" class="card-check-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </div>
               <div id="intro-snap-ripple" class="intro-snap-ripple" aria-hidden="true"></div>
-              <div class="card-counter-badge">06 / 10</div>
+              <div class="card-counter-badge">01 / 10</div>
             </div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-9-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-10-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-5-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
-            <div class="intro-wheel-card"><img src="/assets/photos/photo-8-thumb.webp" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
+            <div class="intro-wheel-card"><img src="/assets/photos/photo-6.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MAIN APP STRUCTURE -->
-  <div id="app">
-    <!-- Top Navigation Bar (drops down on intro hand-off) -->
-    <header class="site-nav" id="site-nav">
-      <div class="nav-inner">
-        <a href="#hero" class="nav-brand" data-magnetic>
-          <span class="nav-dot"></span>
-          <span id="nav-brand-text">Omar Mohamed</span>
-        </a>
-
-        <div class="nav-controls">
-          <nav class="nav-links" aria-label="Site Navigation">
-            <a href="#about" class="nav-link" id="nav-link-about">My Story</a>
-            <a href="#photos" class="nav-link" id="nav-link-photos">Behind the Screen</a>
-            <a href="#services" class="nav-link" id="nav-link-services">My Craft</a>
-            <a href="#work" class="nav-link" id="nav-link-work">7P Studio</a>
-            <a href="#contact" class="nav-link" id="nav-link-contact">Let's Connect</a>
-          </nav>
-          
-          <button id="lang-toggle-btn" class="lang-btn" data-magnetic aria-label="Switch to Arabic">
-            عربي
-          </button>
+  <!-- Minimal Editorial Header -->
+  <header class="ed-header" id="site-nav">
+    <div class="ed-header-inner">
+      <a href="#hero" class="ed-identity" data-magnetic>
+        <img src="/assets/photos/photo-2.jpg" alt="عمر محمد" class="ed-avatar" width="38" height="38" />
+        <div class="ed-identity-text">
+          <span class="ed-identity-name" id="nav-brand-text">عمر محمد</span>
+          <span class="ed-identity-role" id="nav-role-text">مطور مواقع ويب</span>
         </div>
-
-        <button id="mobile-toggle-btn" class="mobile-nav-toggle" aria-label="Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-      <button id="mobile-close-btn" class="mobile-drawer-close" aria-label="Close menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-      <a href="#about" class="mobile-drawer-link" data-nav="about">My Story</a>
-      <a href="#photos" class="mobile-drawer-link" data-nav="photos">Behind the Screen</a>
-      <a href="#services" class="mobile-drawer-link" data-nav="services">My Craft</a>
-      <a href="#work" class="mobile-drawer-link" data-nav="work">7P Studio</a>
-      <a href="#contact" class="mobile-drawer-link" data-nav="contact">Let's Connect</a>
-      <button id="mobile-lang-btn" class="lang-btn" style="margin-top: 12px;">عربي</button>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <main>
-      <!-- HERO SECTION (Becomes active at intro hand-off) -->
-      <section id="hero" class="hero-section">
-        <div class="section-container">
-          <div class="hero-grid">
-            <!-- Start Column: Hero Copy -->
-            <div class="hero-content">
-              <div class="hero-badge" id="hero-badge">
-                <span class="hero-badge-dot"></span>
-                <span id="hero-badge-text">Freelance Web Designer & Developer</span>
-              </div>
-              <h1 class="hero-title" id="hero-title">I'm Omar Mohamed.</h1>
-              <p class="hero-subtitle" id="hero-subtitle">
-                <span id="hero-subtitle-prefix">Designing and building </span>
-                <span class="accent-word" id="hero-subtitle-accent">fast and intuitive</span>
-                <span id="hero-subtitle-suffix"> web experiences</span>
-              </p>
-              <div class="hero-actions">
-                <a href="#work" class="btn-primary" data-magnetic id="hero-cta-work">
-                  <span id="hero-cta-work-text">See Projects</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-magnetic id="hero-cta-contact">
-                  <span id="hero-cta-contact-text">Chat on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- End Column: Interactive 3D Photo Wheel -->
-            <div class="hero-wheel-wrapper">
-              <div id="hero-card-stage" class="hero-card-stage">
-                <!-- Three.js Canvas Container -->
-                <div id="three-canvas-container" class="three-canvas-container"></div>
-
-                <!-- 3D Card Shell -->
-                <div id="hero-card-3d" class="hero-card-3d">
-                  <div class="hero-card-image-wrap">
-                    <img id="hero-card-img" class="hero-card-img" src="/assets/photos/photo-6.webp" alt="Omar Mohamed" style="object-position: 50% 40%;" width="400" height="533" decoding="async" />
-                  </div>
-                  <!-- Corner Checkmark Badge -->
-                  <div id="hero-check-badge" class="card-check-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </div>
-                </div>
-
-                <!-- Floating Up / Down Buttons -->
-                <div class="wheel-controls">
-                  <button id="wheel-btn-prev" class="wheel-btn" data-magnetic aria-label="Previous photo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <polyline points="18 15 12 9 6 15"></polyline>
-                    </svg>
-                  </button>
-                  <button id="wheel-btn-next" class="wheel-btn" data-magnetic aria-label="Next photo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Indicator Bar & Counter -->
-              <div class="wheel-indicator-bar">
-                <div id="wheel-dots" class="wheel-dots"></div>
-                <div class="wheel-divider" aria-hidden="true"></div>
-                <div id="wheel-counter-text" class="wheel-counter-text">06 / 10</div>
-              </div>
-              <div class="wheel-hint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="5" y="2" width="14" height="20" rx="7"></rect>
-                  <line x1="12" y1="6" x2="12" y2="10"></line>
-                </svg>
-                <span id="wheel-hint-text">Navigate with mouse wheel, drag, or arrow keys</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTINUOUS CREATIVE MARQUEE RIBBON -->
-      <div class="infinite-marquee-ribbon" aria-hidden="true">
-        <div class="marquee-track">
-          <span>✦ FAST & CLEAN UI</span>
-          <span>✦ FLUID MOTION</span>
-          <span>✦ THREE.JS & GSAP</span>
-          <span>✦ DESIGN & CODE</span>
-          <span>✦ MODERN WEB EXPERIENCES</span>
-          <span>✦ FROM CONCEPT TO LAUNCH</span>
-          <!-- loop duplication -->
-          <span>✦ FAST & CLEAN UI</span>
-          <span>✦ FLUID MOTION</span>
-          <span>✦ THREE.JS & GSAP</span>
-          <span>✦ DESIGN & CODE</span>
-          <span>✦ MODERN WEB EXPERIENCES</span>
-          <span>✦ FROM CONCEPT TO LAUNCH</span>
-        </div>
-      </div>
-
-      <!-- 1. ABOUT ME ("حكايتي") SECTION -->
-      <section id="about" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="about-kicker">My Story</div>
-            <h2 class="section-title" id="about-title">How I got started in web design</h2>
-          </div>
-
-          <!-- Card Fan Deck -->
-          <div class="about-deck-wrapper">
-            <!-- 4 Curated Floating Lifestyle Cards around the Central Bio Card -->
-            <div class="about-fan-cards-wrap">
-              <div class="about-fan-card fan-1" data-photo="5">
-                <img src="/assets/photos/photo-5-sm.webp" srcset="/assets/photos/photo-5-sm.webp 400w, /assets/photos/photo-5.webp 650w" sizes="(max-width: 600px) 140px, 220px" alt="Omar Mohamed" style="object-position: 50% 25%;" loading="lazy" decoding="async" width="220" height="280" />
-              </div>
-              <div class="about-fan-card fan-2" data-photo="3">
-                <img src="/assets/photos/photo-3-sm.webp" srcset="/assets/photos/photo-3-sm.webp 400w, /assets/photos/photo-3.webp 768w" sizes="(max-width: 600px) 140px, 220px" alt="Omar Mohamed" style="object-position: 50% 28%;" loading="lazy" decoding="async" width="220" height="280" />
-              </div>
-              <div class="about-fan-card fan-3" data-photo="4">
-                <img src="/assets/photos/photo-4-sm.webp" srcset="/assets/photos/photo-4-sm.webp 400w, /assets/photos/photo-4.webp 768w" sizes="(max-width: 600px) 140px, 220px" alt="Omar Mohamed" style="object-position: 50% 65%;" loading="lazy" decoding="async" width="220" height="280" />
-              </div>
-              <div class="about-fan-card fan-4" data-photo="6">
-                <img src="/assets/photos/photo-6-sm.webp" srcset="/assets/photos/photo-6-sm.webp 400w, /assets/photos/photo-6.webp 768w" sizes="(max-width: 600px) 140px, 220px" alt="Omar Mohamed" style="object-position: 50% 40%;" loading="lazy" decoding="async" width="220" height="280" />
-              </div>
-            </div>
-
-            <!-- Central Bio Card -->
-            <div class="about-center-card">
-              <p class="about-bio-text" id="about-bio-1">
-                UI designer & developer crafting fast, fluid, and memorable web experiences with refined details.
-              </p>
-              <p class="about-bio-text" id="about-bio-2">
-                Obsessed with clean motion, intuitive layout, and websites that feel effortless on any device.
-              </p>
-
-              <!-- Live Cairo Vibe & Stack Widget -->
-              <div class="about-vibe-widget">
-                <div class="vibe-status-line">
-                  <span class="vibe-beacon-dot"></span>
-                  <span id="about-vibe-status">Egypt • Exploring modern web & fluid motion</span>
-                </div>
-                <div class="vibe-stack-tags">
-                  <span class="stack-tag">Figma</span>
-                  <span class="stack-tag">JavaScript</span>
-                  <span class="stack-tag">GSAP Motion</span>
-                  <span class="stack-tag">Three.js</span>
-                  <span class="stack-tag">CSS 3D</span>
-                  <span class="stack-tag">Tailwind</span>
-                  <span class="stack-tag">60fps Fluid</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. BEHIND THE SCENES ("ورا الكواليس") SECTION -->
-      <section id="photos" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="gallery-kicker">Behind the Screen</div>
-            <h2 class="section-title" id="gallery-title">Not just code and screens.. here's a glimpse of my days</h2>
-            <p class="section-subtitle" id="gallery-subtitle">Navigate through the photos with mouse wheel or swipe:</p>
-          </div>
-
-          <div id="gallery-stack" class="gallery-stack-container">
-            <div id="gallery-track" class="gallery-stack-track"></div>
-          </div>
-
-          <div class="gallery-nav-btns">
-            <button id="gallery-prev-btn" class="wheel-btn" data-magnetic aria-label="Previous">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button id="gallery-next-btn" class="wheel-btn" data-magnetic aria-label="Next">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. CRAFT ("صنعتي") SECTION -->
-      <section id="services" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="services-kicker">My Craft</div>
-            <h2 class="section-title" id="services-title">Three things I pour all my energy into</h2>
-            <p class="section-subtitle" id="services-subtitle">The core principles and capabilities behind every project I build:</p>
-          </div>
-
-          <div class="services-grid">
-            <article class="service-card">
-              <div class="service-num">01</div>
-              <h3 class="service-title" id="service-1-title">Interface Design (UI/UX)</h3>
-              <p class="service-desc" id="service-1-desc">
-                Custom, thoughtful interfaces designed in Figma — crafted around crisp visual hierarchy, breathing room, and intuitive ergonomics.
-              </p>
-              <div class="service-tags">
-                <span>Figma from Scratch</span>
-                <span>Easy on the Eyes</span>
-                <span>Intuitive Flow</span>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-num">02</div>
-              <h3 class="service-title" id="service-2-title">Clean Code & Fluid Motion</h3>
-              <p class="service-desc" id="service-2-desc">
-                High-performance front-end code with organic 60fps animations, accessible typography, and lightweight 3D accents.
-              </p>
-              <div class="service-tags">
-                <span>60fps Fluidity</span>
-                <span>Three.js 3D</span>
-                <span>Clean Code</span>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-num">03</div>
-              <h3 class="service-title" id="service-3-title">Interactive Web Experiences</h3>
-              <p class="service-desc" id="service-3-desc">
-                Creative web experiments, rotatable 3D showcases, and bespoke digital experiences designed to be memorable.
-              </p>
-              <div class="service-tags">
-                <span>Creative Concept</span>
-                <span>Mobile Perfect</span>
-                <span>Modern Polish</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CERTIFICATIONS & ACCREDITATIONS SECTION (Meta & DeepLearning.AI) -->
-      <section id="certificates" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="cert-kicker">Accreditation & Credentials</div>
-            <h2 class="section-title" id="cert-title">Certified by Industry Leaders</h2>
-            <p class="section-subtitle" id="cert-subtitle">Verified technical expertise and professional accreditation from Meta and DeepLearning.AI:</p>
-          </div>
-
-          <div class="certificates-grid">
-            <!-- 1. Meta Front-End Developer Professional Certificate -->
-            <article class="cert-card" data-cert="meta">
-              <div class="cert-card-preview" data-cert-view="meta" role="button" tabindex="0" aria-label="View Meta Front-End Developer Certificate">
-                <img src="/assets/certificates/cert-meta-frontend-thumb.webp" alt="Meta Front-End Developer Certificate — Omar Mohamed" loading="lazy" decoding="async" width="600" height="463" />
-                <div class="cert-preview-overlay">
-                  <span class="cert-zoom-pill">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8"></circle>
-                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                      <line x1="11" y1="8" x2="11" y2="14"></line>
-                      <line x1="8" y1="11" x2="14" y2="11"></line>
-                    </svg>
-                    <span class="cert-zoom-text" id="cert-zoom-meta">View Certificate</span>
-                  </span>
-                </div>
-              </div>
-
-              <div class="cert-card-content">
-                <div class="cert-header-meta">
-                  <span class="cert-tag" id="cert-tag-meta">Meta • 9-Course Professional Program</span>
-                  <span class="cert-badge">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-                    <span id="cert-badge-meta">Verified</span>
-                  </span>
-                </div>
-
-                <h3 class="cert-title" id="cert-title-meta">Meta Front-End Developer</h3>
-                <div class="cert-issuer-row">
-                  <span class="cert-issuer" id="cert-issuer-meta">Authorized by Meta via Coursera</span>
-                  <span class="cert-dot">•</span>
-                  <span class="cert-date" id="cert-date-meta">January 2026</span>
-                </div>
-
-                <p class="cert-desc" id="cert-desc-meta">
-                  Comprehensive 9-course professional specialization certified by Meta, mastering React, Advanced React, modern JavaScript (ES6+), UI/UX design principles, version control with Git, and building high-performance interactive web applications.
-                </p>
-
-                <div class="cert-skills-wrap">
-                  <span>React</span>
-                  <span>Advanced React</span>
-                  <span>JavaScript (ES6+)</span>
-                  <span>UI/UX Design</span>
-                  <span>Git & GitHub</span>
-                  <span>HTML5 & CSS3</span>
-                </div>
-
-                <div class="cert-action-row">
-                  <button type="button" class="btn-cert-view" data-cert-view="meta" data-magnetic>
-                    <span id="cert-btn-meta">View Certificate ↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- 2. DeepLearning.AI AI For Everyone Certificate -->
-            <article class="cert-card" data-cert="ai">
-              <div class="cert-card-preview" data-cert-view="ai" role="button" tabindex="0" aria-label="View AI For Everyone Certificate">
-                <img src="/assets/certificates/cert-ai-for-everyone-thumb.webp" alt="AI For Everyone Certificate — Omar Mohamed" loading="lazy" decoding="async" width="600" height="463" />
-                <div class="cert-preview-overlay">
-                  <span class="cert-zoom-pill">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8"></circle>
-                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                      <line x1="11" y1="8" x2="11" y2="14"></line>
-                      <line x1="8" y1="11" x2="14" y2="11"></line>
-                    </svg>
-                    <span class="cert-zoom-text" id="cert-zoom-ai">View Certificate</span>
-                  </span>
-                </div>
-              </div>
-
-              <div class="cert-card-content">
-                <div class="cert-header-meta">
-                  <span class="cert-tag" id="cert-tag-ai">DeepLearning.AI • Andrew Ng</span>
-                  <span class="cert-badge">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-                    <span id="cert-badge-ai">Verified</span>
-                  </span>
-                </div>
-
-                <h3 class="cert-title" id="cert-title-ai">AI For Everyone</h3>
-                <div class="cert-issuer-row">
-                  <span class="cert-issuer" id="cert-issuer-ai">DeepLearning.AI via Coursera</span>
-                  <span class="cert-dot">•</span>
-                  <span class="cert-date" id="cert-date-ai">January 2026</span>
-                </div>
-
-                <p class="cert-desc" id="cert-desc-ai">
-                  Authorized certification from DeepLearning.AI instructed by AI pioneer Andrew Ng. Covers foundational machine learning concepts, AI product strategy, data science workflows, and integrating modern AI into web solutions.
-                </p>
-
-                <div class="cert-skills-wrap">
-                  <span>Machine Learning</span>
-                  <span>AI Strategy</span>
-                  <span>Generative AI</span>
-                  <span>Data Science</span>
-                  <span>AI in Web Dev</span>
-                </div>
-
-                <div class="cert-action-row">
-                  <button type="button" class="btn-cert-view" data-cert-view="ai" data-magnetic>
-                    <span id="cert-btn-ai">View Certificate ↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CERTIFICATE LIGHTBOX MODAL (Apple Liquid Glass) -->
-      <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="cert-modal-backdrop" id="cert-modal-backdrop"></div>
-        <div class="cert-modal-dialog">
-          <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Close modal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          <div class="cert-modal-card">
-            <div class="cert-modal-img-wrap">
-              <img id="cert-modal-img" src="" alt="Certificate Preview" width="1024" height="790" />
-            </div>
-            <div class="cert-modal-info">
-              <h4 id="cert-modal-heading" class="cert-modal-heading"></h4>
-              <p id="cert-modal-sub" class="cert-modal-sub"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. MY WORK ("أعمال 7P") SECTION (3 Real Projects from 7P Studio) -->
-      <section id="work" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="work-kicker">7P Studio Work</div>
-            <h2 class="section-title" id="work-title">Real-world projects shipped with Eng. Mostafa Gad at 7P Studio</h2>
-            <p class="section-subtitle" id="work-subtitle">Live commercial projects built for clients at 7P Studio.. feel free to explore them live:</p>
-          </div>
-
-          <div class="work-projects-grid">
-            <!-- Project 1: Aya Accessories -->
-            <article class="work-project-card">
-              <div class="work-project-top">
-                <span class="work-project-tag" id="p1-tag">E-Commerce</span>
-                <h3 class="work-project-title" id="p1-title">Aya Accessories Store</h3>
-              </div>
-              <p class="work-project-desc" id="p1-desc">
-                Handmade accessories & bandanas store with fast filters and seamless WhatsApp cart ordering.
-              </p>
-              <div class="work-project-action">
-                <a href="https://aya-accessories.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-view" data-magnetic id="p1-btn">
-                  <span id="p1-btn-text">View ↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 2: Festival Pastry -->
-            <article class="work-project-card">
-              <div class="work-project-top">
-                <span class="work-project-tag" id="p2-tag">Pastry & Sweets</span>
-                <h3 class="work-project-title" id="p2-title">Festival Five Star Pastry</h3>
-              </div>
-              <p class="work-project-desc" id="p2-desc">
-                Bakery & cake catalog website featuring menu items, pricing, branch locations, and online orders.
-              </p>
-              <div class="work-project-action">
-                <a href="https://festival-fivestar.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-view" data-magnetic id="p2-btn">
-                  <span id="p2-btn-text">View ↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 3: Rawnaq 3D Perfumes -->
-            <article class="work-project-card">
-              <div class="work-project-top">
-                <span class="work-project-tag" id="p3-tag">3D WebGL Storefront</span>
-                <h3 class="work-project-title" id="p3-title">Rawnaq 3D Luxury Perfumes</h3>
-              </div>
-              <p class="work-project-desc" id="p3-desc">
-                Interactive 3D fragrance boutique with a rotatable WebGL bottle, mist spray animation, and seamless WhatsApp orders.
-              </p>
-              <div class="work-project-action">
-                <a href="https://demo-perfume-sigma.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-view" data-magnetic id="p3-btn">
-                  <span id="p3-btn-text">View ↗</span>
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Studio Outbound Footer Link -->
-          <div class="work-studio-footer">
-            <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="work-studio-banner" data-magnetic id="work-studio-banner">
-              <span class="studio-banner-dot"></span>
-              <span id="work-studio-note">See all commercial projects and studio portfolio on 7P Studio ↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. MINI-GAME SECTION ("Code Break") -->
-      <section id="game" class="content-section section-game">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="game-kicker">Code Break 🎮</div>
-            <h2 class="section-title" id="game-title">Take a Break with Classic Snake</h2>
-            <p class="section-subtitle" id="game-subtitle">Hand-coded with vanilla JavaScript and HTML5 Canvas. Play with keyboard arrows or touch controls on mobile and see your high score!</p>
-          </div>
-
-          <div class="game-card-wrapper">
-            <!-- Top Status Bar -->
-            <div class="game-header-bar">
-              <div class="game-score-box">
-                <span class="score-label" id="game-score-label">Score:</span>
-                <span id="game-current-score" class="score-value">0</span>
-              </div>
-              <div class="game-actions-box">
-                <button id="game-start-btn" class="btn-primary game-btn" data-magnetic>
-                  <span id="game-btn-text">Start Game ▶</span>
-                </button>
-              </div>
-              <div class="game-score-box">
-                <span class="score-label" id="game-best-label">High Score:</span>
-                <span id="game-best-score" class="score-value">0</span>
-              </div>
-            </div>
-
-            <!-- Canvas Stage Container -->
-            <div class="game-canvas-container">
-              <canvas id="snake-canvas" width="400" height="400"></canvas>
-              <!-- Overlay for Game Start / Pause / Game Over -->
-              <div id="game-overlay" class="game-overlay is-visible">
-                <div class="game-overlay-content">
-                  <div class="game-overlay-icon">🐍</div>
-                  <h3 id="game-overlay-title" class="game-overlay-title">Ready to Play?</h3>
-                  <p id="game-overlay-msg" class="game-overlay-msg">Guide the snake to collect golden treats without hitting walls.</p>
-                  <button id="game-overlay-btn" class="btn-primary game-action-btn">Start Game ▶</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mobile Touch Controls (D-Pad) -->
-            <div class="game-dpad-controls" aria-label="Touch D-Pad Controls">
-              <div class="dpad-row dpad-row-up">
-                <button class="dpad-btn dpad-up" data-dir="UP" aria-label="Up">
-                  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-                </button>
-              </div>
-              <div class="dpad-row dpad-row-middle">
-                <button class="dpad-btn dpad-left" data-dir="LEFT" aria-label="Left">
-                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <div class="dpad-center-indicator"></div>
-                <button class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="Right">
-                  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-              <div class="dpad-row dpad-row-down">
-                <button class="dpad-btn dpad-down" data-dir="DOWN" aria-label="Down">
-                  <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="game-footer-hint">
-              <span id="game-controls-hint">💡 Keyboard: Arrow keys or W, A, S, D — Mobile: Touch D-pad buttons or swipe on canvas</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. CONTACT ("Let's Connect") SECTION -->
-      <section id="contact" class="content-section">
-        <div class="section-container">
-          <div class="section-head">
-            <div class="section-kicker" id="contact-kicker">Let's Connect</div>
-            <h2 class="section-title" id="contact-title">Say hello, share an idea, or just connect.</h2>
-            <p class="section-subtitle" id="contact-subtitle">Always happy to chat with creators, developers, and curious minds. Pick whatever channel suits you best:</p>
-          </div>
-
-          <div class="contact-channels-grid">
-            <!-- WhatsApp -->
-            <div class="contact-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              </div>
-              <span class="contact-label" id="contact-wa-label">WhatsApp</span>
-              <div class="contact-value-row">
-                <span class="contact-selectable-text" id="val-whatsapp">01221576360</span>
-                <button class="btn-copy" data-copy-target="val-whatsapp">Copy</button>
-              </div>
-              <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="btn-primary contact-action-link" data-magnetic>
-                <span>Direct Chat</span>
-              </a>
-            </div>
-
-            <!-- Email -->
-            <div class="contact-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <span class="contact-label" id="contact-email-label">Email</span>
-              <div class="contact-value-row">
-                <span class="contact-selectable-text" id="val-email">om058166@gmail.com</span>
-                <button class="btn-copy" data-copy-target="val-email">Copy</button>
-              </div>
-              <a href="mailto:om058166@gmail.com" class="btn-secondary contact-action-link" data-magnetic>
-                <span>Send Email</span>
-              </a>
-            </div>
-
-            <!-- Instagram -->
-            <div class="contact-card">
-              <div class="contact-icon-bubble">
-                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              </div>
-              <span class="contact-label" id="contact-insta-label">Instagram</span>
-              <div class="contact-value-row">
-                <span class="contact-selectable-text" id="val-insta">@omar_thegreatt</span>
-                <button class="btn-copy" data-copy-target="val-insta">Copy</button>
-              </div>
-              <a href="https://instagram.com/omar_thegratt" target="_blank" rel="noopener noreferrer" class="btn-secondary contact-action-link" data-magnetic>
-                <span>View Profile</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Dedicated Commercial Projects Box (7P Studio) -->
-          <div class="studio-project-card">
-            <div class="studio-project-inner">
-              <div class="studio-project-text">
-                <div class="studio-badge">
-                  <span class="studio-dot"></span>
-                  <span id="studio-card-badge">7P Studio • Commercial Inquiries</span>
-                </div>
-                <h3 class="studio-project-title" id="studio-card-title">Looking to build a commercial project or business website?</h3>
-                <p class="studio-project-desc" id="studio-card-desc">For client platforms, company websites, and full custom development, reach out and start your project with our team at 7P Studio.</p>
-              </div>
-              <div class="studio-project-action">
-                <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="btn-primary studio-cta-btn" data-magnetic id="studio-card-btn">
-                  <span id="studio-card-btn-text">Visit 7pstudio.tech ↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- FLOATING LIQUID GLASS BOTTOM DOCK (Apple iOS / WWDC25 System) -->
-    <nav id="floating-dock" class="floating-liquid-dock" aria-label="Quick Navigation">
-      <!-- 1. Upper Tier: Live Status Capsule -->
-      <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="dock-status-pill" id="dock-status-pill" aria-label="Open to connect">
-        <span class="dock-status-dot"></span>
-        <span class="dock-status-text" id="dock-status-text">Open to connect</span>
-        <span class="dock-status-sep">•</span>
-        <span class="dock-time-val" id="dock-time-text">Cairo 3:15 PM</span>
       </a>
 
-      <!-- 2. Lower Tier: Main Island + Action Button -->
-      <div class="dock-main-row">
-        <div class="dock-island">
-          <a href="#about" class="dock-item" id="dock-item-about" data-nav="about">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <span class="dock-item-label" id="dock-lbl-story">Story</span>
-          </a>
-          <a href="#work" class="dock-item" id="dock-item-work" data-nav="work">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            </svg>
-            <span class="dock-item-label" id="dock-lbl-projects">Projects</span>
-          </a>
-          <a href="#services" class="dock-item" id="dock-item-services" data-nav="services">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span class="dock-item-label" id="dock-lbl-craft">Craft</span>
-          </a>
-          <a href="#contact" class="dock-item" id="dock-item-contact" data-nav="contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span class="dock-item-label" id="dock-lbl-contact">Connect</span>
-          </a>
-        </div>
+      <a href="#contact" class="ed-status-pill" id="header-status-pill">
+        <span class="ed-status-dot" aria-hidden="true"></span>
+        <span id="header-status-text">متاح للتعاون</span>
+      </a>
 
-        <!-- Circular Action Button (WhatsApp) -->
-        <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="dock-action-btn" id="dock-action-btn" aria-label="Chat on WhatsApp" data-tooltip="WhatsApp">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-          </svg>
-        </a>
+      <div class="ed-header-right">
+        <button type="button" id="lang-toggle-btn" class="ed-text-btn" aria-label="Switch to English">English</button>
+        <button type="button" id="theme-toggle-btn" class="ed-text-btn" aria-label="Toggle theme">
+          <span id="theme-toggle-label">LIGHT</span>
+        </button>
+        <button type="button" id="mobile-toggle-btn" class="ed-menu-btn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
       </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Editorial Navigation Drawer -->
+  <div id="mobile-drawer" class="ed-drawer" aria-hidden="true">
+    <button type="button" id="mobile-close-btn" class="ed-drawer-close" aria-label="Close menu">✕</button>
+    <nav class="ed-drawer-nav" aria-label="Full navigation">
+      <a href="#about" class="ed-drawer-link"><span class="ed-drawer-num">01</span><span class="ed-drawer-label" id="drw-about">حكايتي</span></a>
+      <a href="#services" class="ed-drawer-link"><span class="ed-drawer-num">02</span><span class="ed-drawer-label" id="drw-services">صنعتي</span></a>
+      <a href="#work" class="ed-drawer-link"><span class="ed-drawer-num">03</span><span class="ed-drawer-label" id="drw-work">المشاريع</span></a>
+      <a href="#contact" class="ed-drawer-link"><span class="ed-drawer-num">04</span><span class="ed-drawer-label" id="drw-contact">تواصل معايا</span></a>
     </nav>
+    <div class="ed-drawer-meta">
+      <button type="button" id="mobile-lang-btn" class="ed-text-btn">English</button>
+      <button type="button" id="mobile-theme-btn" class="ed-text-btn">LIGHT</button>
+    </div>
+  </div>
 
-    <!-- 8. FOOTER -->
-    <footer class="site-footer" id="footer">
-      <div class="section-container">
-        <div class="footer-inner">
-          <p class="footer-copy" id="footer-rights">
-            © 2026 Omar Mohamed • Designed & Built by Omar Mohamed
+  <main>
+    <!-- HERO (Seamless Side-Faded Portrait Like Image #2 + Calmer Fonts + Liquid Glass Controls) -->
+    <section id="hero" class="ed-hero" data-bg-trigger="hero">
+      <div class="hero-portrait-bg">
+        <img id="hero-card-img" class="hero-portrait-img" src="/assets/photos/photo-7.jpg" alt="عمر محمد" decoding="async" style="object-position: 47% 38%;" />
+        <div class="hero-portrait-vignette"></div>
+      </div>
+
+      <div class="hero-editorial-inner">
+        <div></div>
+
+        <div class="hero-name-stage">
+          <h1 class="hero-name" id="hero-title">
+            <span class="hero-name-line1" id="hero-l1">عمر</span>
+            <span class="hero-name-line2" id="hero-l2">محمد</span>
+          </h1>
+          <p class="hero-calm-lead" id="hero-calm-lead">
+            بصمم وببرمج مواقع ويب سريعة ونظيفة ومريحة في الاستخدام، بحركة ناعمة وتفاصيل واضحة.
           </p>
-          <button id="footer-back-to-top" class="footer-back-to-top" data-magnetic>
-            <span id="footer-back-to-top-text">Back to top ↑</span>
-          </button>
+
+          <div class="hero-cta-row">
+            <a href="#work" class="ed-btn-solid" id="hero-cta-work" data-magnetic>
+              <span id="hero-cta-work-text">شوف المشاريع ↗</span>
+            </a>
+            <a href="#contact" class="ed-btn-outline" id="hero-cta-contact" data-magnetic>
+              <span id="hero-cta-contact-text">تواصل معايا</span>
+            </a>
+          </div>
+
+          <div class="hero-photo-switcher" aria-label="Portrait collection controls">
+            <button type="button" id="wheel-btn-prev" class="hero-sw-btn" data-magnetic aria-label="Previous photo">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div id="hero-sw-dots" class="hero-sw-dots"></div>
+            <span class="hero-sw-counter" id="wheel-counter-text">01 / 10</span>
+            <button type="button" id="wheel-btn-next" class="hero-sw-btn" data-magnetic aria-label="Next photo">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-footer-strip">
+          <div class="hero-meta-col">
+            <span class="hero-meta-title" id="hero-meta-work">أعمال مختارة</span>
+            <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="hero-meta-link" id="hero-meta-studio-link">
+              شوف كل المشاريع كاملة على 7P Studio ↗
+            </a>
+          </div>
+          <div class="hero-meta-col">
+            <span class="hero-meta-title" id="hero-meta-role1">مطور مواقع ويب</span>
+            <span class="hero-meta-dim" id="hero-meta-role2">Web Developer</span>
+          </div>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <!-- 01 / MY STORY -->
+    <section id="about" class="ed-section" data-bg-trigger="about">
+      <div class="ed-container">
+        <div class="ed-kicker">
+          <span class="ed-kicker-num">01</span>
+          <span id="about-kicker">حكايتي</span>
+        </div>
+
+        <div class="story-lead-grid">
+          <p class="story-statement" id="about-statement">
+            أنا عمر محمد — مصمم ومطور واجهات ويب في مصر، ببني تجارب رقمية سريعة ونظيفة ومريحة في الاستخدام بحيث تحسها سهلة وسلسة على أي شاشة.
+          </p>
+
+          <div class="story-columns">
+            <div class="story-block">
+              <span class="story-block-label" id="story-l1">بعمل إيه</span>
+              <p id="story-p1">
+                بربط بين تصميم واجهات المستخدم على Figma وبين كود Front-End نظيف وسريع — تسلسل بصري واضح، تصميم متجاوب، حركة ناعمة 60fps، ولمسات 3D خفيفة.
+              </p>
+            </div>
+            <div class="story-block">
+              <span class="story-block-label" id="story-l2">بشتغل على إيه</span>
+              <p id="story-p2">
+                بجانب تجاربي الشخصية، بشتغل على مواقع تجارية حقيقية ومتاجر إلكترونية وتجارب 3D تفاعلية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.
+              </p>
+            </div>
+            <div class="story-block">
+              <span class="story-block-label" id="story-l3">تتوقع إيه من شغلي</span>
+              <p id="story-p3">
+                واجهات مدروسة بدون زحمة، أداء وسرعة عالية، حركة وتجربة تمرير سلسة، وتنفيذ متجاوب فيه اهتمام حقيقي بالتفاصيل.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-stack-line" aria-label="Verified core tools">
+          <span>FIGMA</span><span>HTML5 & CSS3</span><span>JAVASCRIPT (ES6+)</span><span>REACT</span><span>GSAP & SCROLLTRIGGER</span><span>LENIS</span><span>THREE.JS</span><span>TAILWIND</span><span>GIT & GITHUB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / THREE THINGS -->
+    <section id="services" class="ed-section" data-bg-trigger="services">
+      <div class="ed-container">
+        <div class="ed-kicker">
+          <span class="ed-kicker-num">02</span>
+          <span id="services-kicker">صنعتي</span>
+        </div>
+        <h2 class="ed-display-heading" id="services-title">ثلاث حاجات بحط <em>فيهم كل تركيزي.</em></h2>
+
+        <div class="pillars-list">
+          <article class="pillar-row">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <div class="pillar-content">
+              <h3 class="pillar-title" id="service-1-title">ديزاين الواجهات (UI/UX)</h3>
+              <p class="pillar-desc" id="service-1-desc">تصميم واجهات مستخدم مريحة وأنيقة على فيجما — تركز على وضوح الفكرة، تناسق الخطوط، وسهولة الاستخدام من غير تعقيد.</p>
+              <div class="pillar-tags" id="service-1-tags">
+                <span>فيجما من الصفر</span><span>مريح للعين</span><span>سهل وبسيط</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-row is-offset">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <div class="pillar-content">
+              <h3 class="pillar-title" id="service-2-title">برمجة وحركة سلسة (Code & Motion)</h3>
+              <p class="pillar-desc" id="service-2-desc">برمجة واجهات سريعة جداً وخفيفة، مدعومة بحركة ناعمة 60fps ولمسات 3D خفيفة تدي الموقع روح وشياكة.</p>
+              <div class="pillar-tags" id="service-2-tags">
+                <span>حركة 60fps</span><span>Three.js 3D</span><span>كود نظيف</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-row is-wide">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <div class="pillar-content">
+              <h3 class="pillar-title" id="service-3-title">تجارب ويب تفاعلية</h3>
+              <p class="pillar-desc" id="service-3-desc">بناء مواقع وتجارب ويب مبتكرة تجمع بين اللمسة الفنية العصرية والأداء العالي المظبوط على كل الشاشات.</p>
+              <div class="pillar-tags" id="service-3-tags">
+                <span>أفكار مبتكرة</span><span>مظبوط للموبايل</span><span>لمسات عصرية</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SELECTED WORK (Sticky Stacked Card Deck + GSAP Depth) -->
+    <section id="work" class="ed-section ed-work-section" data-bg-trigger="work">
+      <div class="ed-container">
+        <div class="proj-section-head">
+          <div class="ed-kicker">
+            <span class="ed-kicker-num">03</span>
+            <span id="work-kicker">أعمال مختارة</span>
+          </div>
+          <h2 class="ed-display-heading" id="work-title">
+            مشاريع خرجت من <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link"><em>7P Studio</em></a>.
+          </h2>
+        </div>
+
+        <div id="projects-editorial-root" class="projects-deck"></div>
+
+        <div class="proj-studio-footer">
+          <span class="ed-kicker" style="margin:0;" id="work-studio-note">
+            باقي المشاريع وشغل الاستوديو الكامل موجود على <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link" style="margin-inline-start:6px;">7P Studio ↗</a>
+          </span>
+          <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="ed-btn-outline" data-magnetic>
+            <span id="work-studio-btn">زيارة 7pstudio.tech ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CONNECT -->
+    <section id="contact" class="ed-section" data-bg-trigger="contact">
+      <div class="ed-container">
+        <div class="ed-kicker">
+          <span class="ed-kicker-num">04</span>
+          <span id="contact-kicker">خلّينا على تواصل</span>
+        </div>
+
+        <h2 class="contact-hero-title" id="contact-title">خلّينا <em>نتكلم.</em></h2>
+        <p class="pillar-desc" id="contact-subtitle" style="max-width:560px;">مبسوط دايماً بمعرفة ناس جديدة ومشاركة أفكار الويب والتصميم. اختار الوسيلة الأنسب ليك:</p>
+
+        <div class="contact-split-grid">
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-row-label" id="contact-wa-label">واتساب</span>
+              <div class="contact-val-wrap">
+                <span class="contact-val" id="val-whatsapp">01221576360</span>
+                <button type="button" class="btn-copy" data-copy-target="val-whatsapp">نسخ</button>
+              </div>
+              <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic id="contact-wa-btn">دردشة سريعة ↗</a>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-row-label" id="contact-email-label">الإيميل</span>
+              <div class="contact-val-wrap">
+                <span class="contact-val" id="val-email">om058166@gmail.com</span>
+                <button type="button" class="btn-copy" data-copy-target="val-email">نسخ</button>
+              </div>
+              <a href="mailto:om058166@gmail.com" class="ed-btn-outline" data-magnetic id="contact-mail-btn">إرسال إيميل ↗</a>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-row-label" id="contact-insta-label">إنستجرام</span>
+              <div class="contact-val-wrap">
+                <span class="contact-val" id="val-insta">@omar_thegreatt</span>
+                <button type="button" class="btn-copy" data-copy-target="val-insta">نسخ</button>
+              </div>
+              <a href="https://instagram.com/omar_thegratt" target="_blank" rel="noopener noreferrer" class="ed-btn-outline" data-magnetic id="contact-insta-btn">حساب إنستجرام ↗</a>
+            </div>
+          </div>
+
+          <!-- Zero-Backend Direct WhatsApp Composer -->
+          <form id="wa-composer-form" class="wa-composer-card" novalidate>
+            <div class="wa-composer-head">
+              <span class="ed-kicker" style="margin:0;" id="wa-form-kicker">رسالة فورية للواتساب</span>
+              <p class="wa-composer-note" id="wa-form-note">تُفتح الرسالة مباشرة في واتساب — لا يتم تخزين أي بيانات هنا.</p>
+            </div>
+            <div class="wa-field">
+              <label for="wa-input-name" id="wa-lbl-name">الاسم</label>
+              <input id="wa-input-name" type="text" placeholder="اسمك الكريم" autocomplete="name" />
+            </div>
+            <div class="wa-field">
+              <label for="wa-input-type" id="wa-lbl-type">نوع المشروع</label>
+              <input id="wa-input-type" type="text" placeholder="متجر إلكتروني، موقع شركة، تطبيق..." />
+            </div>
+            <div class="wa-field">
+              <label for="wa-input-msg" id="wa-lbl-msg">تفاصيل الفكرة</label>
+              <textarea id="wa-input-msg" rows="2" placeholder="احكيلي باختصار عن فكرتك..."></textarea>
+            </div>
+            <button type="submit" class="ed-btn-solid wa-submit-btn" data-magnetic id="wa-submit-btn">
+              <span id="wa-submit-text">ابعت الرسالة ع الواتساب ↗</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="studio-callout">
+          <div>
+            <span class="ed-kicker" style="margin:0;"><a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P STUDIO</a> — طلب المشاريع</span>
+            <h3 id="studio-card-title">عندك فكرة مشروع تجاري أو موقع لشركتك؟</h3>
+            <p id="studio-card-desc" style="color:var(--ink-muted); max-width:580px; margin-top:8px;">
+              لتنفيذ المواقع والمتاجر الكبيرة، تقدر تطلب وتتابع مشروعك مباشرة مع فريقنا في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.
+            </p>
+          </div>
+          <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic id="studio-card-btn">
+            <span id="studio-card-btn-text">طلب مشروعك عبر 7pstudio.tech ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick Navigation Dock -->
+  <nav id="floating-dock" class="floating-liquid-dock" aria-label="Quick Navigation">
+    <div class="dock-main-row">
+      <div class="dock-island">
+        <a href="#about" class="dock-item" data-nav="about"><span id="dock-lbl-story">حكايتي</span></a>
+        <a href="#services" class="dock-item" data-nav="services"><span id="dock-lbl-craft">صنعتي</span></a>
+        <a href="#work" class="dock-item" data-nav="work"><span id="dock-lbl-projects">أعمالي</span></a>
+        <a href="#contact" class="dock-item" data-nav="contact"><span id="dock-lbl-contact">تواصل</span></a>
+      </div>
+      <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="dock-action-btn" id="dock-action-btn" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <footer class="ed-footer">
+    <div class="ed-container ed-footer-inner">
+      <span class="ed-footer-copy" id="footer-rights">© 2026 عمر محمد • تصميم وتطوير عمر محمد</span>
+      <button type="button" id="footer-back-to-top" class="ed-text-btn">
+        <span id="footer-back-to-top-text">العودة للأعلى ↑</span>
+      </button>
+    </div>
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <span class="footer-wordmark-text" id="footer-wordmark-text">عمر محمد</span>
+    </div>
+  </footer>
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -31,11 +31,11 @@ export const translations = {
     },
     intro: {
       headlineLine1Prefix: 'خلّي',
-      headlineLine1Suffix: 'عمر يبني',
-      headlineLine2Suffix: 'بتاعك',
-      rotatingWords: ['موقع', 'متجر', 'براند', 'مشروعك'],
+      headlineLine1Suffix: 'عمر يصمّم',
+      headlineLine2Suffix: 'بطريقتك',
+      rotatingWords: ['موقعك', 'متجرك', 'براندك', 'مشروعك'],
       meetOmarLine1: 'مين',
-      meetOmarLine2: 'عمر.'
+      meetOmarLine2: 'عمر'
     },
     hero: {
       badge: 'مصمم ومطور ويب مستقل',
@@ -104,7 +104,7 @@ export const translations = {
           tag: 'Meta • 9 كورسات احترافية',
           title: 'Meta Front-End Developer',
           issuer: 'شركة Meta العالمية عبر Coursera',
-          date: 'يناير 2025',
+          date: 'يناير 2026',
           desc: 'شهادة مهنية متكاملة من شركة Meta تتضمن 9 كورسات عملية مكثفة: إتقان React وAdvanced React، جافاسكريبت المتقدمة، مبادئ تصميم واجهات وتجربة المستخدم UI/UX، وأنظمة التحكم في الإصدارات Git لبناء مواقع وتطبيقات ويب حية وعالية السرعة.',
           skills: ['React', 'Advanced React', 'JavaScript (ES6+)', 'UI/UX Design', 'Git & GitHub', 'HTML5 & CSS3'],
           badge: 'شهادة مهنية معتمدة',
@@ -136,14 +136,6 @@ export const translations = {
           tag: 'E-Commerce',
           desc: 'متجر إكسسوارات وباندانات هاندميد، مع فلاتر سريعة وسلة لطلب الأوردر على الواتساب علطول.',
           link: 'https://aya-accessories.vercel.app/',
-          btnText: 'شوفه ↗'
-        },
-        {
-          id: 'festival',
-          title: 'حلواني فيستيفال فايف ستار',
-          tag: 'Pastry & Sweets',
-          desc: 'موقع لحلواني تورت وحلويات، بيعرض المنيو والأسعار وفروع المحل والطلب أونلاين.',
-          link: 'https://festival-fivestar.vercel.app/',
           btnText: 'شوفه ↗'
         },
         {
@@ -220,11 +212,11 @@ export const translations = {
     },
     intro: {
       headlineLine1Prefix: 'Let',
-      headlineLine1Suffix: 'Omar build',
+      headlineLine1Suffix: 'Omar craft your',
       headlineLine2Suffix: '',
-      rotatingWords: ['website', 'store', 'brand', 'idea'],
+      rotatingWords: ['website', 'store', 'brand', 'vision'],
       meetOmarLine1: 'Meet',
-      meetOmarLine2: 'Omar.'
+      meetOmarLine2: 'Omar'
     },
     hero: {
       badge: 'Freelance Web Designer & Developer',
@@ -325,14 +317,6 @@ export const translations = {
           tag: 'E-Commerce',
           desc: 'Handmade accessories & bandanas store with fast filters and seamless WhatsApp cart ordering.',
           link: 'https://aya-accessories.vercel.app/',
-          btnText: 'View ↗'
-        },
-        {
-          id: 'festival',
-          title: 'Festival Five Star Pastry',
-          tag: 'Pastry & Sweets',
-          desc: 'Bakery & cake catalog website featuring menu items, pricing, branch locations, and online orders.',
-          link: 'https://festival-fivestar.vercel.app/',
           btnText: 'View ↗'
         },
         {
