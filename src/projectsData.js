@@ -26,11 +26,15 @@ export const projects = [
     },
     glowColor: 'rgba(16, 185, 129, 0.22)',
     highlights: {
-      en: ['Full Holy Quran', 'Prayer Times & Qibla', 'Daily Adhkar & Duas'],
-      ar: ['قرآن كريم كامل', 'مواقيت الصلاة والقبلة', 'أذكار وأدعية يومية']
+      en: ['Full Holy Quran', 'Prayer Times & Qibla', 'Daily Adhkar & Duas', 'APK • 67.82MB'],
+      ar: ['قرآن كريم كامل', 'مواقيت الصلاة والقبلة', 'أذكار وأدعية يومية', 'حجم الملف: 67.82MB']
     },
-    link: null,
-    ctaLabel: null
+    fileSize: '67.82MB',
+    link: 'https://www.mediafire.com/file/zc5fuk35e6u3c5g/wazakkir.apk/file',
+    ctaLabel: {
+      en: 'Download APK (67.82MB)',
+      ar: 'تحميل التطبيق APK (67.82MB)'
+    }
   },
   {
     id: 'sevenp-studio',
@@ -65,8 +69,42 @@ export const projects = [
     }
   },
   {
-    id: 'aya-accessories',
+    id: 'vanta-cars',
     number: '03',
+    badge: 'Concept / Demo',
+    category: {
+      en: 'Automotive 3D Showcase Demo',
+      ar: 'مشروع تجريبي • معرض سيارات تفاعلي'
+    },
+    title: {
+      en: 'VANTA Cars',
+      ar: 'فانتا للسيارات (VANTA)'
+    },
+    description: {
+      en: 'Demo automotive digital experience showcasing a luxury car collection with an interactive 3D configurator and visual styling concepts.',
+      ar: 'مشروع ديمو لمعرض سيارات فاخرة يقدّم تجربة رقمية وتخصيص ثلاثي الأبعاد للسيارات كتصور تجريبي.'
+    },
+    image: null,
+    placeholderTitle: 'VANTA',
+    placeholderSub: {
+      en: 'Luxury Automotive • Interactive 3D Demo',
+      ar: 'معرض سيارات • تجربة ثلاثية الأبعاد'
+    },
+    placeholderHost: 'vanta-carsdemo.vercel.app',
+    glowColor: 'rgba(148, 163, 184, 0.24)',
+    highlights: {
+      en: ['3D Configurator', 'Luxury Showcase', 'Concept Demo'],
+      ar: ['مخصّص 3D تفاعلي', 'عرض سيارات فاخرة', 'مشروع ديمو']
+    },
+    link: 'https://vanta-carsdemo.vercel.app/',
+    ctaLabel: {
+      en: 'View Demo',
+      ar: 'معاينة الديمو'
+    }
+  },
+  {
+    id: 'aya-accessories',
+    number: '04',
     category: {
       en: 'Online Store',
       ar: 'متجر إلكتروني'
@@ -98,7 +136,7 @@ export const projects = [
   },
   {
     id: 'rawnaq-perfumes',
-    number: '04',
+    number: '05',
     badge: 'Concept / Demo',
     category: {
       en: 'Interactive 3D Storefront Prototype',

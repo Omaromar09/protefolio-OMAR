@@ -194,19 +194,31 @@ class EditorialPortfolioApp {
       const mediaBadge = project.badge ? `<span class="proj-media-badge" dir="ltr">${project.badge}</span>` : '';
       const isReversed = idx % 2 === 1;
 
+      const mediaInner = project.image
+        ? `${mediaBadge}<img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />`
+        : `${mediaBadge}
+           <div class="proj-media-placeholder">
+             <span class="proj-ph-title" dir="ltr">${project.placeholderTitle || title}</span>
+             <span class="proj-ph-sub">${project.placeholderSub?.[lang] || project.placeholderSub?.en || ''}</span>
+             ${project.placeholderHost ? `<span class="proj-ph-host" dir="ltr">${project.placeholderHost} ↗</span>` : ''}
+           </div>`;
+
       const mediaBlock = hasLink
         ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-media" aria-label="${title}">
-             ${mediaBadge}
-             <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
+             ${mediaInner}
            </a>`
         : `<div class="proj-media">
-             ${mediaBadge}
-             <img src="${project.image}" data-fallback="${project.imageFallback || ''}" alt="${title}" loading="lazy" decoding="async" />
+             ${mediaInner}
            </div>`;
+
+      const sizeBadge = project.fileSize
+        ? `<span class="proj-file-size" dir="ltr">${project.fileSize}</span>`
+        : '';
 
       const actionsBlock = hasLink && cta
         ? `<div class="proj-actions">
              <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="ed-btn-solid" data-magnetic>${cta} ↗</a>
+             ${sizeBadge}
            </div>`
         : '';
 
@@ -296,14 +308,14 @@ class EditorialPortfolioApp {
       if (header) header.classList.toggle('is-scrolled', y > 40);
 
       const inHero = y < window.innerHeight * 0.65;
-      const nearFooter = footerEl
-        ? footerEl.getBoundingClientRect().top <= window.innerHeight + 30
-        : (y + window.innerHeight >= document.documentElement.scrollHeight - 180);
-      const deepInContact = contactEl
-        ? contactEl.getBoundingClientRect().top <= 120
+      const contactVisible = contactEl
+        ? contactEl.getBoundingClientRect().top < window.innerHeight
         : false;
+      const nearFooter = footerEl
+        ? footerEl.getBoundingClientRect().top < window.innerHeight
+        : (y + window.innerHeight >= document.documentElement.scrollHeight - 180);
       if (dock) {
-        dock.classList.toggle('is-hidden', inHero || nearFooter || deepInContact || scrollingDownHidden);
+        dock.classList.toggle('is-hidden', inHero || contactVisible || nearFooter || scrollingDownHidden);
       }
 
       const probe = window.innerHeight * 0.45;
