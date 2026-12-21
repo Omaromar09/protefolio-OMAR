@@ -80,7 +80,9 @@ class EditorialPortfolioApp {
 
   initLenis() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // Use native momentum scrolling on touch/mobile devices to eliminate lag & jitter
+    if (prefersReduced || !isDesktopPointer) return;
 
     this.lenis = new Lenis({
       duration: 1.08,
@@ -287,7 +289,7 @@ class EditorialPortfolioApp {
       `).join('');
 
       return `
-        <article class="cert-folio ${isFlipped ? 'is-flipped' : ''}" data-cert-id="${cert.id}" style="--cert-accent: ${cert.accent}; --cert-rgb: ${cert.accentRgb};">
+        <article class="cert-folio ${isFlipped ? 'is-flipped' : ''}" data-cert-id="${cert.id}" style="--cert-i: ${idx}; --cert-accent: ${cert.accent}; --cert-rgb: ${cert.accentRgb};">
           <div class="cert-plate-col">
             <button type="button" class="cert-plate-frame" data-cert-open="${cert.id}" aria-label="${title} — ${zoomText}">
               <span class="cert-corner tl" aria-hidden="true"></span>
@@ -533,24 +535,16 @@ class EditorialPortfolioApp {
       const words = Array.from(storyEl.querySelectorAll('.story-word'));
 
       this.mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Animate non-#work sections without breaking sticky positioning inside #work
-        gsap.utils.toArray('.ed-section:not(#work)').forEach((section) => {
+        // Lightweight GPU-composited container reveal for non-sticky sections
+        gsap.utils.toArray('.ed-section:not(#work):not(#certificates)').forEach((section) => {
           const container = section.querySelector('.ed-container');
           if (!container) return;
 
-          gsap.fromTo(section,
-            { clipPath: 'inset(5% 0% 0% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out',
-              scrollTrigger: { trigger: section, start: 'top 98%', end: 'top 25%', scrub: 0.55 }
-            }
-          );
-
           gsap.fromTo(container,
-            { y: 52, opacity: 0.2 },
+            { y: 36, opacity: 0.25 },
             {
               y: 0, opacity: 1, ease: 'power2.out',
-              scrollTrigger: { trigger: section, start: 'top 94%', end: 'top 28%', scrub: 0.55 }
+              scrollTrigger: { trigger: section, start: 'top 92%', end: 'top 36%', scrub: 0.35 }
             }
           );
         });
@@ -597,20 +591,11 @@ class EditorialPortfolioApp {
           });
         });
 
-        gsap.utils.toArray('.cert-folio').forEach((folio, i) => {
-          gsap.from(folio, {
-            y: 44, opacity: 0, duration: 0.85, delay: i * 0.06, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: folio,
-              start: 'top 86%',
-              once: true
-            }
-          });
-        });
-      });
+        // Sticky Stacked Deck Scroll-Depth for Projects (Desktop & Mobile!)
+        const isMobile = window.matchMedia('(max-width: 900px)').matches;
+        const deckScale = isMobile ? 0.955 : 0.935;
+        const deckOpacity = isMobile ? 0.88 : 0.82;
 
-      // Sticky Stacked Project Deck GSAP Scale-Down Depth (Desktop only)
-      this.mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
         const deckItems = gsap.utils.toArray('.proj-deck-item');
         deckItems.forEach((item, idx) => {
           if (idx >= deckItems.length - 1) return;
@@ -621,15 +606,51 @@ class EditorialPortfolioApp {
           gsap.fromTo(card,
             { scale: 1, opacity: 1 },
             {
-              scale: 0.935,
-              opacity: 0.82,
+              scale: deckScale,
+              opacity: deckOpacity,
               ease: 'none',
               scrollTrigger: {
                 trigger: nextItem,
                 start: 'top 90%',
-                end: 'top 22%',
-                scrub: 0.35
+                end: 'top 24%',
+                scrub: 0.25
               }
+            }
+          );
+        });
+
+        // Sticky Stacked Deck Scroll-Depth for Accredited Certificates (Desktop & Mobile!)
+        const certFolios = gsap.utils.toArray('.cert-folio');
+        certFolios.forEach((folio, idx) => {
+          if (idx >= certFolios.length - 1) return;
+          const nextFolio = certFolios[idx + 1];
+          if (!nextFolio) return;
+
+          gsap.fromTo(folio,
+            { scale: 1, opacity: 1 },
+            {
+              scale: isMobile ? 0.96 : 0.945,
+              opacity: isMobile ? 0.88 : 0.84,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextFolio,
+                start: 'top 90%',
+                end: 'top 26%',
+                scrub: 0.25
+              }
+            }
+          );
+        });
+      });
+
+      // Heavy clipPath scrub only on desktop
+      this.mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray('.ed-section:not(#work):not(#certificates)').forEach((section) => {
+          gsap.fromTo(section,
+            { clipPath: 'inset(5% 0% 0% 0%)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out',
+              scrollTrigger: { trigger: section, start: 'top 98%', end: 'top 25%', scrub: 0.55 }
             }
           );
         });
