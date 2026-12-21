@@ -1812,9 +1812,549 @@ html[lang="ar"] .ic-name {
   border-color: #EAAA00;
 }
 
+/* ==========================================================================
+   04 / ACCREDITED CERTIFICATES — INTERACTIVE EXHIBITION FOLIOS
+   Museum matting, corner registration marks, 3D tilt + specular foil sheen,
+   expandable syllabus drawer & full-screen lightbox inspector.
+   ========================================================================== */
+.ed-certs-section {
+  position: relative;
+}
+
+.certs-section-head {
+  max-width: 760px;
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
+.certs-lead {
+  margin-top: 18px;
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  line-height: 1.7;
+  color: var(--ink-muted);
+  max-width: 600px;
+}
+
+.certs-folio-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 112px);
+}
+
+.cert-folio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+  padding: clamp(24px, 3.6vw, 44px);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 58%, rgba(var(--cert-rgb), 0.06) 100%);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 28px 64px -26px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+html[data-theme="light"] .cert-folio {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.48) 60%, rgba(var(--cert-rgb), 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 52px -24px rgba(20, 20, 22, 0.14);
+}
+
+.cert-folio::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 22% 30%, rgba(var(--cert-rgb), 0.12) 0%, transparent 48%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cert-folio:hover {
+  border-color: rgba(var(--cert-rgb), 0.45);
+}
+
+.cert-folio.is-flipped .cert-plate-col {
+  order: 2;
+}
+
+.cert-folio.is-flipped .cert-info-col {
+  order: 1;
+}
+
+.cert-plate-col,
+.cert-info-col {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive Framed Certificate Plate */
+.cert-plate-frame {
+  --rx: 0deg;
+  --ry: 0deg;
+  --fx: 50%;
+  --fy: 50%;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 20px;
+  border: 1px solid rgba(var(--cert-rgb), 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out, border-color 0.3s ease, box-shadow 0.35s ease;
+  box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  text-align: inherit;
+}
+
+html[data-theme="light"] .cert-plate-frame {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 242, 236, 0.78) 100%);
+  box-shadow: 0 22px 46px -20px rgba(20, 20, 22, 0.18);
+}
+
+.cert-plate-frame:hover {
+  border-color: rgba(var(--cert-rgb), 0.65);
+  box-shadow: 0 32px 68px -20px rgba(0, 0, 0, 0.78), 0 0 38px rgba(var(--cert-rgb), 0.16);
+}
+
+/* Museum Corner Registration Marks */
+.cert-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cert-accent);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 3;
+}
+.cert-corner.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 4px; }
+.cert-corner.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+.cert-corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+.cert-corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
+
+.cert-plate-mat {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  aspect-ratio: 2000 / 1545;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+.cert-plate-mat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.cert-plate-frame:hover .cert-plate-mat img {
+  transform: scale(1.028);
+}
+
+.cert-foil-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--fx) var(--fy),
+    rgba(255, 255, 255, 0.24),
+    rgba(var(--cert-rgb), 0.12) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+.cert-plate-frame:hover .cert-foil-sheen {
+  opacity: 1;
+}
+
+.cert-zoom-pill {
+  position: absolute;
+  bottom: 22px;
+  inset-inline-end: 22px;
+  z-index: 4;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FAF8F4;
+  background: rgba(12, 12, 16, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0.92;
+  transition: transform 0.28s var(--ease-editorial), opacity 0.28s ease, background 0.28s ease;
+}
+
+.cert-plate-frame:hover .cert-zoom-pill {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: rgba(12, 12, 16, 0.92);
+  border-color: var(--cert-accent);
+}
+
+/* Info Column */
+.cert-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cert-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  unicode-bidi: isolate;
+}
+
+.cert-sep {
+  color: var(--ink-dim);
+}
+
+.cert-issuer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: 0.03em;
+}
+
+.cert-course-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  background: rgba(var(--cert-rgb), 0.16);
+  border: 1px solid rgba(var(--cert-rgb), 0.42);
+}
+
+.cert-title {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+  margin-bottom: 14px;
+}
+
+html[lang="ar"] .cert-title {
+  font-family: var(--font-display-ar);
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+.cert-details-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cert-detail-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: var(--lg-bg);
+  border: 1px solid var(--lg-border);
+}
+
+.cert-detail-date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+html[lang="ar"] .cert-detail-date {
+  font-family: var(--font-body-ar);
+}
+
+.cert-caption {
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.75;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.cert-signatory {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid rgba(var(--cert-rgb), 0.55);
+  margin-bottom: 20px;
+}
+
+/* Expandable Curriculum Drawer */
+.cert-curriculum-wrap {
+  margin-top: 8px;
+}
+
+.cert-curriculum-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow);
+  color: var(--ink-strong);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-editorial), border-color 0.25s ease, background 0.25s ease;
+}
+
+.cert-curriculum-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--cert-accent);
+  background: var(--lg-bg-hover);
+}
+
+.cert-chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.cert-curriculum-toggle.is-open .cert-chevron {
+  transform: rotate(180deg);
+}
+
+.cert-curriculum-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 0.38s var(--ease-editorial), opacity 0.32s ease, margin-top 0.32s ease;
+}
+
+.cert-curriculum-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+.cert-course-list {
+  overflow: hidden;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.cert-course-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+html[data-theme="light"] .cert-course-item {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.cert-course-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cert-accent);
+  flex-shrink: 0;
+}
+
+.cert-course-name {
+  font-family: var(--font-body-en);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Full-Screen Certificate Lightbox Inspector */
+.cert-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1450;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 48px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow-y: auto;
+}
+
+.cert-lightbox.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cert-lb-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.94);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+}
+
+.cert-lb-close {
+  position: fixed;
+  top: 22px;
+  inset-inline-end: clamp(20px, 4vw, 44px);
+  z-index: 1460;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #FAF8F4;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.cert-lb-close:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.10) 100%);
+}
+
+.cert-lb-stage {
+  position: relative;
+  z-index: 1455;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-block: auto;
+}
+
+.cert-lb-frame {
+  width: 100%;
+  max-width: 820px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.85);
+}
+
+.cert-lb-frame img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  display: block;
+}
+
+.cert-lb-meta {
+  text-align: center;
+  max-width: 680px;
+  color: #FAF8F4;
+}
+
+.cert-lb-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #EAAA00;
+  margin-bottom: 6px;
+}
+
+html[lang="ar"] .cert-lb-kicker {
+  font-family: var(--font-body-ar);
+}
+
+.cert-lb-title {
+  font-family: var(--font-display-en);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  color: #FAF8F4;
+  margin-bottom: 6px;
+}
+
+html[lang="ar"] .cert-lb-title {
+  font-family: var(--font-display-ar);
+}
+
+.cert-lb-caption {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(242, 239, 233, 0.78);
+}
+
+@media (max-width: 900px) {
+  .cert-folio {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .cert-folio.is-flipped .cert-plate-col {
+    order: 0;
+  }
+  .cert-folio.is-flipped .cert-info-col {
+    order: 1;
+  }
+  .cert-plate-frame {
+    transform: none !important;
+  }
+}
+
 @media (max-width: 560px) {
   .ic-links-grid {
     grid-template-columns: 1fr;
+  }
+  .cert-course-list {
+    grid-template-columns: 1fr;
+  }
+  .cert-zoom-pill {
+    bottom: 16px;
+    inset-inline-end: 16px;
+    font-size: 0.72rem;
+    padding: 5px 11px;
   }
 }
 

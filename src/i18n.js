@@ -16,6 +16,7 @@ export const translations = {
       story: 'حكايتي',
       craft: 'صنعتي',
       projects: 'مشاريعي',
+      certificates: 'الشهادات',
       contact: 'تواصل'
     },
     intro: {
@@ -81,6 +82,7 @@ export const translations = {
       story: 'Story',
       craft: 'Craft',
       projects: 'Projects',
+      certificates: 'Certs',
       contact: 'Contact'
     },
     intro: {

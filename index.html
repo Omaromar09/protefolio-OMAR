@@ -55,6 +55,9 @@
     <div class="cinema-bg-slide" data-bg-section="work">
       <img src="/assets/photos/photo-5.jpg" alt="" loading="lazy" decoding="async" />
     </div>
+    <div class="cinema-bg-slide" data-bg-section="certificates">
+      <img src="/assets/photos/photo-6.jpg" alt="" loading="lazy" decoding="async" />
+    </div>
     <div class="cinema-bg-slide" data-bg-section="contact">
       <img src="/assets/photos/photo-4.jpg" alt="" loading="lazy" decoding="async" />
     </div>
@@ -172,7 +175,8 @@
       <a href="#about" class="ed-drawer-link"><span class="ed-drawer-num">01</span><span class="ed-drawer-label" id="drw-about">حكايتي</span></a>
       <a href="#services" class="ed-drawer-link"><span class="ed-drawer-num">02</span><span class="ed-drawer-label" id="drw-services">صنعتي</span></a>
       <a href="#work" class="ed-drawer-link"><span class="ed-drawer-num">03</span><span class="ed-drawer-label" id="drw-work">المشاريع</span></a>
-      <a href="#contact" class="ed-drawer-link"><span class="ed-drawer-num">04</span><span class="ed-drawer-label" id="drw-contact">تواصل معايا</span></a>
+      <a href="#certificates" class="ed-drawer-link"><span class="ed-drawer-num">04</span><span class="ed-drawer-label" id="drw-certs">شهادات معتمدة</span></a>
+      <a href="#contact" class="ed-drawer-link"><span class="ed-drawer-num">05</span><span class="ed-drawer-label" id="drw-contact">تواصل معايا</span></a>
     </nav>
     <div class="ed-drawer-meta">
       <button type="button" id="mobile-lang-btn" class="ed-text-btn">English</button>
@@ -332,11 +336,31 @@
       </div>
     </section>
 
-    <!-- 04 / CONNECT -->
+    <!-- 04 / ACCREDITED CERTIFICATES (Interactive Exhibition Folios) -->
+    <section id="certificates" class="ed-section ed-certs-section" data-bg-trigger="certificates">
+      <div class="ed-container">
+        <div class="certs-section-head">
+          <div class="ed-kicker">
+            <span class="ed-kicker-num">04</span>
+            <span id="certs-kicker">الاعتمادات</span>
+          </div>
+          <h2 class="ed-display-heading" id="certs-title">
+            شهادات <em>معتمدة.</em>
+          </h2>
+          <p class="certs-lead" id="certs-lead">
+            برامج مهنية وتخصصات موثّقة من Meta وGoogle عبر Coursera — اضغط على أي شهادة لتكبيرها واستعراض كامل المواد التي درستها.
+          </p>
+        </div>
+
+        <div id="certs-folio-root" class="certs-folio-list"></div>
+      </div>
+    </section>
+
+    <!-- 05 / CONNECT -->
     <section id="contact" class="ed-section" data-bg-trigger="contact">
       <div class="ed-container">
         <div class="ed-kicker">
-          <span class="ed-kicker-num">04</span>
+          <span class="ed-kicker-num">05</span>
           <span id="contact-kicker">خلّينا على تواصل</span>
         </div>
 
@@ -416,6 +440,7 @@
         <a href="#about" class="dock-item" data-nav="about"><span id="dock-lbl-story">حكايتي</span></a>
         <a href="#services" class="dock-item" data-nav="services"><span id="dock-lbl-craft">صنعتي</span></a>
         <a href="#work" class="dock-item" data-nav="work"><span id="dock-lbl-projects">أعمالي</span></a>
+        <a href="#certificates" class="dock-item" data-nav="certificates"><span id="dock-lbl-certs">الشهادات</span></a>
         <a href="#contact" class="dock-item" data-nav="contact"><span id="dock-lbl-contact">تواصل</span></a>
       </div>
       <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="dock-action-btn" id="dock-action-btn" aria-label="Chat on WhatsApp">
@@ -494,6 +519,22 @@
       <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="ic-studio-link" id="ic-studio-link">
         استوديو العمل: <span dir="ltr">7P Studio ↗</span>
       </a>
+    </div>
+  </div>
+
+  <!-- Full-Screen Certificate Lightbox Inspector -->
+  <div id="cert-lightbox" class="cert-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-lb-title">
+    <div class="cert-lb-backdrop" id="cert-lb-backdrop"></div>
+    <button type="button" id="cert-lb-close" class="cert-lb-close" aria-label="إغلاق">✕</button>
+    <div class="cert-lb-stage">
+      <div class="cert-lb-frame">
+        <img id="cert-lb-img" src="" alt="" />
+      </div>
+      <div class="cert-lb-meta">
+        <span class="cert-lb-kicker" id="cert-lb-kicker"></span>
+        <h3 class="cert-lb-title" id="cert-lb-title"></h3>
+        <p class="cert-lb-caption" id="cert-lb-caption"></p>
+      </div>
     </div>
   </div>
 

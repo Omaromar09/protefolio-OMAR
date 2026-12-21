@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { translations } from './i18n.js';
 import { photos, LANDING_PHOTO_INDEX } from './photosData.js';
 import { projects } from './projectsData.js';
+import { certificates } from './certificatesData.js';
 import { IntroController } from './intro.js';
 import { initMagneticButtons } from './magnetic.js';
 
@@ -59,6 +60,7 @@ class EditorialPortfolioApp {
     this.initCopyButtons();
     this.initWhatsAppComposer();
     this.initIdentityCinema();
+    this.initCertLightbox();
     this.initScrollSystems();
     this.bindEvents();
 
@@ -258,8 +260,193 @@ class EditorialPortfolioApp {
     }
   }
 
+  renderCertificates() {
+    const root = document.getElementById('certs-folio-root');
+    if (!root) return;
+    const lang = this.currentLang;
+    const isEn = lang === 'en';
+
+    root.innerHTML = certificates.map((cert, idx) => {
+      const title = cert.title[lang] || cert.title.en;
+      const type = cert.type[lang] || cert.type.en;
+      const date = cert.date[lang] || cert.date.en;
+      const courseLabel = cert.courseCountLabel[lang] || cert.courseCountLabel.en;
+      const caption = cert.caption[lang] || cert.caption.en;
+      const signatory = cert.signatory ? (cert.signatory[lang] || cert.signatory.en) : null;
+      const isFlipped = idx % 2 === 1;
+      const zoomText = isEn ? 'Inspect certificate ↗' : 'تكبير الشهادة ↗';
+      const drawerToggleLabel = isEn
+        ? `View syllabus (${cert.courseCount} courses)`
+        : `استعراض المواد (${courseLabel})`;
+
+      const coursesHtml = cert.courses.map((course, ci) => `
+        <li class="cert-course-item">
+          <span class="cert-course-num" dir="ltr">${String(ci + 1).padStart(2, '0')}</span>
+          <span class="cert-course-name" dir="ltr">${course}</span>
+        </li>
+      `).join('');
+
+      return `
+        <article class="cert-folio ${isFlipped ? 'is-flipped' : ''}" data-cert-id="${cert.id}" style="--cert-accent: ${cert.accent}; --cert-rgb: ${cert.accentRgb};">
+          <div class="cert-plate-col">
+            <button type="button" class="cert-plate-frame" data-cert-open="${cert.id}" aria-label="${title} — ${zoomText}">
+              <span class="cert-corner tl" aria-hidden="true"></span>
+              <span class="cert-corner tr" aria-hidden="true"></span>
+              <span class="cert-corner bl" aria-hidden="true"></span>
+              <span class="cert-corner br" aria-hidden="true"></span>
+              <div class="cert-plate-mat">
+                <img src="${cert.image}" alt="${title}" loading="lazy" decoding="async" />
+              </div>
+              <div class="cert-foil-sheen" aria-hidden="true"></div>
+              <span class="cert-zoom-pill">${zoomText}</span>
+            </button>
+          </div>
+
+          <div class="cert-info-col">
+            <div class="cert-meta-strip">
+              <span class="cert-index" dir="ltr">${cert.number} / ${String(certificates.length).padStart(2, '0')}</span>
+              <span class="cert-sep" aria-hidden="true">•</span>
+              <span class="cert-issuer-tag" dir="ltr">${cert.issuer} × ${cert.platform}</span>
+              <span class="cert-course-pill">${courseLabel}</span>
+            </div>
+
+            <h3 class="cert-title">${title}</h3>
+
+            <div class="cert-details-row">
+              <span class="cert-detail-chip">${type}</span>
+              <span class="cert-detail-date">${date}</span>
+            </div>
+
+            <p class="cert-caption">${caption}</p>
+
+            ${signatory ? `<p class="cert-signatory">${signatory}</p>` : ''}
+
+            <div class="cert-curriculum-wrap">
+              <button type="button" class="cert-curriculum-toggle" aria-expanded="false" aria-controls="cert-courses-${cert.id}">
+                <span>${drawerToggleLabel}</span>
+                <svg class="cert-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="cert-curriculum-panel" id="cert-courses-${cert.id}" aria-hidden="true">
+                <ol class="cert-course-list">
+                  ${coursesHtml}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // Wire curriculum accordion toggles
+    root.querySelectorAll('.cert-curriculum-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const panel = btn.nextElementSibling;
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.classList.toggle('is-open', !expanded);
+        if (panel) {
+          panel.classList.toggle('is-open', !expanded);
+          panel.setAttribute('aria-hidden', String(expanded));
+        }
+        setTimeout(() => ScrollTrigger.refresh(), 360);
+      });
+    });
+
+    // Wire Lightbox triggers
+    root.querySelectorAll('[data-cert-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const certId = btn.getAttribute('data-cert-open');
+        const cert = certificates.find((c) => c.id === certId);
+        if (cert && this.openCertLightbox) this.openCertLightbox(cert);
+      });
+    });
+
+    // Subtle 3D tilt + specular foil sheen (pointer-fine devices only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.querySelectorAll('.cert-plate-frame').forEach((frame) => {
+        frame.addEventListener('pointermove', (e) => {
+          const rect = frame.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const ry = (px - 0.5) * 9;
+          const rx = (0.5 - py) * 7;
+          frame.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+          frame.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+          frame.style.setProperty('--fx', `${(px * 100).toFixed(1)}%`);
+          frame.style.setProperty('--fy', `${(py * 100).toFixed(1)}%`);
+        });
+        frame.addEventListener('pointerleave', () => {
+          frame.style.setProperty('--rx', '0deg');
+          frame.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+  }
+
+  initCertLightbox() {
+    const lb = document.getElementById('cert-lightbox');
+    const backdrop = document.getElementById('cert-lb-backdrop');
+    const closeBtn = document.getElementById('cert-lb-close');
+    const imgEl = document.getElementById('cert-lb-img');
+    const kickerEl = document.getElementById('cert-lb-kicker');
+    const titleEl = document.getElementById('cert-lb-title');
+    const captionEl = document.getElementById('cert-lb-caption');
+    if (!lb) return;
+
+    let isOpen = false;
+    const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    this.openCertLightbox = (cert) => {
+      if (!cert) return;
+      const lang = this.currentLang;
+      if (imgEl) {
+        imgEl.src = cert.image;
+        imgEl.alt = cert.title[lang] || cert.title.en;
+      }
+      if (kickerEl) kickerEl.textContent = `${cert.issuer} × ${cert.platform} • ${cert.date[lang] || cert.date.en} • ${cert.courseCountLabel[lang] || cert.courseCountLabel.en}`;
+      if (titleEl) titleEl.textContent = cert.title[lang] || cert.title.en;
+      if (captionEl) captionEl.textContent = cert.caption[lang] || cert.caption.en;
+
+      isOpen = true;
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('is-cinema-open');
+      if (this.lenis) this.lenis.stop();
+
+      if (prefersReduced()) {
+        gsap.set(lb, { opacity: 1 });
+        return;
+      }
+      gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.fromTo('.cert-lb-frame', { scale: 0.94, y: 18 }, { scale: 1, y: 0, duration: 0.45, ease: 'power3.out' });
+    };
+
+    const closeLb = () => {
+      if (!isOpen) return;
+      isOpen = false;
+      const done = () => {
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('is-cinema-open');
+        if (this.lenis && this.intro?.isComplete !== false) this.lenis.start();
+      };
+      if (prefersReduced()) {
+        gsap.set(lb, { opacity: 0 });
+        done();
+        return;
+      }
+      gsap.to(lb, { opacity: 0, duration: 0.24, ease: 'power2.in', onComplete: done });
+    };
+
+    closeBtn?.addEventListener('click', closeLb);
+    backdrop?.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) closeLb();
+    });
+  }
+
   wrapDisplayHeadings() {
-    ['services-title', 'contact-title'].forEach((id) => {
+    ['services-title', 'certs-title', 'contact-title'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       const nodes = Array.from(el.childNodes);
@@ -369,7 +556,7 @@ class EditorialPortfolioApp {
         });
 
         // Masked Stagger Word Reveal for Display Headings
-        ['#services-title', '#contact-title'].forEach((sel) => {
+        ['#services-title', '#certs-title', '#contact-title'].forEach((sel) => {
           const heading = document.querySelector(sel);
           const inners = heading?.querySelectorAll('.word-mask-inner');
           if (heading && inners?.length) {
@@ -406,6 +593,17 @@ class EditorialPortfolioApp {
               start: 'top 84%',
               once: true,
               onEnter: () => row.classList.add('is-revealed')
+            }
+          });
+        });
+
+        gsap.utils.toArray('.cert-folio').forEach((folio, i) => {
+          gsap.from(folio, {
+            y: 44, opacity: 0, duration: 0.85, delay: i * 0.06, ease: 'power3.out',
+            scrollTrigger: {
+              trigger: folio,
+              start: 'top 86%',
+              once: true
             }
           });
         });
@@ -477,6 +675,7 @@ class EditorialPortfolioApp {
     setText('drw-about', isEn ? 'My Story' : 'حكايتي');
     setText('drw-services', isEn ? 'My Craft' : 'صنعتي');
     setText('drw-work', isEn ? 'Projects' : 'مشاريعي');
+    setText('drw-certs', isEn ? 'Certificates' : 'شهادات معتمدة');
     setText('drw-contact', isEn ? 'Contact' : 'تواصل معايا');
 
     setText('hero-l1', isEn ? 'OMAR' : 'عمر');
@@ -527,6 +726,15 @@ class EditorialPortfolioApp {
       : 'مشاريع وأعمال <em>مختارة.</em>');
     this.renderEditorialProjects();
 
+    setText('certs-kicker', isEn ? 'CREDENTIALS' : 'الاعتمادات');
+    setHtml('certs-title', isEn
+      ? 'Accredited <em>certificates.</em>'
+      : 'شهادات <em>معتمدة.</em>');
+    setText('certs-lead', isEn
+      ? 'Verified professional programs and specializations from Meta and Google via Coursera — click any certificate to inspect it up close or browse the full syllabus.'
+      : 'برامج مهنية وتخصصات موثّقة من Meta وGoogle عبر Coursera — اضغط على أي شهادة لتكبيرها واستعراض كامل المواد التي درستها.');
+    this.renderCertificates();
+
     setText('contact-kicker', t.contact.tag);
     setHtml('contact-title', isEn ? "Let’s <em>talk.</em>" : 'خلّينا <em>نتكلم.</em>');
     this.wrapDisplayHeadings();
@@ -543,6 +751,7 @@ class EditorialPortfolioApp {
     setText('dock-lbl-story', t.dock.story);
     setText('dock-lbl-craft', t.dock.craft);
     setText('dock-lbl-projects', t.dock.projects);
+    setText('dock-lbl-certs', t.dock.certificates);
     setText('dock-lbl-contact', t.dock.contact);
     setText('wa-form-kicker', isEn ? 'INSTANT WHATSAPP MESSAGE' : 'رسالة فورية للواتساب');
     setText('wa-form-note', isEn
@@ -579,6 +788,8 @@ class EditorialPortfolioApp {
       : 'استوديو العمل: <span dir="ltr">7P Studio ↗</span>');
     const icClose = document.getElementById('identity-cinema-close');
     if (icClose) icClose.setAttribute('aria-label', isEn ? 'Close' : 'إغلاق');
+    const certLbClose = document.getElementById('cert-lb-close');
+    if (certLbClose) certLbClose.setAttribute('aria-label', isEn ? 'Close' : 'إغلاق');
     const icTrigger = document.getElementById('identity-trigger');
     if (icTrigger) icTrigger.setAttribute('aria-label', isEn ? 'Open Omar Mohamed card & contacts' : 'عرض بطاقة عمر محمد وتواصلاته');
     const icImg = document.getElementById('ic-portrait-img');
