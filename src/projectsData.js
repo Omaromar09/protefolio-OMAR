@@ -84,14 +84,13 @@ export const projects = [
       en: 'Demo automotive digital experience showcasing a luxury car collection with an interactive 3D configurator and visual styling concepts.',
       ar: 'مشروع ديمو لمعرض سيارات فاخرة يقدّم تجربة رقمية وتخصيص ثلاثي الأبعاد للسيارات كتصور تجريبي.'
     },
-    image: null,
-    placeholderTitle: 'VANTA',
-    placeholderSub: {
-      en: 'Luxury Automotive • Interactive 3D Demo',
-      ar: 'معرض سيارات • تجربة ثلاثية الأبعاد'
+    image: '/assets/projects/vanta-cars.webp',
+    imageFallback: '/assets/projects/vanta-cars.webp',
+    imageAlt: {
+      en: 'VANTA Cars concept demo preview',
+      ar: 'معاينة الديمو التجريبي فانتا للسيارات'
     },
-    placeholderHost: 'vanta-carsdemo.vercel.app',
-    glowColor: 'rgba(148, 163, 184, 0.24)',
+    glowColor: 'rgba(249, 115, 22, 0.24)',
     highlights: {
       en: ['3D Configurator', 'Luxury Showcase', 'Concept Demo'],
       ar: ['مخصّص 3D تفاعلي', 'عرض سيارات فاخرة', 'مشروع ديمو']
