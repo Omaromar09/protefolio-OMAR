@@ -139,13 +139,13 @@
   <!-- Minimal Editorial Header -->
   <header class="ed-header" id="site-nav">
     <div class="ed-header-inner">
-      <a href="#hero" class="ed-identity" data-magnetic>
+      <button type="button" id="identity-trigger" class="ed-identity" data-magnetic aria-haspopup="dialog" aria-controls="identity-cinema" aria-label="عرض بطاقة عمر محمد وتواصلاته">
         <img src="/assets/photos/photo-2.jpg" alt="عمر محمد" class="ed-avatar" width="38" height="38" />
         <div class="ed-identity-text">
           <span class="ed-identity-name" id="nav-brand-text">عمر محمد</span>
           <span class="ed-identity-role" id="nav-role-text">مطور مواقع ويب</span>
         </div>
-      </a>
+      </button>
 
       <a href="#contact" class="ed-status-pill" id="header-status-pill">
         <span class="ed-status-dot" aria-hidden="true"></span>
@@ -437,6 +437,65 @@
       <span class="footer-wordmark-text" id="footer-wordmark-text">عمر محمد</span>
     </div>
   </footer>
+
+  <!-- Cinematic Identity Spotlight Overlay -->
+  <div id="identity-cinema" class="identity-cinema" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ic-name">
+    <div class="ic-backdrop" id="ic-backdrop"></div>
+    <div class="ic-ambient-rings" aria-hidden="true">
+      <span class="ic-ring ic-ring-1"></span>
+      <span class="ic-ring ic-ring-2"></span>
+      <span class="ic-ring ic-ring-3"></span>
+    </div>
+    <div class="ic-grain" aria-hidden="true"></div>
+
+    <button type="button" id="identity-cinema-close" class="ic-close-btn" aria-label="إغلاق">✕</button>
+
+    <div class="ic-stage">
+      <div class="ic-portrait-wrap">
+        <div class="ic-portrait-ring">
+          <img src="/assets/photos/photo-7.jpg" alt="عمر محمد" class="ic-portrait-img" id="ic-portrait-img" width="168" height="168" />
+        </div>
+        <span class="ic-status-chip">
+          <span class="ed-status-dot" aria-hidden="true"></span>
+          <span id="ic-status-text">متاح للتعاون</span>
+        </span>
+      </div>
+
+      <h2 class="ic-name" id="ic-name">
+        <span class="ic-mask"><span class="ic-mask-inner" id="ic-name-text">عمر محمد</span></span>
+      </h2>
+
+      <p class="ic-role" id="ic-role-text">مطور مواقع ويب</p>
+      <p class="ic-bio" id="ic-bio-text">بصمم وببرمج مواقع ويب نظيفة بأداء سريع وحركة ناعمة وتفاصيل واضحة.</p>
+
+      <div class="ic-divider" aria-hidden="true"></div>
+
+      <div class="ic-links-label" id="ic-links-label">حساباتي وطرق التواصل</div>
+
+      <div class="ic-links-grid">
+        <a href="https://wa.me/201221576360" target="_blank" rel="noopener noreferrer" class="ic-link-pill ic-link-wa" data-magnetic>
+          <span class="ic-link-title" id="ic-lbl-wa">واتساب</span>
+          <span class="ic-link-sub" dir="ltr">01221576360</span>
+        </a>
+        <a href="https://instagram.com/omar_thegreatt" target="_blank" rel="noopener noreferrer" class="ic-link-pill" data-magnetic>
+          <span class="ic-link-title" id="ic-lbl-ig">إنستجرام</span>
+          <span class="ic-link-sub" dir="ltr">@omar_thegreatt</span>
+        </a>
+        <a href="https://www.linkedin.com/in/omar-mohamed-28b485443/" target="_blank" rel="noopener noreferrer" class="ic-link-pill" data-magnetic>
+          <span class="ic-link-title" id="ic-lbl-li">لينكدإن</span>
+          <span class="ic-link-sub" dir="ltr">Omar Mohamed</span>
+        </a>
+        <a href="mailto:om058166@gmail.com" class="ic-link-pill" data-magnetic>
+          <span class="ic-link-title" id="ic-lbl-mail">الإيميل</span>
+          <span class="ic-link-sub" dir="ltr">om058166@gmail.com</span>
+        </a>
+      </div>
+
+      <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="ic-studio-link" id="ic-studio-link">
+        استوديو العمل: <span dir="ltr">7P Studio ↗</span>
+      </a>
+    </div>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

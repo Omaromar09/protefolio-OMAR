@@ -58,6 +58,7 @@ class EditorialPortfolioApp {
     initMagneticButtons();
     this.initCopyButtons();
     this.initWhatsAppComposer();
+    this.initIdentityCinema();
     this.initScrollSystems();
     this.bindEvents();
 
@@ -561,6 +562,28 @@ class EditorialPortfolioApp {
     setText('footer-back-to-top-text', t.footer.backToTop);
     setText('footer-wordmark-text', isEn ? 'OMAR MOHAMED' : 'عمر محمد');
 
+    // Sync Cinematic Identity Spotlight copy
+    setText('ic-status-text', isEn ? 'Available for Work' : 'متاح للتعاون');
+    setText('ic-name-text', isEn ? 'OMAR MOHAMED' : 'عمر محمد');
+    setText('ic-role-text', isEn ? 'Web Developer' : 'مطور مواقع ويب');
+    setText('ic-bio-text', isEn
+      ? 'Designing and building clean websites with fast performance, smooth motion, and thoughtful detail.'
+      : 'بصمم وببرمج مواقع ويب نظيفة بأداء سريع وحركة ناعمة وتفاصيل واضحة.');
+    setText('ic-links-label', isEn ? 'Accounts & Contact' : 'حساباتي وطرق التواصل');
+    setText('ic-lbl-wa', isEn ? 'WhatsApp' : 'واتساب');
+    setText('ic-lbl-ig', isEn ? 'Instagram' : 'إنستجرام');
+    setText('ic-lbl-li', isEn ? 'LinkedIn' : 'لينكدإن');
+    setText('ic-lbl-mail', isEn ? 'Email' : 'الإيميل');
+    setHtml('ic-studio-link', isEn
+      ? 'Work Studio: <span dir="ltr">7P Studio ↗</span>'
+      : 'استوديو العمل: <span dir="ltr">7P Studio ↗</span>');
+    const icClose = document.getElementById('identity-cinema-close');
+    if (icClose) icClose.setAttribute('aria-label', isEn ? 'Close' : 'إغلاق');
+    const icTrigger = document.getElementById('identity-trigger');
+    if (icTrigger) icTrigger.setAttribute('aria-label', isEn ? 'Open Omar Mohamed card & contacts' : 'عرض بطاقة عمر محمد وتواصلاته');
+    const icImg = document.getElementById('ic-portrait-img');
+    if (icImg) icImg.alt = isEn ? 'Omar Mohamed' : 'عمر محمد';
+
     document.querySelectorAll('.btn-copy').forEach((btn) => {
       if (!btn.classList.contains('copied')) btn.textContent = t.contact.copyBtn;
     });
@@ -615,6 +638,133 @@ class EditorialPortfolioApp {
 
       const url = `https://wa.me/201221576360?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  initIdentityCinema() {
+    const trigger = document.getElementById('identity-trigger');
+    const overlay = document.getElementById('identity-cinema');
+    const closeBtn = document.getElementById('identity-cinema-close');
+    const backdrop = document.getElementById('ic-backdrop');
+    if (!trigger || !overlay) return;
+
+    let cinemaTl = null;
+    let isOpen = false;
+    const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const openCinema = () => {
+      if (isOpen) return;
+      isOpen = true;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('is-cinema-open');
+      if (this.lenis) this.lenis.stop();
+
+      if (cinemaTl) cinemaTl.kill();
+
+      const rings = overlay.querySelectorAll('.ic-ring');
+      const portraitRing = overlay.querySelector('.ic-portrait-ring');
+      const portraitImg = overlay.querySelector('.ic-portrait-img');
+      const statusChip = overlay.querySelector('.ic-status-chip');
+      const nameInner = overlay.querySelector('.ic-mask-inner');
+      const role = overlay.querySelector('.ic-role');
+      const bio = overlay.querySelector('.ic-bio');
+      const divider = overlay.querySelector('.ic-divider');
+      const linksLabel = overlay.querySelector('.ic-links-label');
+      const pills = overlay.querySelectorAll('.ic-link-pill');
+      const studio = overlay.querySelector('.ic-studio-link');
+
+      if (prefersReduced()) {
+        gsap.set(overlay, { opacity: 1 });
+        gsap.set([rings, portraitRing, portraitImg, statusChip, nameInner, role, bio, divider, linksLabel, pills, studio], {
+          clearProps: 'transform', opacity: 1, scale: 1, scaleX: 1, y: 0, yPercent: 0
+        });
+        return;
+      }
+
+      cinemaTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      cinemaTl
+        .fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'power2.out' }, 0)
+        .fromTo(rings,
+          { scale: 0.68, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.05, stagger: 0.1, ease: 'expo.out' },
+          0.08
+        )
+        .fromTo(portraitRing,
+          { scale: 0.72, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.78, ease: 'expo.out' },
+          0.16
+        )
+        .fromTo(portraitImg,
+          { scale: 1.2 },
+          { scale: 1, duration: 1.05, ease: 'power3.out' },
+          0.16
+        )
+        .fromTo(statusChip,
+          { y: 14, opacity: 0, scale: 0.9 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' },
+          0.48
+        )
+        .fromTo(nameInner,
+          { yPercent: 118, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.72, ease: 'power4.out' },
+          0.42
+        )
+        .fromTo([role, bio],
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.58, stagger: 0.1, ease: 'power3.out' },
+          0.66
+        )
+        .fromTo(divider,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.7, ease: 'expo.out' },
+          0.86
+        )
+        .fromTo(linksLabel,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.42 },
+          1.02
+        )
+        .fromTo(pills,
+          { y: 20, opacity: 0, scale: 0.96 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' },
+          1.08
+        )
+        .fromTo(studio,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45 },
+          1.38
+        );
+    };
+
+    const closeCinema = () => {
+      if (!isOpen) return;
+      isOpen = false;
+      if (cinemaTl) cinemaTl.kill();
+      const finalize = () => {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('is-cinema-open');
+        if (this.lenis && this.intro?.isComplete !== false) this.lenis.start();
+      };
+      if (prefersReduced()) {
+        gsap.set(overlay, { opacity: 0 });
+        finalize();
+        return;
+      }
+      gsap.to(overlay, {
+        opacity: 0,
+        duration: 0.32,
+        ease: 'power2.inOut',
+        onComplete: finalize
+      });
+    };
+
+    trigger.addEventListener('click', openCinema);
+    closeBtn?.addEventListener('click', closeCinema);
+    backdrop?.addEventListener('click', closeCinema);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) closeCinema();
     });
   }
 
