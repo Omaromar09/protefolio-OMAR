@@ -901,6 +901,9 @@ html[lang="ar"] .story-statement {
   align-items: start;
   padding-block: clamp(38px, 5vw, 62px);
   border-top: 1px solid var(--line);
+}
+
+.pillar-row.is-revealed {
   transition: opacity 0.35s ease, transform 0.45s var(--ease-editorial);
 }
 

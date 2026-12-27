@@ -580,15 +580,23 @@ class EditorialPortfolioApp {
         });
 
         gsap.utils.toArray('.pillar-row').forEach((row, i) => {
-          gsap.from(row, {
-            y: 34, opacity: 0, duration: 0.7, delay: i * 0.08, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: row,
-              start: 'top 84%',
-              once: true,
-              onEnter: () => row.classList.add('is-revealed')
+          gsap.fromTo(row,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              delay: i * 0.06,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 95%',
+                once: true,
+                onEnter: () => row.classList.add('is-revealed')
+              }
             }
-          });
+          );
         });
 
         // Sticky Stacked Deck Scroll-Depth for Projects (Desktop & Mobile!)
@@ -650,7 +658,7 @@ class EditorialPortfolioApp {
             { clipPath: 'inset(5% 0% 0% 0%)' },
             {
               clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out',
-              scrollTrigger: { trigger: section, start: 'top 98%', end: 'top 25%', scrub: 0.55 }
+              scrollTrigger: { trigger: section, start: 'top 98%', end: 'top 55%', scrub: 0.55 }
             }
           );
         });
