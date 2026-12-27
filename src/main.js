@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 class EditorialPortfolioApp {
   constructor() {
-    this.currentLang = this.getSaved('omar_portfolio_lang_pref', 'ar', ['en', 'ar']);
+    this.currentLang = this.getSaved('omar_portfolio_lang_v2', 'en', ['en', 'ar']);
     this.currentTheme = this.getSaved('omar_portfolio_theme_v2', 'dark', ['dark', 'light']);
     this.photoIndex = LANDING_PHOTO_INDEX;
     this.lenis = null;
@@ -665,7 +665,7 @@ class EditorialPortfolioApp {
 
   applyLanguage(lang, refresh = true) {
     this.currentLang = lang;
-    this.save('omar_portfolio_lang_pref', lang);
+    this.save('omar_portfolio_lang_v2', lang);
     const isEn = lang === 'en';
     const t = translations[lang];
 
@@ -686,7 +686,7 @@ class EditorialPortfolioApp {
 
     setText('nav-brand-text', t.nav.brand);
     setText('nav-role-text', isEn ? 'Web Developer' : 'مطور مواقع ويب');
-    setText('header-status-text', isEn ? 'Available for Work' : 'متاح للتعاون');
+    setText('header-status-text', isEn ? 'Open for work' : 'متاح للتعاون');
     setText('lang-toggle-btn', t.nav.langToggle);
     setText('mobile-lang-btn', t.nav.langToggle);
     this.updateThemeLabels();
@@ -694,7 +694,7 @@ class EditorialPortfolioApp {
     if (avatarEl) avatarEl.alt = isEn ? 'Omar Mohamed' : 'عمر محمد';
 
     setText('drw-about', isEn ? 'My Story' : 'حكايتي');
-    setText('drw-services', isEn ? 'My Craft' : 'صنعتي');
+    setText('drw-services', isEn ? 'My Craft' : 'تخصصي');
     setText('drw-work', isEn ? 'Projects' : 'مشاريعي');
     setText('drw-certs', isEn ? 'Certificates' : 'شهادات معتمدة');
     setText('drw-contact', isEn ? 'Contact' : 'تواصل معايا');
@@ -702,36 +702,32 @@ class EditorialPortfolioApp {
     setText('hero-l1', isEn ? 'OMAR' : 'عمر');
     setText('hero-l2', isEn ? 'MOHAMED' : 'محمد');
     setText('hero-calm-lead', isEn
-      ? 'Designing and building clean, intuitive websites with fast performance, smooth motion, and refined detail.'
-      : 'بصمم وببرمج مواقع ويب نظيفة ومريحة في الاستخدام، بأداء سريع وحركة ناعمة وتفاصيل واضحة.');
-    setText('hero-cta-work-text', isEn ? 'Explore Projects ↗' : 'شوف المشاريع ↗');
-    setText('hero-cta-contact-text', isEn ? 'Contact Me' : 'تواصل معايا');
+      ? 'I design and build websites. Simple layouts, quick pages, and motion that stays out of the way.'
+      : 'بصمم وببرمج مواقع. شكل بسيط، صفحات سريعة، وحركة مش بتعطّلك وانت بتقرا.');
+    setText('hero-cta-work-text', isEn ? 'See the work ↗' : 'شوف المشاريع ↗');
+    setText('hero-cta-contact-text', isEn ? 'Message me' : 'تواصل معايا');
     setText('hero-meta-work', isEn ? 'Work Studio' : 'استوديو العمل');
     setText('hero-meta-studio-link', isEn
-      ? 'Explore studio work on 7P Studio ↗'
+      ? 'Studio work on 7P Studio ↗'
       : 'شوف أعمال الاستوديو على 7P Studio ↗');
 
     setText('about-kicker', isEn ? 'MY STORY' : 'حكايتي');
     setText('about-statement', isEn
-      ? 'I’m Omar Mohamed — a web designer and front-end developer in Egypt building clean, intuitive digital experiences with fast performance and smooth motion across screens.'
-      : 'أنا عمر محمد — مصمم ومطور واجهات ويب في مصر، ببني تجارب رقمية نظيفة ومريحة في الاستخدام بأداء سريع وحركة ناعمة على مختلف الشاشات.');
-    setText('story-l1', isEn ? 'WHAT I DO' : 'بعمل إيه');
-    setText('story-p1', isEn
-      ? 'I connect interface design in Figma with clean, fast front-end code — clear visual hierarchy, responsive layouts, and smooth motion.'
-      : 'بربط بين تصميم الواجهات وتجربة المستخدم وبين كود نظيف بأداء سريع — تسلسل بصري واضح، تصميم متجاوب، وحركة ناعمة.');
+      ? "I'm Omar Mohamed. I design and build websites from Egypt, mostly for small businesses and shops, and I do both halves of the job: the design and the code."
+      : 'أنا عمر محمد. بصمم وببني مواقع من مصر، أغلبها لشركات صغيرة ومتاجر، وبعمل الجزئين بنفسي: التصميم والكود.');
     setText('story-l2', isEn ? 'WHAT I WORK ON' : 'بشتغل على إيه');
     setHtml('story-p2', isEn
-      ? 'Alongside personal apps and web experiments, I build business websites and online stores with Eng. Mostafa Gad at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.'
-      : 'بجانب مشاريعي وتجاربي الشخصية، بشتغل على مواقع شركات ومتاجر إلكترونية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>.');
+      ? 'Alongside my own apps and experiments, I build company sites and online stores with Eng. Mostafa Gad at <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>. That is where most of my client work comes from.'
+      : 'جنب تطبيقاتي وتجاربي، ببني مواقع شركات ومتاجر إلكترونية مع بشمهندس مصطفى جاد في <a href="https://7pstudio.tech" target="_blank" rel="noopener noreferrer" class="studio-inline-link">7P Studio</a>. أغلب شغل العملاء بييجي من هناك.');
     setText('story-l3', isEn ? 'WHAT TO EXPECT' : 'تتوقع إيه من شغلي');
     setText('story-p3', isEn
-      ? 'Thoughtful interfaces free of clutter, fast performance, smooth scrolling, and responsive layouts built with real attention to detail.'
-      : 'واجهات مدروسة بدون زحمة، أداء سريع، حركة وتجربة تمرير ناعمة، وتنفيذ متجاوب فيه اهتمام بالتفاصيل.');
+      ? 'Clean work with zero mistakes.'
+      : 'شغل مظبوط مفيش فيه غلط.');
 
-    setText('services-kicker', isEn ? 'MY CRAFT' : 'صنعتي');
+    setText('services-kicker', isEn ? 'MY CRAFT' : 'تخصصي');
     setHtml('services-title', isEn
-      ? 'Three things I pour <em>all my energy into.</em>'
-      : 'ثلاث حاجات بحط <em>فيهم كل تركيزي.</em>');
+      ? 'What I actually spend my time <em>on.</em>'
+      : 'اللي باخد <em>وقتي فعلًا.</em>');
     [0, 1, 2].forEach((i) => {
       const item = t.services.items[i];
       if (!item) return;
@@ -743,21 +739,21 @@ class EditorialPortfolioApp {
 
     setText('work-kicker', isEn ? 'PROJECTS' : 'مشاريعي');
     setHtml('work-title', isEn
-      ? 'Selected projects & <em>work.</em>'
-      : 'مشاريع وأعمال <em>مختارة.</em>');
+      ? "Things I've built <em>so far.</em>"
+      : 'حاجات عملتها <em>لحد دلوقتي.</em>');
     this.renderEditorialProjects();
 
     setText('certs-kicker', isEn ? 'CREDENTIALS' : 'الاعتمادات');
     setHtml('certs-title', isEn
-      ? 'Accredited <em>certificates.</em>'
-      : 'شهادات <em>معتمدة.</em>');
+      ? 'Two certificates, <em>course by course.</em>'
+      : 'شهادتين، <em>كورس كورس.</em>');
     setText('certs-lead', isEn
-      ? 'Verified professional programs and specializations from Meta and Google via Coursera — click any certificate to inspect it up close or browse the full syllabus.'
-      : 'برامج مهنية وتخصصات موثّقة من Meta وGoogle عبر Coursera — اضغط على أي شهادة لتكبيرها واستعراض كامل المواد التي درستها.');
+      ? 'Both are from Coursera: one from Meta on front-end development, one from Google on AI. Click a certificate to see it bigger, or open the course list to read what each one covered.'
+      : 'الاتنين من كورسيرا: واحدة من Meta في تطوير الواجهات، وواحدة من Google في الذكاء الاصطناعي. اضغط على أي شهادة تكبّرها، أو افتح قايمة الكورسات تشوف كل واحد غطّى إيه.');
     this.renderCertificates();
 
     setText('contact-kicker', t.contact.tag);
-    setHtml('contact-title', isEn ? "Let’s <em>talk.</em>" : 'خلّينا <em>نتكلم.</em>');
+    setHtml('contact-title', isEn ? 'Tell me what you <em>need.</em>' : 'قوللي <em>محتاج إيه.</em>');
     this.wrapDisplayHeadings();
     setText('contact-subtitle', t.contact.subtitle);
     setText('contact-wa-label', t.contact.whatsappLabel);
@@ -776,8 +772,8 @@ class EditorialPortfolioApp {
     setText('dock-lbl-contact', t.dock.contact);
     setText('wa-form-kicker', isEn ? 'INSTANT WHATSAPP MESSAGE' : 'رسالة فورية للواتساب');
     setText('wa-form-note', isEn
-      ? 'Opens directly in WhatsApp — no form data is stored here.'
-      : 'تُفتح الرسالة مباشرة في واتساب — لا يتم تخزين أي بيانات هنا.');
+      ? 'This opens WhatsApp with your message ready to send. Nothing is saved on the site.'
+      : 'بيفتح واتساب والرسالة جاهزة. مفيش حاجة بتتخزن على الموقع.');
     setText('wa-lbl-name', isEn ? 'Your Name' : 'الاسم');
     setText('wa-lbl-type', isEn ? 'Project Type' : 'نوع المشروع');
     setText('wa-lbl-msg', isEn ? 'Project Details' : 'تفاصيل الفكرة');
@@ -785,20 +781,20 @@ class EditorialPortfolioApp {
     const inName = document.getElementById('wa-input-name');
     const inType = document.getElementById('wa-input-type');
     const inMsg = document.getElementById('wa-input-msg');
-    if (inName) inName.placeholder = isEn ? 'Enter your name' : 'اسمك الكريم';
-    if (inType) inType.placeholder = isEn ? 'E-commerce store, landing page, app...' : 'متجر إلكتروني، موقع شركة، تطبيق...';
-    if (inMsg) inMsg.placeholder = isEn ? 'Share a quick note about your idea...' : 'احكيلي باختصار عن فكرتك...';
+    if (inName) inName.placeholder = isEn ? 'Your name' : 'اسمك الكريم';
+    if (inType) inType.placeholder = isEn ? 'Online store, landing page, app...' : 'متجر إلكتروني، موقع شركة، تطبيق...';
+    if (inMsg) inMsg.placeholder = isEn ? 'What are you building?' : 'احكيلي باختصار عن فكرتك...';
     setText('footer-rights', t.footer.copy);
     setText('footer-back-to-top-text', t.footer.backToTop);
     setText('footer-wordmark-text', isEn ? 'OMAR MOHAMED' : 'عمر محمد');
 
     // Sync Cinematic Identity Spotlight copy
-    setText('ic-status-text', isEn ? 'Available for Work' : 'متاح للتعاون');
+    setText('ic-status-text', isEn ? 'Open for work' : 'متاح للتعاون');
     setText('ic-name-text', isEn ? 'OMAR MOHAMED' : 'عمر محمد');
     setText('ic-role-text', isEn ? 'Web Developer' : 'مطور مواقع ويب');
     setText('ic-bio-text', isEn
-      ? 'Designing and building clean websites with fast performance, smooth motion, and thoughtful detail.'
-      : 'بصمم وببرمج مواقع ويب نظيفة بأداء سريع وحركة ناعمة وتفاصيل واضحة.');
+      ? 'I design and build websites for small businesses and shops, and I keep the details tight.'
+      : 'بصمم وببرمج مواقع لشركات صغيرة ومتاجر، وبهتم بالتفاصيل.');
     setText('ic-links-label', isEn ? 'Accounts & Contact' : 'حساباتي وطرق التواصل');
     setText('ic-lbl-wa', isEn ? 'WhatsApp' : 'واتساب');
     setText('ic-lbl-ig', isEn ? 'Instagram' : 'إنستجرام');
@@ -856,13 +852,13 @@ class EditorialPortfolioApp {
 
       const lines = isEn
         ? [
-            'Hi Omar! Reaching out from engomar.tech:',
+            'Hi Omar, I saw your portfolio on engomar.tech:',
             name ? `Name: ${name}` : null,
             type ? `Project Type: ${type}` : null,
             msg ? `Details: ${msg}` : null
           ].filter(Boolean)
         : [
-            'أهلاً يا عمر! بتواصل معاك من موقعك:',
+            'أهلاً عمر، شفت البورتفوليو بتاعك:',
             name ? `الاسم: ${name}` : null,
             type ? `نوع المشروع: ${type}` : null,
             msg ? `التفاصيل: ${msg}` : null

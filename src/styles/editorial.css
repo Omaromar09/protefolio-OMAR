@@ -64,8 +64,8 @@ html[data-theme="light"] {
 
 :root {
   /* Calmer, smoother luxury editorial fonts */
-  --font-display-en: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display-en: 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body-en: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display-ar: 'Thmanyah Serif Display', 'IBM Plex Sans Arabic', -apple-system, sans-serif;
   --font-body-ar: 'Thmanyah Sans', 'IBM Plex Sans Arabic', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;

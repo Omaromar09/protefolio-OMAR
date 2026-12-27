@@ -15,8 +15,8 @@ export const projects = [
       ar: 'تطبيق وَذَكِّرْ'
     },
     description: {
-      en: 'Free Android app built as ongoing charity — uniting the complete Holy Quran, daily Adhkar & Duas, and prayer times with Qibla direction in a calm, distraction-free interface.',
-      ar: 'تطبيق إسلامي مجاني لوجه الله (صدقة جارية) يجمع القرآن الكريم كاملًا، الأذكار والأدعية اليومية، ومواقيت الصلاة واتجاه القبلة في واجهة هادئة وبسيطة.'
+      en: 'A free Android app I made as ongoing charity: the full Quran, the daily adhkar and duas, and prayer times with qibla, in one place.',
+      ar: 'تطبيق أندرويد مجاني عملته صدقة جارية: القرآن كامل، الأذكار والأدعية اليومية، ومواقيت الصلاة واتجاه القبلة في مكان واحد.'
     },
     image: '/assets/projects/wazakkir-app.webp',
     imageFallback: '/assets/projects/wazakkir-app.webp',
@@ -48,8 +48,8 @@ export const projects = [
       ar: 'استوديو 7P Studio'
     },
     description: {
-      en: 'My web development studio building business websites and online stores from scratch without ready-made templates — focused on fast performance, direct WhatsApp ordering carts, and a project scope estimator.',
-      ar: 'استوديو الشغل الخاص بتصميم وبرمجة مواقع الشركات والمتاجر الإلكترونية من الصفر بدون قوالب جاهزة — بتركيز على الأداء السريع، سلة الطلب عبر واتساب، وحاسبة لتفاصيل المشروع.'
+      en: "My studio. Company sites and online stores built from scratch, no templates. Orders go straight to WhatsApp, and there's an estimator that sizes up the project before anyone messages.",
+      ar: 'الاستوديو بتاعي. مواقع شركات ومتاجر إلكترونية من الصفر، من غير قوالب جاهزة. الطلبات بتروح على واتساب مباشرة، وفيه حاسبة بتطلع سعر تقريبي قبل ما حد يكلّم.'
     },
     image: '/assets/projects/sevenp-studio.webp',
     imageFallback: '/assets/projects/sevenp-studio.webp',
@@ -73,16 +73,16 @@ export const projects = [
     number: '03',
     badge: 'Concept / Demo',
     category: {
-      en: 'Automotive 3D Showcase Demo',
-      ar: 'مشروع تجريبي • معرض سيارات تفاعلي'
+      en: 'Car showroom demo',
+      ar: 'ديمو معرض سيارات'
     },
     title: {
       en: 'VANTA Cars',
       ar: 'فانتا للسيارات (VANTA)'
     },
     description: {
-      en: 'Demo automotive digital experience showcasing a luxury car collection with an interactive 3D configurator and visual styling concepts.',
-      ar: 'مشروع ديمو لمعرض سيارات فاخرة يقدّم تجربة رقمية وتخصيص ثلاثي الأبعاد للسيارات كتصور تجريبي.'
+      en: 'A demo for a car showroom: a 3D car you can turn around and configure. I built it to see how far 3D can go in a normal browser.',
+      ar: 'ديمو لمعرض سيارات: عربية 3D تقدر تلفها وتغيّر فيها. عملته عشان أشوف 3D ممكن يوصل لفين في متصفح عادي.'
     },
     image: '/assets/projects/vanta-cars.webp',
     imageFallback: '/assets/projects/vanta-cars.webp',
@@ -113,8 +113,8 @@ export const projects = [
       ar: 'متجر آية للاكسسوارات'
     },
     description: {
-      en: 'Handmade accessories and bandanas store with quick category filters and direct WhatsApp cart ordering.',
-      ar: 'متجر إكسسوارات وباندانات هاندميد، مع فلاتر تصفح سريعة وسلة لطلب الأوردر مباشرة عبر واتساب.'
+      en: "A store for Aya's handmade accessories and bandanas. Shoppers filter by category, fill a cart, and the order goes straight to her WhatsApp.",
+      ar: 'متجر لإكسسوارات آية والباندانات الهاندميد. العميل يفلتر حسب النوع، يحط في السلة، والأوردر يوصلها على واتساب وهي تأكده بنفسها.'
     },
     image: '/assets/projects/aya-accessories.webp',
     imageFallback: '/assets/projects/aya-accessories.jpg',
@@ -138,16 +138,16 @@ export const projects = [
     number: '05',
     badge: 'Concept / Demo',
     category: {
-      en: 'Interactive 3D Storefront Prototype',
-      ar: 'مشروع تجريبي • متجر عطور تفاعلي'
+      en: 'Perfume store demo',
+      ar: 'ديمو متجر عطور'
     },
     title: {
       en: 'Rawnaq Perfumes',
       ar: 'رَوْنَـق للعطور'
     },
     description: {
-      en: 'Personal storefront concept & demo exploring an interactive rotatable 3D fragrance bottle, spray motion, and a WhatsApp checkout flow.',
-      ar: 'مشروع تجريبي لاستعراض فكرة متجر عطور تفاعلي يتضمن زجاجة عطر ثلاثية الأبعاد قابلة للتدوير وحركة رشّة العطر مع تجربة طلب عبر واتساب.'
+      en: 'A concept store for a perfume brand. The bottle turns in 3D, you press to spray, and the order finishes on WhatsApp. Still a demo, not a live shop.',
+      ar: 'فكرة متجر لبراند عطور. الزجاجة بتلف 3D، بتدوس ترش، والأوردر بيخلص على واتساب. لسه ديمو، مش متجر شغال.'
     },
     image: '/assets/projects/rawnaq-perfumes.webp',
     imageFallback: '/assets/projects/rawnaq-perfumes.jpg',

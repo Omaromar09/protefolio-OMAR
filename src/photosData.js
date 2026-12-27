@@ -26,15 +26,6 @@ export const photos = [
     altEn: 'Omar Mohamed'
   },
   {
-    id: 'photo-9',
-    src: '/assets/photos/photo-9.jpg',
-    fallbackSrc: '/assets/photos/photo-9.jpg',
-    thumb: '/assets/photos/photo-9.jpg',
-    focalPoint: '48% 36%',
-    altAr: 'عمر محمد',
-    altEn: 'Omar Mohamed'
-  },
-  {
     id: 'photo-10',
     src: '/assets/photos/photo-10.jpg',
     fallbackSrc: '/assets/photos/photo-10.jpg',
@@ -53,29 +44,11 @@ export const photos = [
     altEn: 'Omar Mohamed'
   },
   {
-    id: 'photo-5',
-    src: '/assets/photos/photo-5.jpg',
-    fallbackSrc: '/assets/photos/photo-5.jpg',
-    thumb: '/assets/photos/photo-5.jpg',
-    focalPoint: '34% 62%',
-    altAr: 'عمر محمد',
-    altEn: 'Omar Mohamed'
-  },
-  {
     id: 'photo-11',
     src: '/assets/photos/photo-11.jpg',
     fallbackSrc: '/assets/photos/photo-11.jpg',
     thumb: '/assets/photos/photo-11.jpg',
     focalPoint: '50% 34%',
-    altAr: 'عمر محمد',
-    altEn: 'Omar Mohamed'
-  },
-  {
-    id: 'photo-4',
-    src: '/assets/photos/photo-4.jpg',
-    fallbackSrc: '/assets/photos/photo-4.jpg',
-    thumb: '/assets/photos/photo-4.jpg',
-    focalPoint: '52% 46%',
     altAr: 'عمر محمد',
     altEn: 'Omar Mohamed'
   },

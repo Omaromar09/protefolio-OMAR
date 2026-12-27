@@ -28,7 +28,7 @@ export const certificates = [
     },
     caption: {
       ar: 'مسار متكامل علّمني أبني الواجهات من الأساس الصح: تنظيم الكود، تصميم متجاوب بـ HTML وCSS، برمجة JavaScript، إدارة النسخ، وبناء تطبيقات تفاعلية بـ React مع مراعاة تجربة المستخدم حتى مشروع التخرج.',
-      en: 'A structured 9-course program focused on building clean, responsive front-end interfaces — from semantic HTML/CSS and JavaScript fundamentals to version control, React, UX/UI principles, and a capstone project.'
+      en: 'Nine courses: HTML and CSS in depth, JavaScript, git, React, a UX/UI section, and a capstone project at the end.'
     },
     image: '/assets/certificates/meta-frontend-cert.webp',
     accent: '#0081FB',
@@ -69,8 +69,8 @@ export const certificates = [
       en: 'Google AI Essentials'
     },
     caption: {
-      ar: 'تخصص عملي ركّز على توظيف أدوات الذكاء الاصطناعي بوعي في الشغل اليومي — من صياغة الأوامر بذكاء وتسريع البحث وتنظيم الأفكار، إلى الاستخدام المسؤول ومواكبة تطورات المجال.',
-      en: 'A hands-on 5-course specialization centered on applying AI tools thoughtfully in everyday workflows — covering prompting craft, productivity, responsible use, and staying current with evolving AI capabilities.'
+      ar: 'خمس كورسات عن استخدام أدوات الذكاء الاصطناعي في الشغل اليومي: إزاي تكتب أوامر أحسن، فين بتوفر وقت، وإزاي تستخدمها بمسؤولية.',
+      en: 'Five courses on using AI tools in everyday work: writing better prompts, where it saves time, and how to use it responsibly.'
     },
     image: '/assets/certificates/google-ai-cert.webp',
     accent: '#EAAA00',

@@ -6,7 +6,7 @@ export const translations = {
   ar: {
     meta: {
       title: 'عمر محمد — مطور مواقع ويب',
-      description: 'الموقع الشخصي لعمر محمد — تصميم وتطوير مواقع ويب بأداء سريع وحركة ناعمة وتجربة مريحة.'
+      description: 'أنا عمر محمد، مصمم ومطور واجهات ويب في مصر. ببني مواقع ومتاجر إلكترونية وبكتب الكود بنفسي.'
     },
     nav: {
       brand: 'عمر محمد',
@@ -14,45 +14,45 @@ export const translations = {
     },
     dock: {
       story: 'حكايتي',
-      craft: 'صنعتي',
+      craft: 'تخصصي',
       projects: 'مشاريعي',
       certificates: 'الشهادات',
       contact: 'تواصل'
     },
     intro: {
       headlineLine1Prefix: 'خلّي',
-      headlineLine1Suffix: 'عمر يصمّم',
+      headlineLine1Suffix: 'عمر يبني',
       headlineLine2Suffix: 'بطريقتك',
-      rotatingWords: ['موقعك', 'متجرك', 'براندك', 'مشروعك'],
+      rotatingWords: ['موقعك', 'متجرك', 'مشروعك', 'منيوك'],
       meetOmarLine1: 'مين',
       meetOmarLine2: 'عمر'
     },
     services: {
-      tag: 'صنعتي',
+      tag: 'تخصصي',
       items: [
         {
           num: '01',
-          title: 'تصميم الواجهات وتجربة المستخدم',
-          desc: 'تصميم واجهات مريحة وأنيقة تركز على وضوح الفكرة، تناسق الخطوط، وسهولة الاستخدام من غير تعقيد.',
-          tags: ['تصميم من الصفر', 'مريح للعين', 'واضح وبسيط']
+          title: 'التصميم والترتيب',
+          desc: 'ببدأ بترتيب المحتوى، بعدين الخط، بعدين المسافات. أغلب الشغل في إني أقرر أشيل إيه.',
+          tags: ['تصميم', 'ترتيب', 'خطوط']
         },
         {
           num: '02',
-          title: 'برمجة نظيفة وحركة ناعمة',
-          desc: 'برمجة واجهات بأداء سريع وحركة ناعمة ولمسات ثلاثية الأبعاد خفيفة تضيف للموقع روحًا وبساطة.',
-          tags: ['حركة ناعمة', 'أداء سريع', 'كود نظيف']
+          title: 'تنفيذ الواجهة',
+          desc: 'بحوّل التصميم لكود HTML وCSS وJavaScript. الحركة بتفضل خفيفة عشان الصفحة تبان سريعة على أي موبايل.',
+          tags: ['HTML / CSS', 'JavaScript', 'حركة']
         },
         {
           num: '03',
-          title: 'تجارب ويب تفاعلية ومتجاوبة',
-          desc: 'بناء مواقع وتجارب ويب تجمع بين اللمسة الفنية الهادئة والتجاوب المريح على مختلف الشاشات.',
-          tags: ['أفكار تفاعلية', 'متجاوب للشاشات', 'تفاصيل مدروسة']
+          title: 'أجزاء 3D والتفاعل',
+          desc: 'منتجات بتلف، تأثيرات مع التمرير، قطع 3D صغيرة. بستخدمها لما تساعد حد يفهم المنتج، مش عشان تزيّن الصفحة.',
+          tags: ['3D', 'تمرير', 'متجاوب']
         }
       ]
     },
     contact: {
       tag: 'خلّينا على تواصل',
-      subtitle: 'مبسوط دايمًا بمعرفة ناس جديدة ومشاركة أفكار الويب والتصميم. اختار الوسيلة الأنسب ليك:',
+      subtitle: 'لو عايز موقع يتعمل، أو واقف في حاجة في موقعك، كلّمني. واتساب أسرع طريقة.',
       whatsappLabel: 'واتساب',
       emailLabel: 'البريد الإلكتروني',
       instaLabel: 'إنستجرام',
@@ -72,7 +72,7 @@ export const translations = {
   en: {
     meta: {
       title: 'Omar Mohamed — Web Developer',
-      description: 'Personal portfolio of Omar Mohamed — designing and building clean web experiences with fast performance and smooth motion.'
+      description: "I'm Omar Mohamed, a web designer and front-end developer in Egypt. I build websites and online stores, and I write the code myself."
     },
     nav: {
       brand: 'Omar Mohamed',
@@ -87,9 +87,9 @@ export const translations = {
     },
     intro: {
       headlineLine1Prefix: 'Let',
-      headlineLine1Suffix: 'Omar craft your',
+      headlineLine1Suffix: 'Omar build your',
       headlineLine2Suffix: '',
-      rotatingWords: ['website', 'store', 'brand', 'vision'],
+      rotatingWords: ['website', 'store', 'shop', 'menu'],
       meetOmarLine1: 'Meet',
       meetOmarLine2: 'Omar'
     },
@@ -98,37 +98,37 @@ export const translations = {
       items: [
         {
           num: '01',
-          title: 'Interface & UX Design',
-          desc: 'Thoughtful interfaces designed in Figma — built around clear visual hierarchy, breathing room, and comfortable usability.',
-          tags: ['Figma Design', 'Clean Hierarchy', 'Intuitive Flow']
+          title: 'Design and layout',
+          desc: 'I start with the order of things, then the type, then the spacing. Most of the work is deciding what to leave out.',
+          tags: ['UI Design', 'Layout', 'Type']
         },
         {
           num: '02',
-          title: 'Clean Code & Smooth Motion',
-          desc: 'Fast front-end code with smooth animations, readable typography, and lightweight 3D details.',
-          tags: ['Smooth Motion', 'Fast Performance', 'Clean Code']
+          title: 'Building the front end',
+          desc: 'I turn the design into HTML, CSS and JavaScript. Animations stay light, so the page still feels quick on a normal phone.',
+          tags: ['HTML / CSS', 'JavaScript', 'Animation']
         },
         {
           num: '03',
-          title: 'Interactive Web Experiences',
-          desc: 'Interactive web interfaces, 3D showcases, and responsive layouts built with care across screens.',
-          tags: ['Interactive Ideas', 'Responsive Layout', 'Refined Detail']
+          title: '3D and interactive parts',
+          desc: 'Rotating products, scroll effects, small 3D pieces. I use them when they help someone understand the product, not to decorate the page.',
+          tags: ['3D', 'Scroll effects', 'Responsive']
         }
       ]
     },
     contact: {
       tag: "Let's Connect",
-      subtitle: 'Always happy to connect, discuss web ideas, or collaborate. Pick whichever channel works best for you:',
+      subtitle: "If you want a site built, or you're stuck on something in yours, message me. WhatsApp is the fastest.",
       whatsappLabel: 'WhatsApp',
       emailLabel: 'Email',
       instaLabel: 'Instagram',
       linkedinLabel: 'LinkedIn',
       copyBtn: 'Copy',
       copiedBtn: 'Copied!',
-      chatBtn: 'WhatsApp Chat',
-      mailBtn: 'Send Email',
-      profileBtn: 'Instagram Profile',
-      linkedinBtn: 'LinkedIn Profile'
+      chatBtn: 'Chat on WhatsApp',
+      mailBtn: 'Send an email',
+      profileBtn: 'Open Instagram',
+      linkedinBtn: 'Open LinkedIn'
     },
     footer: {
       copy: '© 2026 Omar Mohamed • Designed & Built by Omar Mohamed',
